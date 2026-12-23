@@ -10,6 +10,7 @@
 | `gen/exports.py` | Review Gerbers, parts list, placement file, assembly drawing, layer SVG, render |
 | `gen/model_geometry.py` | Jack, pot, header, socket and cable shapes from their drawings, clearance and conflict helpers, assembly GLB, CAD receipts |
 | `sim/run.py` | ngspice gates of the whole circuit; writes `sim/results.json`. Name gates to run only those |
+| `sim/plots.py` | The simulated curves of the architecture page (`--check` compares the circuit) |
 | `sim/fit.py` | The BAV99 fit behind `sim/diodes.lib`, with its data sheet points (`--check` compares) |
 
 Run with KiCad 10.0.9, `/usr/bin/python3` (for `pcbnew`), numpy 2.5.3 and trimesh 5.2.6. The simulation needs ngspice 42.
@@ -18,6 +19,7 @@ Run with KiCad 10.0.9, `/usr/bin/python3` (for `pcbnew`), numpy 2.5.3 and trimes
 
 `control_half()` and `signal_half()` in `gen/spec.py` are the two halves of a voltage-controlled amplifier. Another module can
 copy one or both. `signal_half()` takes one or two bias nets: two put both halves of the chip in parallel, which lowers the noise.
+The [cell page](../../doc/src/content/docs/architecture/amplifier-cell.mdx) has the law, the limits and the list of files to take.
 
 ## Frame and sides
 

@@ -38,7 +38,9 @@ What the numbers do not cover:
 - **The LM13700 model is typical.** Gain spread and offset are added by hand, and the maker says that the model overstates the bandwidth.
 - **The end resistance of the pots.** The data sheet allows 5 %, and FOLD is silent up to about 2 %.
 
-The scripts download the TI and LM13700 models and check their hashes. `--check` confirms offline that the recorded results belong to the current circuit.
+`sim/plots.py` draws the curves on the [architecture page](/docs/architecture/) from the same circuit.
+
+The scripts download the TI and LM13700 models and check their hashes. `run.py --check` confirms offline that the recorded results belong to the current circuit.
 
 ## The schematics pass their checks
 
