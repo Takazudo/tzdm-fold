@@ -5,8 +5,7 @@
 
 Features live in the footprint frame (x right, y down; h = height above the face the part sits on, h < 0 goes
 through the board). placed_features() moves them to board coordinates, where z is the height above the board's
-front face: rear parts sit at z < -board thickness. stacked() moves them on to Z, the distance behind the rear face
-of the panel. Fidelity labels:
+front face: rear parts sit at z < -board thickness. Fidelity labels:
   derived   parametric from a dimension on the manufacturer drawing
   envelope  a labelled bounding volume (surface-mount parts: courtyard x maximum height) or project trial size
   family    a KiCad library package model, for display only
@@ -89,6 +88,7 @@ MODELS = {
 # Maximum height above the board, mm. The thicker part decides where several share a footprint.
 HEIGHTS = {'R_0603_1608Metric': 0.55, 'C_0603_1608Metric': 0.95, 'R_1206_3216Metric': 1.45, 'C_1206_3216Metric': 1.80, 'D_SMA': 2.44, 'SOT-23': 1.12,
            'TSSOP-14_4.4x5mm_P0.65mm': 1.20, 'SOIC-8_3.9x4.9mm_P1.27mm': 1.75, 'SOIC-16_3.9x9.9mm_P1.27mm': 1.75, spec.TRIM_FP: 1.35}
+FRONT_Z = P['jack']['body_depth']     # the jack bodies seat on the panel rear
 JOINT_H = 1.0       # a solder joint stands at least this high on the side opposite the body
 
 
@@ -184,19 +184,18 @@ def panel_hardware(footprint: str, front_z: float, panel_t: float) -> list[dict]
                _f('nut', _round(p['nut_d']), h + p['washer_h'], h + p['washer_h'] + p['nut_h'], 'envelope')]
         h += p['washer_h'] + p['nut_h']
     if 'knob_d' in p:
-        top = p['shaft_l']
-        out.append(_f('knob', _round(p['knob_d']), max(h, front_z + panel_t) + 1.0, top + 1.0, 'envelope'))
+        out.append(_f('knob', _round(p['knob_d']), h + 1.0, p['shaft_l'] + 1.0, 'envelope'))
     return [dict(f, group='hardware') for f in out]
 
 
-def placed_features(part: dict, board_t: float, front_z: float | None = None, panel_t: float | None = None) -> list[dict]:
+def placed_features(part: dict, board_t: float, panel_t: float | None = None) -> list[dict]:
     """Features of one entry of exports.parts() in board coordinates: name, shape, z range, group, fid.
 
     Every body sits on its own face of the board; terminals go through it and end in a solder joint. A surface-mount part is
-    its courtyard at the maximum height. panel_t with front_z adds the hardware in front of the panel."""
+    its courtyard at the maximum height. panel_t adds the hardware in front of the panel."""
     fp, rear = part['footprint'], part['rear']
     if fp in KIND:
-        local = features(fp) + (panel_hardware(fp, front_z, panel_t) if panel_t is not None and fp in spec.FRONT_FP else [])
+        local = features(fp) + (panel_hardware(fp, FRONT_Z, panel_t) if panel_t is not None and fp in spec.FRONT_FP else [])
         tail = max(P[KIND[fp]]['terminal_len'] - board_t, JOINT_H)
         local += [_f(f'joint-{name}', pad_shape(name, fp), -board_t - tail, -board_t, 'envelope') for name in pads(fp)]
     else:
@@ -207,11 +206,6 @@ def placed_features(part: dict, board_t: float, front_z: float | None = None, pa
         out.append(dict(ref=part['ref'], name=f['name'], fid=f['fid'], group=f.get('group', 'rear' if rear else 'front'),
                         shape=place(f['shape'], part['x'], part['y'], part['rot'], rear), z=(-board_t - b, -board_t - a) if rear else (a, b)))
     return out
-
-
-def stacked(placed: list[dict], front_z: float, prefix: str) -> list[dict]:
-    """Board features moved into the module: z becomes the distance behind the panel, references get the board name."""
-    return [dict(f, ref=f'{prefix}.{f["ref"]}', z=(front_z - f['z'][1], front_z - f['z'][0])) for f in placed]
 
 
 def conflicts(features: list[dict], gap: float = 0.0, z_gap: float = 0.0, mated=frozenset()) -> list[str]:
@@ -333,20 +327,16 @@ def prism(shape, y0: float, y1: float, colour):
     return mesh
 
 
-def write_glb(out: Path, boards: list[dict], panel: Path | None = None, panel_t: float = 0.0, extra: list[dict] = (), limit=8_000_000) -> None:
-    """Boards, panel, parts, trial hardware and power cable in one GLB.
+def write_glb(board: Path, panel: Path, out: Path, parts: dict[str, dict], board_t: float, panel_t: float, limit=5_000_000) -> None:
+    """Board, panel, parts, trial hardware and power cable in one GLB. parts: exports.parts(board).
 
-    boards: dicts of name, pcb, parts (exports.parts), board_t and front_z. extra: more features in module Z.
-    All files share their coordinates. Frame: metres, x right, y toward the player with 0 at the rear face of the panel,
-    z = KiCad y. Part nodes are named board.REF~feature~group~fidelity, plates board-NAME and panel."""
+    The board and panel files must share their coordinates. Frame: metres, x right, y out of the board front with 0 at its
+    rear face, z = KiCad y. Part nodes are named REF~feature~group~fidelity."""
     import numpy as np
     import trimesh
     scene = trimesh.Scene()
-    plates = [(f'board-{b["name"]}', b['pcb'], -b['front_z'] - b['board_t']) for b in boards]
-    if panel:
-        plates.append(('panel', panel, 0.0))
     with tempfile.TemporaryDirectory() as d:
-        for name, pcb, lift in plates:
+        for name, pcb, lift in (('board', board, 0.0), ('panel', panel, board_t + FRONT_Z)):
             glb = Path(d) / f'{name}.glb'
             subprocess.run(['kicad-cli', 'pcb', 'export', 'glb', '-f', '--no-components', '--include-pads', '--include-soldermask',
                             '--include-silkscreen', '-o', str(glb), str(pcb)], check=True, capture_output=True)
@@ -359,29 +349,27 @@ def write_glb(out: Path, boards: list[dict], panel: Path | None = None, panel_t:
                 start = np.cumsum([0] + [len(m.vertices) for m in meshes])
                 scene.add_geometry(trimesh.Trimesh(np.vstack([m.vertices for m in meshes]), np.vstack([m.faces + n for m, n in zip(meshes, start)]),
                                                    process=False, visual=meshes[0].visual.__class__(material=meshes[0].visual.material)), geom_name=name)
-    solids = [f for b in boards for p in b['parts'].values()
-              for f in stacked(placed_features(p, b['board_t'], b['front_z'], panel_t if panel else None), b['front_z'], b['name'])]
-    for f in [*solids, *extra]:
-        if f['name'] == 'package' or f['name'].startswith('joint'):
-            continue
-        name = f'{f["ref"]}~{f["name"]}~{f["group"]}~{f["fid"]}'
-        mesh = prism(f['shape'], -f['z'][1], -f['z'][0], COLOURS.get(f['name'].split('-')[0], TERMINAL))
-        scene.add_geometry(mesh, geom_name=name, node_name=name)
-    for b in boards:
-        for ref, part in sorted(b['parts'].items()):
-            model = PACKAGES / f'{part["footprint"]}.glb'
-            if model.exists():
-                mesh = trimesh.load(str(model), force='scene').dump(concatenate=True)
-                v = np.array(mesh.vertices)          # mm: x, height, KiCad y
-                px, pz = xform(v[:, 0], v[:, 2], part['x'], part['y'], part['rot'], part['rear'])
-                mesh.vertices = np.column_stack([px, -b['front_z'] + (-b['board_t'] - v[:, 1] if part['rear'] else v[:, 1]), pz]) / 1000
-            elif part['footprint'] not in KIND:
-                f = placed_features(part, b['board_t'])[0]      # no package model: its envelope
-                mesh = prism(f['shape'], f['z'][0] - b['front_z'], f['z'][1] - b['front_z'], COLOURS['insulator'])
-            else:
+    for ref, part in sorted(parts.items()):
+        for f in placed_features(part, board_t, panel_t):
+            if f['name'] == 'package' or f['name'].startswith('joint'):
                 continue
-            name = f'{b["name"]}.{ref}~package~{"rear" if part["rear"] else "front"}~{"family" if model.exists() else "envelope"}'
+            name = f'{ref}~{f["name"]}~{f["group"]}~{f["fid"]}'
+            mesh = prism(f['shape'], board_t + f['z'][0], board_t + f['z'][1], COLOURS.get(f['name'].split('-')[0], TERMINAL))
             scene.add_geometry(mesh, geom_name=name, node_name=name)
+        model, side = PACKAGES / f'{part["footprint"]}.glb', 'rear' if part['rear'] else 'front'
+        if model.exists():
+            mesh = trimesh.load(str(model), force='scene').dump(concatenate=True)
+            v = np.array(mesh.vertices)          # mm: x, height, KiCad y
+            px, pz = xform(v[:, 0], v[:, 2], part['x'], part['y'], part['rot'], part['rear'])
+            mesh.vertices = np.column_stack([px, -v[:, 1] if part['rear'] else board_t + v[:, 1], pz]) / 1000
+            name = f'{ref}~package~{side}~family'
+        elif part['footprint'] not in KIND:      # no package model: its envelope
+            f = placed_features(part, board_t)[0]
+            mesh = prism(f['shape'], board_t + f['z'][0], board_t + f['z'][1], COLOURS['insulator'])
+            name = f'{ref}~package~{side}~envelope'
+        else:
+            continue
+        scene.add_geometry(mesh, geom_name=name, node_name=name)
     data = scene.export(file_type='glb')
     data = re.sub(rb'"generated_at":"[^"]*"', lambda m: re.sub(rb'\d', b'0', m[0]), data)
     if len(data) >= limit:

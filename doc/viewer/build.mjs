@@ -93,7 +93,7 @@ function verify(spec, readSource = read) {
 }
 
 const escape = (value) => String(value).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-const PARTS = { board: 'Board', panel: 'Panel', front: 'Jacks and pots', rear: 'Rear parts and power header', hardware: 'Jack nuts and washers (trial)', harness: 'Power cable plug and bend (trial)' };
+const PARTS = { board: 'Board', panel: 'Panel', front: 'Jacks and potentiometers', rear: 'Rear parts and power header', hardware: 'Knobs, nuts and washers (trial)', harness: 'Power cable plug and bend (trial)' };
 const HIDDEN = new Set(['harness']);
 const LAYERS = { substrate: 'Board substrate', mask: 'Solder mask', silk: 'Silkscreen', pads: 'Exposed pads', derived: 'Shapes from maker drawings (not vendor CAD)', family: 'KiCad package models (display only)', envelope: 'Envelopes and trial sizes' };
 
@@ -137,7 +137,7 @@ function page(spec, variant, nodes) {
 <legend class="sr-only">View controls</legend>
 <p class="label">View</p>
 <div class="buttons"><button type="button" data-view="front" aria-pressed="false">Front</button><button type="button" data-view="back" aria-pressed="false">Back</button><button type="button" data-view="side" aria-pressed="false">Side</button><button type="button" data-view="iso" aria-pressed="true">Iso</button><button type="button" id="reset">Reset</button></div>
-<label class="check"><input type="checkbox" id="explode"> Exploded: panel lifted off the jacks</label>
+<label class="check"><input type="checkbox" id="explode"> Exploded: panel lifted off the board</label>
 <fieldset><legend>Parts</legend>${boxes('part', PARTS, 0)}</fieldset>
 <fieldset><legend>Layers</legend>${boxes('layer', LAYERS, 1)}</fieldset>
 </fieldset>
@@ -151,8 +151,8 @@ function page(spec, variant, nodes) {
 <h2 id="info-title">What the model shows</h2>
 <ul class="notes">
 <li>Board and panel come from the KiCad files. Copper under the solder mask is not drawn.</li>
-<li>Jacks, pots and the power header are built from their manufacturer drawings. They are not vendor CAD, and the jack terminals, nuts, washers and the power cable use trial sizes.</li>
-<li>The other rear parts are generic KiCad package models.</li>
+<li>Jacks, potentiometers and the power header are built from their manufacturer drawings. They are not vendor CAD, and the terminals, knobs, nuts, washers and the power cable use trial sizes.</li>
+<li>The other rear parts are generic KiCad package models. The two trimmers are plain blocks of the largest size.</li>
 <li>This is a digital model, not proof that the parts fit.</li>
 </ul>
 <details><summary>Model and source hashes (SHA-256)</summary>

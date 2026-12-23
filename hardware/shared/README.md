@@ -11,7 +11,6 @@
 | `gen/model_geometry.py` | Jack, pot, header, socket and cable shapes from their drawings, clearance and conflict helpers, assembly GLB, CAD receipts |
 | `sim/run.py` | ngspice gates of the whole circuit; writes `sim/results.json`. Name gates to run only those |
 | `sim/fit.py` | The BAV99 fit behind `sim/diodes.lib`, with its data sheet points (`--check` compares) |
-| `test/test_tools.py` | End-to-end trial of the tools on a throwaway board; also the shortest usage example |
 
 Run with KiCad 10.0.9, `/usr/bin/python3` (for `pcbnew`), numpy 2.5.3 and trimesh 5.2.6. The simulation needs ngspice 42.
 

@@ -2,9 +2,10 @@
 
 Voltage-controlled wavefolder for Takazudo Modular (tzdm): Eurorack 3U, 6HP, one board. Four diode folding stages behind an LM13700 amplifier, with voltage control of FOLD and BIAS.
 
-The circuit is designed and simulated. The board is work in progress. Nothing is ordered, built or measured.
+The circuit and the board are designed and pass their digital checks. Nothing is ordered, built or measured.
 
 - [Documentation source](doc/src/content/docs/project/index.mdx). The site is not published yet ([deployment](circuit/WORKFLOW.md#deployment)).
+- [Board](hardware/tzdm-fold-3u/README.md)
 - [Shared hardware and tools](hardware/shared/README.md), with the LM13700 amplifier cell that other modules can copy
 - [Workflow](circuit/WORKFLOW.md)
 
