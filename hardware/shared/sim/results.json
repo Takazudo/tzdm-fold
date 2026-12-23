@@ -1,0 +1,192 @@
+{
+ "circuit_sha256": "9884d99f8af2fee4acde22fde033aa7d31da6f89f9876beb69349d1c693b2788",
+ "models": [
+  {
+   "part": "OPA4197IPWR (the model covers OPAx197)",
+   "title": "TI OPAx197 PSpice Model (Rev. D), Final 1.3",
+   "url": "https://www.ti.com/lit/zip/SBOMA34",
+   "sha256": "9e55fcaa23d54cee025dda3fa9872b11c41c531f82e0802c2b93d51e943666e5"
+  },
+  {
+   "part": "LM13700MX/NOPB",
+   "title": "National Semiconductor LM13700 model, copy in Takazudo/zudo-osc-hole-field",
+   "url": "https://raw.githubusercontent.com/Takazudo/zudo-osc-hole-field/f0d2a768dd39ee04a81b7d758b6b84bf25c6390f/design/spec/modules/spice/filter-model/LM13700.MOD",
+   "sha256": "666df501773da5e65f7fd3b3c806b2c1ae7770784685dd8191a9df33b382f390"
+  }
+ ],
+ "conditions": "Digital simulation with typical models; nothing was measured. The op amps are a simple 10 MHz model except in the phase margin gate, because the full circuit does not converge with every TI model in place. The diodes are fits to the data sheet, the transistor is generic.",
+ "gates": {
+  "fold_count": {
+   "limit": "4 turning points per side at 25 C, at least 3 from 5 to 45 C",
+   "status": "PASS",
+   "found": {
+    "5 C": [
+     4,
+     4
+    ],
+    "15 C": [
+     4,
+     4
+    ],
+    "25 C": [
+     4,
+     4
+    ],
+    "35 C": [
+     4,
+     4
+    ],
+    "45 C": [
+     4,
+     4
+    ]
+   }
+  },
+  "trim_range": {
+   "limit": "the trimmers reach the target inside 3 to 97 % of their travel over gain spread, offset and trimmer tolerance",
+   "status": "PASS",
+   "found": {
+    "nominal": {
+     "DRIVE": 0.217,
+     "OFFSET": 0.399
+    },
+    "travel": {
+     "DRIVE": [
+      0.049,
+      0.76
+     ],
+     "OFFSET": [
+      0.075,
+      0.85
+     ]
+    }
+   }
+  },
+  "level": {
+   "limit": "OUT peaks between 3 and 6 V, 200 Hz sine of 5 V, FOLD 25 to 100 %",
+   "status": "PASS",
+   "found": {
+    "FOLD 25.0%": 3.28,
+    "FOLD 37.5%": 3.24,
+    "FOLD 50.0%": 3.41,
+    "FOLD 62.5%": 3.4,
+    "FOLD 75.0%": 3.61,
+    "FOLD 87.5%": 3.57,
+    "FOLD 100.0%": 3.85
+   }
+  },
+  "extremes": {
+   "limit": "9 V peak or less with IN 5 V at every extreme; with IN 10 V it may clip but must recover",
+   "status": "PASS",
+   "found": {
+    "IN 5 V": 6.99,
+    "IN 10 V": 9.85,
+    "left 0.1 s after the overload, V": 0.0088
+   }
+  },
+  "silence": {
+   "limit": "signal 80 dB or more below full with FOLD at zero (1 % end resistance) or a negative CV sum",
+   "status": "PASS",
+   "found": {
+    "FOLD zero, dB": -124.5,
+    "CV sum -5 V, dB": -109.5
+   }
+  },
+  "sine": {
+   "limit": "THD 3 % or less at FOLD 5 %, 200 Hz sine of 5 V",
+   "status": "PASS",
+   "found": {
+    "THD, %": 2.52,
+    "OUT peak, V": 1.46
+   }
+  },
+  "cv_depth": {
+   "limit": "gain -1 and +1 within 3 % at the ends, 0 within 1 % at the electrical centre",
+   "status": "PASS",
+   "found": {
+    "ends and centre": [
+     -0.9802,
+     0.0,
+     0.9802
+    ]
+   }
+  },
+  "bias_centre": {
+   "limit": "drive offset 30 mV or less at the centre of BIAS with nominal parts; the 1 % resistor corners are reported",
+   "status": "PASS",
+   "found": {
+    "nominal, mV": 8.7,
+    "1 % corners, mV": 24.5,
+    "ends of the knob, V": [
+     0.45,
+     -0.44
+    ]
+   }
+  },
+  "response": {
+   "limit": "within 1 dB from 20 Hz to 20 kHz at FOLD 5 %",
+   "status": "PASS",
+   "found": {
+    "spread, dB": 0.03
+   }
+  },
+  "noise": {
+   "limit": "3 mV RMS or less at full FOLD and 0.3 mV or less at zero, 20 Hz to 20 kHz; by the model and by the data sheet curve",
+   "status": "PASS",
+   "found": {
+    "model, full, mV": 1.19,
+    "zero, mV": 0.13,
+    "data sheet curve, full, mV": 2.78
+   }
+  },
+  "phase_margin": {
+   "limit": "45 degrees or more around every amplifier; the amplifier under test uses the TI model",
+   "status": "PASS",
+   "found": {
+    "f2": 78.9,
+    "f3": 78.9,
+    "f4": 78.7,
+    "depth": 74.2,
+    "f1": 78.9,
+    "drv, FOLD 20%": 72.9,
+    "drv, FOLD 100%": 72.9,
+    "control half, FOLD 2.6%": 67.5,
+    "control half, FOLD 10.0%": 67.6,
+    "control half, FOLD 50.0%": 67.5,
+    "control half, FOLD 100.0%": 67.7,
+    "control half, ceiling": 67.6,
+    "out, 0 nF": 122.1,
+    "out, 0.1 nF": 134.4,
+    "out, 1 nF": 133.2,
+    "out, 10 nF": 132.6
+   }
+  },
+  "bias_current": {
+   "limit": "0.7 mA or less into each LM13700 bias pin with any input on a 12.6 V bus",
+   "status": "PASS",
+   "found": {
+    "ceiling per half, uA": 283,
+    "full FOLD per half, uA": 198
+   }
+  },
+  "thump": {
+   "limit": "reported: jump at OUT for a FOLD CV step of 0 to 5 V, IN grounded, OFFSET trimmed at full FOLD",
+   "status": "PASS",
+   "found": {
+    "trimmed, V": 0.108,
+    "typical offset change, V": 0.299,
+    "data sheet limit, V": 3.23
+   }
+  },
+  "faults": {
+   "limit": "OUT shorted and 12 V on every input, module on and off: every part inside its ratings",
+   "status": "PASS",
+   "found": {
+    "OUT short, mA": 10.9,
+    "output resistor, mW": 118,
+    "largest input current, mA": 0.12,
+    "LM13700 differential input, V": 0.001
+   }
+  }
+ }
+}
