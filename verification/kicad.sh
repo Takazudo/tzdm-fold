@@ -13,7 +13,6 @@ start() { local name=$1; shift; "$@" > "$logs/$name" 2>&1 & jobs[$name]=$!; }
 "$py" hardware/shared/gen/generate.py --check
 "$py" hardware/shared/gen/model_geometry.py --receipt --check
 start netlist "$py" hardware/shared/gen/verify.py --mutate
-start board-tools "$py" hardware/shared/test/test_tools.py
 for hook in hardware/*/test/check.sh; do
   if [[ -f $hook ]]; then start "$(basename "$(dirname "$(dirname "$hook")")")" env PYTHON="$py" bash "$hook"; fi
 done

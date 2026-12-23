@@ -1,4 +1,4 @@
-// Browser check of the built site: both 3D viewers, the drawing fallback, a tampered model, and page screenshots.
+// Browser check of the built site: the 3D viewer, the drawing fallback, a tampered model, and page screenshots.
 //   node verification/browser.mjs [output dir]     needs `playwright` and a finished `pnpm build`
 import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
