@@ -6,7 +6,7 @@ Voltage-controlled wavefolder for Takazudo Modular (tzdm): Eurorack 3U, 6HP, one
 
 The circuit and the board are designed and pass their digital checks. Nothing is ordered, built or measured.
 
-- [Documentation source](doc/src/content/docs/project/index.mdx). The site is not published yet ([deployment](circuit/WORKFLOW.md#deployment)).
+- [Documentation site with 3D viewer](https://tzdm-fold.zudolab.dev/) ([source](doc/src/content/docs/project/index.mdx), [deployment](circuit/WORKFLOW.md#deployment))
 - [Board](hardware/tzdm-fold-3u/README.md)
 - [Shared hardware and tools](hardware/shared/README.md), with the LM13700 amplifier cell that other modules can copy
 - [Workflow](circuit/WORKFLOW.md)
