@@ -356,14 +356,20 @@ def write_glb(board: Path, panel: Path, out: Path, parts: dict[str, dict], board
             name = f'{ref}~{f["name"]}~{f["group"]}~{f["fid"]}'
             mesh = prism(f['shape'], board_t + f['z'][0], board_t + f['z'][1], COLOURS.get(f['name'].split('-')[0], TERMINAL))
             scene.add_geometry(mesh, geom_name=name, node_name=name)
-        model = PACKAGES / f'{part["footprint"]}.glb'
+        model, side = PACKAGES / f'{part["footprint"]}.glb', 'rear' if part['rear'] else 'front'
         if model.exists():
             mesh = trimesh.load(str(model), force='scene').dump(concatenate=True)
             v = np.array(mesh.vertices)          # mm: x, height, KiCad y
             px, pz = xform(v[:, 0], v[:, 2], part['x'], part['y'], part['rot'], part['rear'])
             mesh.vertices = np.column_stack([px, -v[:, 1] if part['rear'] else board_t + v[:, 1], pz]) / 1000
-            name = f'{ref}~package~{"rear" if part["rear"] else "front"}~family'
-            scene.add_geometry(mesh, geom_name=name, node_name=name)
+            name = f'{ref}~package~{side}~family'
+        elif part['footprint'] not in KIND:      # no package model: its envelope
+            f = placed_features(part, board_t)[0]
+            mesh = prism(f['shape'], board_t + f['z'][0], board_t + f['z'][1], COLOURS['insulator'])
+            name = f'{ref}~package~{side}~envelope'
+        else:
+            continue
+        scene.add_geometry(mesh, geom_name=name, node_name=name)
     data = scene.export(file_type='glb')
     data = re.sub(rb'"generated_at":"[^"]*"', lambda m: re.sub(rb'\d', b'0', m[0]), data)
     if len(data) >= limit:
