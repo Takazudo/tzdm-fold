@@ -1,0 +1,34 @@
+---
+title: "Wavefolder"
+description: "Voltage-controlled wavefolder for Eurorack 3U, 6HP. Digital design on physical hold."
+sidebar_position: 1
+---
+
+Takazudo Modular (tzdm) wavefolder. It takes a simple wave, such as a sine or a triangle, and folds its peaks back over themselves. Each fold adds overtones, so a plain tone becomes bright and metallic while its pitch stays the same.
+
+**The circuit is designed and simulated. The board is work in progress.** Nothing is ordered, built or measured.
+
+## Four knobs and four jacks in 6HP
+
+| Row | Jack | Knob |
+| --- | --- | --- |
+| 1 | IN: the wave to fold | FOLD: how hard it is folded. Fully left is silent |
+| 2 | FOLD CV: moves FOLD by voltage | CV depth: how much, from −1 through 0 to +1 |
+| 3 | BIAS CV: moves BIAS by voltage | BIAS: shifts the wave up or down before folding, which makes the folds uneven |
+| 4 | OUT | LEVEL: output volume |
+
+| | |
+| --- | --- |
+| Format | Eurorack 3U, 6HP, one board |
+| Input for the full range | ±5 V, a usual oscillator level |
+| Folds | Up to four on each side of the wave |
+| Output | About ±3 to ±4 V with a ±5 V sine, at every FOLD setting from a quarter up (simulated) |
+| Output coupling | AC only: a steady voltage does not pass |
+| Trimmers on the rear | DRIVE and OFFSET, set once |
+| Power | 10-pin shrouded header, ±12 V |
+
+## Made from an earlier draft
+
+The wavefolder comes from the paused [zudo-osc-hole-field](https://github.com/Takazudo/zudo-osc-hole-field) instrument, which was never built. The [decisions](/docs/decisions/) page says what changed.
+
+[How to use it](/docs/project/how-to-use/) covers patching and the power cable. [Next actions](/docs/project/next-actions/) lists what holds a prototype order.

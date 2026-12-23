@@ -1,0 +1,65 @@
+---
+title: "Verification"
+description: "Which digital checks exist, what they prove, and the physical checks that have not been run."
+sidebar_position: 1
+---
+
+All results are checks on committed files and simulations. There are no bench measurements and no fit results.
+
+## The circuit meets all simulation limits
+
+`python3 hardware/shared/sim/run.py` runs the whole circuit in ngspice 42:
+
+| Check | Limit | Result |
+| --- | --- | --- |
+| Folds at full FOLD, input ±5 V | 4 per side at 25 °C, 3 from 5 to 45 °C | 4 per side from 5 to 45 °C |
+| DRIVE and OFFSET range, over gain 6.7 to 13 mS, offset ±4 mV and trimmer tolerance | inside 3 to 97 % of the travel | 5 to 85 % |
+| OUT with a ±5 V sine, FOLD 25 to 100 % | peaks of 3 to 6 V | 3.2 to 3.9 V |
+| OUT with every knob and CV at its end, input ±5 V | 9 V or less | 7.0 V |
+| Input ±10 V | may clip, must recover | 9.9 V, recovers |
+| FOLD at zero, 1 % pot end resistance | 80 dB below full | 124 dB |
+| Distortion at FOLD 5 % | 3 % or less | 2.5 % |
+| CV depth | −1 to +1 within 3 %, zero in the middle within 1 % | ±0.98, 0.000 |
+| BIAS in the middle | 30 mV of drive or less | 9 mV; 25 mV with every resistor 1 % off |
+| Response at FOLD 5 %, 20 Hz to 20 kHz | within 1 dB | 0.03 dB |
+| Noise at OUT, full FOLD | 3 mV RMS or less | 1.2 mV by the model, 2.8 mV by the data sheet curve |
+| Noise at OUT, FOLD at zero | 0.3 mV or less | 0.13 mV |
+| Phase margin of every amplifier, 0 to 10 nF at OUT | 45 degrees or more | 67 degrees |
+| LM13700 bias current on a 12.6 V bus | 0.7 mA or less for each half | 0.28 mA |
+| OUT shorted | output resistor below 0.25 W | 0.12 W |
+| ±12 V on every input, module on or off | below 10 mA into a pin | 0.12 mA |
+
+Reported without a limit: a FOLD CV step from 0 to 5 V with IN silent gives a jump at OUT of about 0.3 V with a typical chip. At the data sheet limit of the offset change it would be 3.2 V.
+
+What the numbers do not cover:
+
+- **The op amps are a simple 10 MHz model** in every gate except the phase margin. With the TI model in every place the simulator finds no operating point.
+- **The diodes and the PNP are not maker models.** The BAV99 is a fit to its data sheet curve, within 3 mV. The PNP is generic.
+- **The LM13700 model is typical.** Gain spread and offset are added by hand, and the maker says that the model overstates the bandwidth.
+- **The end resistance of the pots.** The data sheet allows 5 %, and FOLD is silent up to about 2 %.
+- Stray capacitance of the board, until the board exists.
+
+The scripts download the TI and LM13700 models and check their hashes. `--check` confirms offline that the recorded results belong to the current circuit.
+
+## The schematics pass their checks
+
+`bash verification/kicad.sh` runs with KiCad 10.0.9:
+
+| Check | What it proves |
+| --- | --- |
+| Library and schematic regeneration | Committed files match their generators exactly |
+| Electrical rules | No finding |
+| Netlist | The whole circuit is traced from the jacks and the header by data sheet pin numbers, with every value, diode direction, pot direction, supply and unused pin |
+| Board tools | A trial board: parity, stable output, all parts in the model and lists, faults reported |
+
+46 deliberately broken copies, such as a reversed diode, swapped transistor pins or a pot that turns the wrong way, must be rejected.
+
+`bash verification/validate.sh` checks the simulation record, component evidence, generated pages, links and what the site publishes. It needs no KiCad.
+
+## Physical checks: NOT RUN
+
+| Check | Reason |
+| --- | --- |
+| Folds, levels, thump, noise, supply current | No board exists |
+| Jack terminal fit in the held drills | No jack measured yet; use the [tzdm-ao fit coupon](https://github.com/Takazudo/tzdm-ao/tree/ba6106f16a77505a587bb8daa672a2745f8407d5/hardware/coupons/wqp518ma-fit) |
+| Board, panel, knob and power cable fit | No board exists |

@@ -1,3 +1,18 @@
 # tzdm-fold
 
-Wavefolder for Eurorack 3U, part of Takazudo Modular (tzdm). Work in progress.
+Voltage-controlled wavefolder for Takazudo Modular (tzdm): Eurorack 3U, 6HP, one board. Four diode folding stages behind an LM13700 amplifier, with voltage control of FOLD and BIAS.
+
+The circuit is designed and simulated. The board is work in progress. Nothing is ordered, built or measured.
+
+- [Documentation source](doc/src/content/docs/project/index.mdx). The site is not published yet ([deployment](circuit/WORKFLOW.md#deployment)).
+- [Shared hardware and tools](hardware/shared/README.md), with the LM13700 amplifier cell that other modules can copy
+- [Workflow](circuit/WORKFLOW.md)
+
+```sh
+pnpm install
+pnpm dev                       # documentation site
+bash verification/validate.sh  # offline checks
+bash verification/kicad.sh     # KiCad 10.0.9 checks
+python3 hardware/shared/sim/run.py  # simulation: ngspice 42 and numpy, downloads two models
+node verification/browser.mjs  # 3D viewer and page screenshots, after pnpm build; needs Playwright
+```

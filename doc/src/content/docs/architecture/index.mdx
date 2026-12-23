@@ -1,0 +1,78 @@
+---
+title: "Architecture"
+description: "Signal path, control path, nets and supplies of the wavefolder."
+sidebar_position: 1
+---
+
+## An amplifier with voltage control, then four folding stages
+
+```mermaid
+flowchart LR
+  IN((IN)) --> A["Attenuator, 5 V to 30 mV"] --> G["LM13700, both halves"] --> D["Drive amplifier"]
+  F["FOLD + depth x FOLD CV"] -- "bias current" --> G
+  B["BIAS + BIAS CV"] --> D
+  D --> S1["Stage 1"] --> S2["Stage 2"] --> S3["Stage 3"] --> S4["Stage 4"]
+  S4 --> C["Overload clamp"] --> L["LEVEL"] -- "100 nF" --> O["Output, x14.3"] --> R["1 kΩ"] --> OUT((OUT))
+```
+
+FOLD sets how large the wave is when it reaches the folding stages. A larger wave passes more turning points, and so gets more folds.
+
+## Each stage turns the wave round where its diodes conduct
+
+One stage is an op amp, three 10 kΩ resistors and a pair of diodes to ground. Its output is **2 × (diode voltage) − (input)**.
+
+- A small input leaves the diodes off. The diode node follows the input, and the output is the input.
+- A large input holds the diode node near ±0.5 V. The output then falls while the input rises. That is the fold.
+
+Four stages in a row turn the wave four times on each side. At 25 °C the turning points are at about 0.4, 1.4, 2.4 and 3.5 V of drive.
+
+The diode voltage falls with temperature, and so does the gain of the LM13700. Both move the same way, so the number of folds stays at four from 5 to 45 °C in the simulation.
+
+## Values
+
+| Block | Values |
+| --- | --- |
+| CV depth | 100 kΩ pot between the CV and ground; gain (2w − 1) for the pot position w |
+| Control | FOLD and the CV through 12.1 kΩ each, 1.5 MΩ to −12 V as a dead zone. One op amp and a PNP transistor turn the sum into the bias current of the LM13700 |
+| Bias current | 0.20 mA into each half at full FOLD; two 39 kΩ resistors stop it at 0.28 mA |
+| Input | 100 kΩ, then 330 Ω and the 1 kΩ DRIVE trimmer to ground |
+| Offset | 499 Ω to ground, 130 kΩ from the OFFSET trimmer; 330 kΩ from +5 V to the signal input |
+| Drive amplifier | 20 kΩ and 22 pF. BIAS through 110 kΩ, BIAS CV through 220 kΩ |
+| Folding stage | 10 kΩ three times, 10 pF, one BAV99 |
+| Clamp | 1 kΩ and one BAV99. It limits the output when the drive passes the last fold |
+| Output | 100 nF C0G and 1 MΩ, gain 14.3 (13.3 kΩ / 1 kΩ, 22 pF), then 1 kΩ outside the feedback loop |
+
+Both halves of the LM13700 work in parallel on the same signal. At the same gain, each runs at half the current, and together they are quieter than one.
+
+## Nets
+
+| Net | Pins | Note |
+| --- | --- | --- |
+| `IN` | J1 tip, R31 | Nothing else touches the jack |
+| `DRV_SIG`, `DRV_OFS` | U3.4 and U3.13, U3.3 and U3.14 | Inputs of the LM13700; the signal here is only 30 mV |
+| `DRV_I` | U3.5, U3.12, U1.9 | Output current of the LM13700, with both bias inputs |
+| `DRV` | U1.8 | Drive of the folder, up to about ±3.7 V |
+| `C1` to `C4`, `F1` to `F4` | Diode node and output of each stage | |
+| `CL` | D35, RV4 | Behind the overload clamp |
+| `VSUM` | U1.6, Q1 emitter, D11 | Summing node of the control path, held at 0 V |
+| `IABC1`, `IABC2` | U3.1, U3.16 | Bias currents |
+| `VCC`, `VEE` | supply pins | Rails behind the diodes and fuses |
+| `+5V` | U4.1 | For the FOLD and BIAS pots, the OFFSET trimmer and two fixed resistors |
+| none | U3.2, U3.8, U3.9, U3.15, U4.4, U4.5, switch contact of J4 | Explicit no-connects |
+
+`hardware/shared/gen/spec.py` is the complete list.
+
+## Power entry and the 5 V supply
+
+```mermaid
+flowchart LR
+  P9["P1 pins 9, 10: +12 V"] --> D1["SS14"] --> F1["160 mA fuse"] --> VCC["VCC, 10 µF"]
+  P1["P1 pins 1, 2: −12 V"] --> D2["SS14"] --> F2["160 mA fuse"] --> VEE["VEE, 10 µF"]
+  VCC --> R1["100 Ω, 1 µF"] --> U4["UA78L05A"] --> V5["+5 V, 10 µF"]
+```
+
+| | +12 V | −12 V |
+| --- | --- | --- |
+| Expected current, from data sheet maxima where they exist | about 23 mA | about 15 mA |
+
+The resettable fuse holds 160 mA at 20 °C and 120 mA at 50 °C. The diodes block a reversed power cable.
