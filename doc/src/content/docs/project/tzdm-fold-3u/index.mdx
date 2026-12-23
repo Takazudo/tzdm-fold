@@ -10,18 +10,24 @@ Eurorack 3U wavefolder with voltage control of FOLD and BIAS. **Physical hold:**
 
 | Item | Value |
 | --- | --- |
-| Panel | 30.00 × 128.50 mm (6HP), drawn 1.6 mm thick |
+| Panel | 30.00 × 128.50 mm (6HP), 2.0 mm black anodised aluminium, white print |
 | Board | 29.7 × 109.8 mm, 2 layers, 1.6 mm |
 | Parts | 82: four jacks and four potentiometers on the front, everything else on the rear |
 | Rows | 22.00 mm apart; jacks and knobs 16.40 mm apart |
 | Depth behind the panel | 28.7 mm to the top of the plugged cable socket, about 39 mm with a cable bend |
-| Fixing | Four M3 holes, Ø3.2 mm |
+| Fixing | Two slots for M3, 5.7 × 3.2 mm: top right and bottom left |
 
 ![Front and rear views of the board with four jacks, four potentiometers, two trimmers and the power header](/img/tzdm-fold-3u/layout.svg)
 
-From the top, the jacks are IN, FOLD CV, BIAS CV and OUT. The knobs beside them are FOLD, CV depth, BIAS and LEVEL. The bare panel names nothing; the later artwork must do that. The board names every jack, knob and trimmer on its rear side.
+From the top, the jacks are IN, FOLD CV, BIAS CV and OUT. The knobs beside them are FOLD, CV depth, BIAS and LEVEL. The panel names every jack and knob. The board names every jack, knob and trimmer on its rear side.
 
 [Parts list](/docs/project/tzdm-fold-3u/bom/)
+
+## Black panel with white print
+
+![Front panel of tzdm-fold-3u: white lines run round the parts and along the signal path on black metal](/img/tzdm-fold-3u/panel.svg)
+
+The panel follows the [style of all tzdm panels](https://tzdm.zudolab.dev/docs/architecture/panels/). Black nuts mark inputs, red nuts outputs. Lines and names are drawn from the part positions: after a change, run [`cad/build.py`](https://github.com/Takazudo/tzdm-fold/tree/main/hardware/tzdm-fold-3u). **No panel has been made.**
 
 ## 3D view
 
@@ -80,8 +86,8 @@ The calculation has a diode at each side of the header. Moving the diodes above 
 | Rear parts to pads soldered by hand | 0.47 mm or more |
 | 100 nF capacitors | 2.8 mm or less from the supply pins |
 | Trimmers to the plugged power cable | 74 mm |
-| Thread in front of the jack nut | 1.8 mm with a 1.6 mm FR-4 panel, 1.4 mm with 2.0 mm aluminium |
-| Shaft in front of the panel | 14.4 and 14.0 mm |
+| Thread in front of the jack nut | 1.4 mm |
+| Shaft in front of the panel | 14.0 mm |
 | Ø12 mm knob to a Ø8 mm plug | 6.40 mm in the same row, 4.08 mm to the same module next door |
 | Ø10 mm plugs, reported only | 5.40 mm to a knob in the same row, 3.08 mm to a knob next door |
 
@@ -103,5 +109,5 @@ The checks also reject 56 deliberate faults, such as swapped ends of a potentiom
 | Stiffness: only the four jack nuts hold the board. The header is 30.8 mm below the last jack | Plug and unplug the power cable on a real board |
 | Side of the key slot against pin 1, and the height of a plugged cable | Measure a real header and cable |
 | Nut, washer, knob, screw head and plug sizes | Measure the real parts |
-| Panel material and thickness | Choose with the panel artwork |
+| Metal beside the screw slots (0.65 mm), print and tolerances of the panel | [Settle with a panel maker](https://tzdm.zudolab.dev/docs/architecture/panels/#open-before-a-panel-is-ordered) |
 | Folds, thump, hum and noise | Bench tests, see [verification](/docs/verification/) |
