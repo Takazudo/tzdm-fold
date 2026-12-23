@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "module": "tzdm-fold",
+  "jacks": {
+    "IN": {"direction": "in", "kinds": ["audio"], "ohm": 99000.0, "safe_v": [-12, 12], "clean_v": 5.5, "sheet": "", "settings": {}},
+    "FOLD CV": {"direction": "in", "kinds": ["cv"], "ohm": 50000.0, "safe_v": [-12, 12], "full_v": 5, "sheet": "", "settings": {"knobs": {"CV depth": 0}}},
+    "BIAS CV": {"direction": "in", "kinds": ["cv"], "ohm": 219000.0, "safe_v": [-12, 12], "sheet": "", "settings": {}},
+    "OUT": {"direction": "out", "kinds": ["audio"], "ohm": 1000, "volts": [-11, 11], "sheet": "", "settings": {}}
+  }
+}
