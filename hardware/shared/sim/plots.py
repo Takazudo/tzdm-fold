@@ -10,8 +10,6 @@ from __future__ import annotations
 from pathlib import Path
 import sys
 
-import numpy as np
-
 import run as S
 
 OUT = S.HERE.parents[2] / 'doc/public/simulation'
