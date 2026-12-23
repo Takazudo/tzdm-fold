@@ -93,7 +93,7 @@ function verify(spec, readSource = read) {
 }
 
 const escape = (value) => String(value).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-const PARTS = { board: 'Board', panel: 'Panel', front: 'Jacks', rear: 'Rear parts, chip socket and power header', hardware: 'Jack nuts and washers (trial)', harness: 'Power cable plug and bend (trial)' };
+const PARTS = { board: 'Board', panel: 'Panel', front: 'Jacks and pots', rear: 'Rear parts and power header', hardware: 'Jack nuts and washers (trial)', harness: 'Power cable plug and bend (trial)' };
 const HIDDEN = new Set(['harness']);
 const LAYERS = { substrate: 'Board substrate', mask: 'Solder mask', silk: 'Silkscreen', pads: 'Exposed pads', derived: 'Shapes from maker drawings (not vendor CAD)', family: 'KiCad package models (display only)', envelope: 'Envelopes and trial sizes' };
 

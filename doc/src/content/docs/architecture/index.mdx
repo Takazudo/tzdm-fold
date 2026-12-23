@@ -7,7 +7,7 @@ sidebar_position: 1
 ## An amplifier with voltage control, then four folding stages
 
 ```mermaid
-flowchart LR
+flowchart TB
   IN((IN)) --> A["Attenuator, 5 V to 30 mV"] --> G["LM13700, both halves"] --> D["Drive amplifier"]
   F["FOLD + depth x FOLD CV"] -- "bias current" --> G
   B["BIAS + BIAS CV"] --> D
@@ -65,7 +65,7 @@ Both halves of the LM13700 work in parallel on the same signal. At the same gain
 ## Power entry and the 5 V supply
 
 ```mermaid
-flowchart LR
+flowchart TB
   P9["P1 pins 9, 10: +12 V"] --> D1["SS14"] --> F1["160 mA fuse"] --> VCC["VCC, 10 µF"]
   P1["P1 pins 1, 2: −12 V"] --> D2["SS14"] --> F2["160 mA fuse"] --> VEE["VEE, 10 µF"]
   VCC --> R1["100 Ω, 1 µF"] --> U4["UA78L05A"] --> V5["+5 V, 10 µF"]
