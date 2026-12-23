@@ -6,6 +6,14 @@
       "reason": "Site favicon; not component evidence or CAD."
     },
     {
+      "path": "simulation/transfer.svg",
+      "reason": "Simulated curve drawn by hardware/shared/sim/plots.py; not a measurement."
+    },
+    {
+      "path": "simulation/waves.svg",
+      "reason": "Simulated curve drawn by hardware/shared/sim/plots.py; not a measurement."
+    },
+    {
       "path": "img/tzdm-fold-3u/layout.svg",
       "reason": "Parts layout of tzdm-fold-3u: copied from hardware/tzdm-fold-3u/cad/drawings/tzdm-fold-3u-assembly.svg by doc/viewer/build.mjs and checked by verification/publication.py."
     },

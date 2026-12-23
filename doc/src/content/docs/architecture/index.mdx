@@ -17,6 +17,14 @@ flowchart TB
 
 FOLD sets how large the wave is when it reaches the folding stages. A larger wave passes more turning points, and so gets more folds.
 
+![Output against input at full FOLD: four turning points on each side of zero](/simulation/transfer.svg)
+
+The same circuit with a sine of 200 Hz and ±5 V at IN, one period each:
+
+![Output waves at FOLD 10, 50 and 100 percent, and at full FOLD with BIAS fully right](/simulation/waves.svg)
+
+Both pictures are simulated, not measured.
+
 ## Each stage turns the wave round where its diodes conduct
 
 One stage is an op amp, three 10 kΩ resistors and a pair of diodes to ground. Its output is **2 × (diode voltage) − (input)**.
@@ -43,6 +51,8 @@ The diode voltage falls with temperature, and so does the gain of the LM13700. B
 | Output | 100 nF C0G and 1 MΩ, gain 14.3 (13.3 kΩ / 1 kΩ, 22 pF), then 1 kΩ outside the feedback loop |
 
 Both halves of the LM13700 work in parallel on the same signal. At the same gain, each runs at half the current, and together they are quieter than one.
+
+The LM13700 with its control amplifier and its drive amplifier is [a cell of its own](/docs/architecture/amplifier-cell/), made to be used in other modules.
 
 ## Nets
 

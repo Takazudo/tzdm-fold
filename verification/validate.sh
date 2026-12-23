@@ -6,6 +6,7 @@ for hook in hardware/*/test/offline.sh; do
   if [[ -f $hook ]]; then echo "== $hook"; bash "$hook"; fi
 done
 python3 hardware/shared/sim/run.py --check
+python3 hardware/shared/sim/plots.py --check
 node doc/viewer/build.mjs --self-test
 python3 verification/bom_pages.py --check
 python3 verification/bom_pages.py --self-test

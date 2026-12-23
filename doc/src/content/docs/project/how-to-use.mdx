@@ -28,11 +28,52 @@ In the middle the wave folds the same way on both sides, which gives odd overton
 ## What it does not do
 
 - **OUT carries sound only.** It is AC-coupled at 1.6 Hz, so do not use the module for control voltages.
-- A fast step at FOLD CV can give a quiet thump at OUT. How loud is an open bench question.
+- A fast step at FOLD CV can give a thump at OUT. How loud is an open bench question.
 - An input above ±5 V drives the folder past its last fold, where the output gets louder and clips softly. It does no harm.
+
+## Patch it safely
+
+- A short from OUT to ground does no harm.
+- ±12 V on every input does no harm, also with the module off.
+- Do not connect a supply rail to OUT. Its 1 kΩ resistor would take up to about 0.55 W and is made for 0.25 W.
 
 ## Fit the power cable with the power off
 
-- The red stripe goes to the **−12 V** side: pins 1 and 2.
+- The red stripe goes to the **−12 V** side, pins 1 and 2. That is the left side seen from the front, marked `-12 V RED STRIPE` on the rear.
 - The shroud takes a keyed socket one way only. A fully reversed cable is also blocked by a diode in each rail.
 - The side of the key against pin 1 comes from a distributor copy of the drawing. Compare the first cable with the marking on the board.
+
+## Test a new board outside the case first
+
+Use a bench supply with a current limit of 60 mA. Turn LEVEL fully left first. Stop at the first step that fails.
+
+| Step | Do | Expect |
+| --- | --- | --- |
+| 1. Shorts, no power | Measure header pins 1 and 9, `VCC`, `VEE` and `+5V` to ground | No short |
+| 2. Rails | Switch on ±12 V. Measure `VCC` and `VEE` | At least 11.3 V each way |
+| 3. Current | Read both rails with nothing patched | At most about 25 mA from +12 V and 17 mA from −12 V |
+| 4. Reference | Measure `+5V` | 4.75 to 5.25 V |
+| 5. Control | Measure `VSUM` while you turn FOLD through its range | 0 V, within 10 mV, everywhere |
+| 6. Calibration | Do the next section | Both trimmers stop before their ends |
+| 7. Folds | Sine or triangle of ±5 V at IN, FOLD and LEVEL full. Look at OUT | Four folds on each side, peaks of about ±3 to ±4 V |
+| 8. Silence | FOLD fully left, same signal | No sound. If some is left, note it: the end resistance of the FOLD knob is a known question |
+| 9. Thump | IN open, FOLD left, CV depth right. Step FOLD CV from 0 to 5 V | Write down the jump at OUT. About 0.3 V is typical by calculation |
+| 10. Short | Short OUT to ground with a full signal | It recovers at once, and the 1 kΩ resistor stays only warm |
+
+## Calibrate DRIVE first, then OFFSET
+
+The two trimmers are on the rear and stay reachable with the power cable plugged in. Clockwise is more. Let the module warm up for ten minutes. Set **FOLD fully right, CV depth and BIAS in the middle**, and leave both CV inputs open.
+
+**With a multimeter** between `DRV` and `GND`:
+
+1. Connect +5 V to IN. The pad marked `+5V` will do. Read `DRV`.
+2. Connect IN to ground, or leave it open. Read `DRV` again.
+3. Turn DRIVE until the **difference** of the two readings is 3.75 V. The difference hardly depends on OFFSET.
+4. With IN still open, turn OFFSET until `DRV` reads 0 V, within 20 mV.
+5. Read the difference again and correct both once more if it moved.
+
+**With an oscilloscope** the result is easier to judge. Patch a triangle of ±5 V into IN and look at OUT. Turn DRIVE until the fourth fold on each side has just turned, then turn OFFSET until both sides look the same.
+
+**Without any instrument** use a triangle, FOLD at full and your ears: with OFFSET set well the sound is at its most hollow, because the even overtones are gone. This finds the symmetry, but not the DRIVE setting.
+
+DRIVE turned too far makes the folder pass its last fold. The output then gets louder, up to about 11 V, and clips softly.
