@@ -1,0 +1,40 @@
+---
+title: "Decisions"
+description: "Accepted choices for the wavefolder and their reasons."
+sidebar_position: 1
+---
+
+## What stayed and what changed from the original draft
+
+The original is the wavefolder of the paused zudo-osc-hole-field project. It was never built.
+
+| Decision | Reason |
+| --- | --- |
+| Four diode folding stages, as in the original | They are simple and use common parts |
+| LM13700 as the voltage-controlled amplifier, as in the original | The mixer, the envelope and the filter of this series can reuse the same cell |
+| Overload clamp after the last fold | Without it an input that is too loud makes the output jump up |
+| Two trimmers: DRIVE and OFFSET | The LM13700 gain may differ by a factor of two between chips, and its offset shifts the folds |
+| Both halves of the LM13700 in parallel | One half alone would make about 4 mV of noise at OUT by its data sheet curve. Two at half the current make 2.8 mV |
+| AC-coupled output | It removes the DC that BIAS makes. Folding is for sound |
+| FOLD at zero is silent | With an envelope the module then also opens and closes the sound |
+
+## Values that the simulation changed
+
+| Part | First value | Now | Reason |
+| --- | --- | --- | --- |
+| DRIVE trimmer | 500 Ω | 1 kΩ | Has to cover the gain spread of the chip and its own 25 % tolerance |
+| Resistor from +5 V to the signal input | 402 kΩ | 330 kΩ | Keeps OFFSET away from its end stop |
+| Resistor from the OFFSET trimmer | 160 kΩ | 130 kΩ | Wider range |
+| Bias current limit | one 20 kΩ | 39 kΩ for each half | Two halves |
+| Output gain | 17.2 | 14.3 | The real diode turns at a higher voltage than the first model |
+
+## Form
+
+| Decision | Reason |
+| --- | --- |
+| 3U, 6HP, one board | Jacks and knobs stand side by side, and all parts fit behind them |
+| Shrouded power header | The board has room, and a shroud stops a shifted cable |
+| Jacks on the left, knobs on the right | Hanging cables stay off the knobs |
+| Surface-mount parts on the rear | One assembly side, and the front stays free for jacks and pots |
+| Jack pad drills carried over unchanged | They wait for one jack measurement that applies to all tzdm modules |
+| Mechanical panel without artwork | The panel design is planned separately, across several modules |

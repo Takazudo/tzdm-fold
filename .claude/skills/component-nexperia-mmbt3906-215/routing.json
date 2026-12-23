@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "route-mmbt3906-215",
+      "record_id": "rec-mmbt3906-215",
+      "aliases": {
+        "mpn": [
+          "MMBT3906,215"
+        ],
+        "lcsc": [
+          "C75549"
+        ],
+        "manufacturer": [
+          "Nexperia"
+        ],
+        "function": [
+          "control transistor"
+        ]
+      },
+      "positive": [
+        "check MMBT3906,215 pinout",
+        "review the control transistor MMBT3906,215",
+        "audit C75549"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    }
+  ]
+}

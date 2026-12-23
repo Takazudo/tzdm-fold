@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "source_id": "src-mmbt3906-215-ds",
+      "record_id": "rec-mmbt3906-215",
+      "document_title": "MMBT3906 40 V, 200 mA PNP switching transistor",
+      "document_number": "MMBT3906",
+      "revision": "v.4",
+      "document_date": "2025-04-10",
+      "authoritative_url": "https://assets.nexperia.com/documents/data-sheet/MMBT3906.pdf",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-09-28",
+      "authority_class": "MANUFACTURER_PRIMARY",
+      "sha256": "9589175ddb2e89e0cddef099fdd74ce6b33a2f7f9de9b4292b964f3189bf806b",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "1 / 10",
+      "locator": "Table 2 pinning (index 0); limiting values (index 1); characteristics (index 3)",
+      "evidence_extract": "Retrieved from Nexperia for zudo-osc-hole-field on 2026-09-28 and read here from its commit f0d2a768. Pin 1 B, pin 2 E, pin 3 C. VCEO -40 V, VEBO -6 V, IC -200 mA, Ptot 250 mW. hFE min 60 at -0.1 mA, 80 at -1 mA."
+    },
+    {
+      "source_id": "src-mmbt3906-215-jlcpcb",
+      "record_id": "rec-mmbt3906-215",
+      "document_title": "JLCPCB part detail C75549",
+      "document_number": "C75549",
+      "revision": "live listing read 2026-12-23",
+      "document_date": "2026-12-23",
+      "authoritative_url": "https://jlcpcb.com/partdetail/C75549",
+      "alternate_authoritative_url": "https://www.lcsc.com/product-detail/C75549.html",
+      "retrieval_date": "2026-12-23",
+      "authority_class": "DISTRIBUTOR_IDENTITY",
+      "sha256": "5547c1ec37f115bc411f28f6efae4ebf098118f8ed4dc8f615c84e7381d32b69",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "web listing",
+      "locator": "Section: public parts search row of C75549, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, stockCount",
+      "evidence_extract": "{\"componentBrandEn\": \"Nexperia\", \"componentCode\": \"C75549\", \"componentLibraryType\": \"expand\", \"componentModelEn\": \"MMBT3906,215\", \"componentSpecificationEn\": \"SOT-23\", \"stockCount\": 13105}",
+      "refresh_policy": "VOLATILE-HTML",
+      "identity_extract_sha256": "814642f18d96264e71402eabe0339e54b9b5c8de738d8e81597ad524c549bc7e",
+      "refresh_note": "The listing is not deterministic across time: stock changes. The SHA-256 covers the extract above, not a page; the identity hash covers the canonical identity value recorded with it."
+    },
+    {
+      "source_id": "src-mmbt3906-215-project",
+      "record_id": "rec-mmbt3906-215",
+      "document_title": "Wavefolder specification (single maintained circuit source)",
+      "document_number": "hardware/shared/gen/spec.py",
+      "revision": "3dfe4056742ec5946fcd6b9b2887794a851cabaa",
+      "document_date": "2026-12-23",
+      "authoritative_url": "https://github.com/Takazudo/tzdm-fold/blob/3dfe4056742ec5946fcd6b9b2887794a851cabaa/hardware/shared/gen/spec.py",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-12-23",
+      "authority_class": "PROJECT_GENERATOR",
+      "sha256": "3a304c6cb795f1c8e05d1ad85261fa05feac317ff608136cfcffa722b8778fde",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "not paginated",
+      "locator": "Section LINES and BOARDS; hardware/shared/gen/verify.py compares the board with kicad-cli 10.0.9 netlist exports",
+      "evidence_extract": "The only maintained electrical source: orderable lines, placements and nets."
+    }
+  ]
+}

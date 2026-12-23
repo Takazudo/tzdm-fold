@@ -1,0 +1,38 @@
+---
+title: "Next actions"
+description: "What is done, what is open, and what holds a prototype order."
+sidebar_position: 5
+---
+
+## The circuit is done and the board is next
+
+| Step | State |
+| --- | --- |
+| Circuit, netlist checks, simulation, parts evidence | Done |
+| [Board and panel](https://github.com/Takazudo/tzdm-fold/issues/3) | Open |
+| [3D viewer, parts list and complete documentation](https://github.com/Takazudo/tzdm-fold/issues/4) | Open |
+
+The [build epic](https://github.com/Takazudo/tzdm-fold/issues/1) has the record. This site is not live yet: the owner has the settings for all tzdm modules made together.
+
+## Holds before any prototype order
+
+| Hold | Settled by |
+| --- | --- |
+| Jack pad drills are held: the drawing callouts are not proven terminal sizes | Measure jacks from the fitted lot on the [tzdm-ao fit coupon](https://github.com/Takazudo/tzdm-ao/tree/ba6106f16a77505a587bb8daa672a2745f8407d5/hardware/coupons/wqp518ma-fit) |
+| Jack nut, washer, plug and knob sizes have no source; the checks use trial values | Measure the supplied hardware |
+| WQP518MA has no adopted order code | Choose a supplier and an exact orderable string |
+| The side of the header key against pin 1 | Compare one header with a real cable |
+| End resistance of the FOLD pot: the data sheet allows 500 Ω, and FOLD is silent only below about 190 Ω | Measure the pots. A 560 kΩ resistor for R19 covers the limit |
+| The BAV99 and fuse data sheets were read from distributor copies only | Read the originals |
+
+## Bench checks on the first board
+
+- Number and symmetry of the folds, and the trimmer settings that give them
+- Thump at OUT when FOLD CV steps
+- Hum and noise by ear
+- Sound with triangle and saw inputs
+- Force on the lower board end when a power cable or a plug goes in
+
+## Later work
+
+- Panel artwork.

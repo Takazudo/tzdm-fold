@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "skill": "component-nexperia-mmbt3906-215",
+  "records": [
+    {
+      "record_id": "rec-mmbt3906-215",
+      "line_id": "line-mmbt3906-215",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "MMBT3906,215",
+      "manufacturer": "Nexperia",
+      "lcsc": "C75549",
+      "package": "SOT23",
+      "source_ids": [
+        "src-mmbt3906-215-ds",
+        "src-mmbt3906-215-jlcpcb",
+        "src-mmbt3906-215-project"
+      ],
+      "fact_ids": [
+        "fact-mmbt3906-215-manufacturer",
+        "fact-mmbt3906-215-type-identity",
+        "fact-mmbt3906-215-pinout",
+        "fact-mmbt3906-215-limits",
+        "fact-mmbt3906-215-gain",
+        "fact-mmbt3906-215-lcsc-identity",
+        "fact-mmbt3906-215-application",
+        "fact-mmbt3906-215-procurement",
+        "fact-mmbt3906-215-mechanical-fit"
+      ],
+      "interaction_ids": [],
+      "open_domains": [
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    }
+  ]
+}

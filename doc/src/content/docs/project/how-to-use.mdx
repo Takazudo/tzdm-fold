@@ -1,0 +1,38 @@
+---
+title: "How to use it"
+description: "Patching the wavefolder, what the knobs do, and the power cable."
+sidebar_position: 2
+---
+
+## Start with a sine or a triangle
+
+1. Patch a sine or triangle of about ±5 V into IN, and OUT to a mixer.
+2. Turn LEVEL up. Turn BIAS to the middle.
+3. Turn FOLD up slowly. Near the bottom it acts like a volume knob. Then the peaks fold back, one fold after another, up to four on each side.
+
+A triangle folds into evenly spaced overtones. A sine sounds a little rounder. A saw folds too, but its sharp jump stays. A square wave has only two levels, so FOLD changes its volume and hardly its sound.
+
+The folds depend on the input level. A quiet input reaches fewer folds, and an uneven or drifting one folds unevenly.
+
+## Move FOLD with an envelope or an LFO
+
+- Patch an envelope into FOLD CV and turn CV depth to the right. FOLD sets the starting point.
+- With FOLD at zero and CV depth to the right, the module also opens and closes the sound: a zero envelope is silence.
+- CV depth to the left inverts the CV. Set FOLD high, and the envelope makes the sound duller.
+- 5 V at full depth covers the whole range of FOLD. FOLD and the CV add up. Beyond full FOLD the gain rises by up to 40 % and then stops.
+
+## BIAS makes the folds uneven
+
+In the middle the wave folds the same way on both sides, which gives odd overtones only. Off the middle, even overtones appear. A slow LFO into BIAS CV gives a moving, chorus-like tone.
+
+## What it does not do
+
+- **OUT carries sound only.** It is AC-coupled at 1.6 Hz, so do not use the module for control voltages.
+- A fast step at FOLD CV can give a quiet thump at OUT. How loud is an open bench question.
+- An input above ±5 V drives the folder past its last fold, where the output gets louder and clips softly. It does no harm.
+
+## Fit the power cable with the power off
+
+- The red stripe goes to the **−12 V** side: pins 1 and 2.
+- The shroud takes a keyed socket one way only. A fully reversed cable is also blocked by a diode in each rail.
+- The side of the key against pin 1 comes from a distributor copy of the drawing. Compare the first cable with the marking on the board.

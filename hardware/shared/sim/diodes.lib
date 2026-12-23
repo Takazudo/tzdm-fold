@@ -1,0 +1,9 @@
+* Data-sheet-fitted substitutes, not vendor SPICE models.
+* SS14: Vishay SS12-SS16 data sheet Fig. 3, typical readings. Copied from Takazudo/tzdm-ao@ba6106f
+* hardware/shared/sim/models/fitted-diodes.lib, where fit.py and its README give the fit.
+.model D_SS14_TYP D (IS=3.1177e-07 N=1.00 RS=0.07 EG=0.69 XTI=2 CJO=200p M=0.5 TT=10n BV=40 IBV=0.2m)
+* BAV99, one diode: fit.py, from the typical curves of the Nexperia data sheet of 1 July 2022, Fig. 1.
+.model D_BAV99_TYP D (IS=4.147e-09 N=1.886 RS=2.47 EG=1.145 XTI=3 CJO=1.5p M=0.33 VJ=0.6 TT=4n BV=100 IBV=0.5u)
+* MMBT3906: generic PNP, not a maker's model. BF 180 lies between the data sheet's minimum of 60 at 0.1 mA (80 at 1 mA) and the 300 of
+* its typical curve; CJE and CJC are the data sheet maxima (10 pF, 4.5 pF), TF gives its minimum fT of 250 MHz.
+.model Q_MMBT3906_GENERIC PNP (IS=1.4e-14 BF=180 VAF=20 CJE=10p CJC=4.5p TF=0.6n RB=10 KF=0)

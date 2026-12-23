@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "facts": [
+    {
+      "fact_id": "fact-mmbt3906-215-manufacturer",
+      "record_id": "rec-mmbt3906-215",
+      "source_id": "src-mmbt3906-215-ds",
+      "class": "PROJECT_STATE",
+      "value": "Nexperia",
+      "unit": "NONE",
+      "conditions": "Manufacturer.",
+      "locator": "Page 1 (index 0), title block and Section 1",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-mmbt3906-215-type-identity",
+      "record_id": "rec-mmbt3906-215",
+      "source_id": "src-mmbt3906-215-ds",
+      "class": "PROJECT_STATE",
+      "value": {
+        "type_number": "MMBT3906",
+        "package": "SOT23",
+        "marking": "7B%"
+      },
+      "unit": "NONE",
+      "conditions": "The data sheet lists the type number; the \",215\" packing suffix is named by the listing.",
+      "locator": "Sections Ordering information and Marking, tables, physical PDF index 1",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-mmbt3906-215-pinout",
+      "record_id": "rec-mmbt3906-215",
+      "source_id": "src-mmbt3906-215-ds",
+      "class": "PROJECT_STATE",
+      "value": "pin 1 B; pin 2 E; pin 3 C",
+      "unit": "NONE",
+      "conditions": "SOT23.",
+      "locator": "Table 2 Pinning information, physical PDF index 0",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-mmbt3906-215-limits",
+      "record_id": "rec-mmbt3906-215",
+      "source_id": "src-mmbt3906-215-ds",
+      "class": "ABSOLUTE_MAXIMUM",
+      "value": {
+        "VCBO_V": -40,
+        "VCEO_V": -40,
+        "VEBO_V": -6,
+        "IC_mA": -200,
+        "Ptot_mW": 250,
+        "Tj_C": 150
+      },
+      "unit": "V / mA / mW / C",
+      "conditions": "Tamb = 25 C.",
+      "locator": "Section Limiting values table, physical PDF index 1",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-mmbt3906-215-gain",
+      "record_id": "rec-mmbt3906-215",
+      "source_id": "src-mmbt3906-215-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": {
+        "hFE_min_at_0.1mA": 60,
+        "hFE_min_at_1mA": 80,
+        "hFE_min_at_10mA": 100,
+        "ICBO_max_nA": 50
+      },
+      "unit": "ratio / nA",
+      "conditions": "VCE = -1 V. The base current is an error of up to 2 % of the bias current, which the DRIVE trimmer takes out.",
+      "locator": "Section Characteristics table, hFE and ICBO rows, physical PDF index 3",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-mmbt3906-215-lcsc-identity",
+      "record_id": "rec-mmbt3906-215",
+      "source_id": "src-mmbt3906-215-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": {
+        "lcsc": "C75549",
+        "manufacturer": "Nexperia",
+        "mpn": "MMBT3906,215",
+        "variant": "listed model MMBT3906,215, brand Nexperia, package SOT-23; JLCPCB library Extended; stock 13105 on 2026-12-23 is a dated observation, not an allocation."
+      },
+      "unit": "NONE",
+      "conditions": "Distributor identity only; not stock allocation or assembly acceptance.",
+      "locator": "Section: public parts search row of C75549",
+      "provenance": "DISTRIBUTOR-IDENTITY",
+      "verdict": "CONFIRMED - distributor identity only",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-mmbt3906-215-application",
+      "record_id": "rec-mmbt3906-215",
+      "source_id": "src-mmbt3906-215-project",
+      "class": "PROJECT_STATE",
+      "value": "Q1 turns the control current into the LM13700 bias current. Placed as tzdm-fold-3u: Q1.",
+      "unit": "NONE",
+      "conditions": "Design choice. The simulated levels, loops and fault currents are in hardware/shared/sim/results.json. No board of this design has been built.",
+      "locator": "Section BOARDS: every part of this line",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NOT APPLICABLE",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-mmbt3906-215-procurement",
+      "record_id": "rec-mmbt3906-215",
+      "source_id": "src-mmbt3906-215-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": "C75549: 1 per module. No parts are ordered or allocated.",
+      "unit": "NONE",
+      "conditions": "Stock is an observation, not an allocation or order. Read the listing again before an order.",
+      "locator": "Section: procurement of this line; no allocation record exists",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-mmbt3906-215-mechanical-fit",
+      "record_id": "rec-mmbt3906-215",
+      "source_id": "src-mmbt3906-215-project",
+      "class": "PROJECT_STATE",
+      "value": "Land pattern, solder joint, placement and board fit are not physically checked.",
+      "unit": "NONE",
+      "conditions": "No assembled board exists.",
+      "locator": "Section: no assembled board exists",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    }
+  ]
+}

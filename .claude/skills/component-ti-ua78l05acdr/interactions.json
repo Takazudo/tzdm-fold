@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "interactions": [
+    {
+      "interaction_id": "int-ua78l05acdr-load",
+      "record_ids": [
+        "rec-ua78l05acdr"
+      ],
+      "fact_ids": [
+        "fact-ua78l05acdr-input-recommended",
+        "fact-ua78l05acdr-output-voltage",
+        "fact-ua78l05acdr-thermal"
+      ],
+      "conditions": "The loads are resistors and take about 1.6 mA. Every fold and bias level follows this voltage within its 5 % tolerance.",
+      "verdict": "NEEDS BENCH"
+    }
+  ]
+}

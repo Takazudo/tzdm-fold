@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "interactions": [
+    {
+      "interaction_id": "int-lm13700mx-nopb-thump",
+      "record_ids": [
+        "rec-lm13700mx-nopb"
+      ],
+      "fact_ids": [
+        "fact-lm13700mx-nopb-offset"
+      ],
+      "conditions": "A change of the offset with the bias current makes a jump at OUT when FOLD CV steps. Simulated for 0.1 mV (typical) and 3 mV (limit) in hardware/shared/sim/results.json.",
+      "verdict": "NEEDS BENCH"
+    },
+    {
+      "interaction_id": "int-lm13700mx-nopb-noise",
+      "record_ids": [
+        "rec-lm13700mx-nopb"
+      ],
+      "fact_ids": [
+        "fact-lm13700mx-nopb-noise"
+      ],
+      "conditions": "The noise at full FOLD comes from the output noise current. Both halves run in parallel at half the current each, which lowers it.",
+      "verdict": "NEEDS BENCH"
+    }
+  ]
+}

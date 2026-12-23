@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "pin_maps": [
+    {
+      "pin_map_id": "pinmap-mmbt3906-215",
+      "record_id": "rec-mmbt3906-215",
+      "symbol": "MMBT3906",
+      "footprint": "SOT-23",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "B",
+          "footprint_pad": "1",
+          "function": "base",
+          "net": "Q1: VSUM_B"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "E",
+          "footprint_pad": "2",
+          "function": "emitter, on the summing node",
+          "net": "Q1: VSUM"
+        },
+        {
+          "symbol_pin": "3",
+          "name": "C",
+          "footprint_pad": "3",
+          "function": "collector, towards the LM13700 bias pins",
+          "net": "Q1: VSUM_C"
+        }
+      ],
+      "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with kicad-cli netlist exports"
+    }
+  ]
+}
