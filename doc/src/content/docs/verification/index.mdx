@@ -15,9 +15,9 @@ All results are checks on committed files and simulations. There are no bench me
 | Folds at full FOLD, input ±5 V | 4 per side at 25 °C, 3 from 5 to 45 °C | 4 per side from 5 to 45 °C |
 | DRIVE and OFFSET range, over gain 6.7 to 13 mS, offset ±4 mV and trimmer tolerance | inside 3 to 97 % of the travel | 5 to 85 % |
 | OUT with a ±5 V sine, FOLD 25 to 100 % | peaks of 3 to 6 V | 3.2 to 3.9 V |
-| OUT with every knob and CV at its end, input ±5 V | 9 V or less | 7.0 V |
-| Input ±10 V | may clip, must recover | 9.9 V, recovers |
-| FOLD at zero, 1 % pot end resistance | 80 dB below full | 124 dB |
+| OUT with every control and CV at its end, input ±5 V | 9 V or less | 6.8 V |
+| Input ±10 V | may clip, must recover | 10.4 V, recovers |
+| FOLD at zero, 1 % end resistance | 80 dB below full | 124 dB |
 | Distortion at FOLD 5 % | 3 % or less | 2.5 % |
 | CV depth | −1 to +1 within 3 %, zero in the middle within 1 % | ±0.98, 0.000 |
 | BIAS in the middle | 30 mV of drive or less | 9 mV; 25 mV with every resistor 1 % off |
@@ -25,6 +25,7 @@ All results are checks on committed files and simulations. There are no bench me
 | Noise at OUT, full FOLD | 3 mV RMS or less | 1.2 mV by the model, 2.8 mV by the data sheet curve |
 | Noise at OUT, FOLD at zero | 0.3 mV or less | 0.13 mV |
 | Phase margin of every amplifier, 0 to 10 nF at OUT | 45 degrees or more | 67 degrees |
+| Lamps | FOLD 1 to 1.5 mA at full and dark at zero, LEVEL 0.4 mA or more on average at full, never above 10 mA | 1.1 mA, 0.6 mA, at most 3.9 mA |
 | LM13700 bias current on a 12.6 V bus | 0.7 mA or less for each half | 0.28 mA |
 | OUT shorted | output resistor below 0.25 W | 0.12 W |
 | ±12 V on every input, module on or off | below 10 mA into a pin | 0.12 mA |
@@ -36,7 +37,7 @@ What the numbers do not cover:
 - **The op amps are a simple 10 MHz model** in every gate except the phase margin. With the TI model in every place the simulator finds no operating point.
 - **The diodes and the PNP are not maker models.** The BAV99 is a fit to its data sheet curve, within 3 mV. The PNP is generic.
 - **The LM13700 model is typical.** Gain spread and offset are added by hand, and the maker says that the model overstates the bandwidth.
-- **The end resistance of the pots.** The data sheet allows 5 %, and FOLD is silent up to about 2 %.
+- **The lamps are a generic red model**, fitted to nothing but the 1.8 V of the data sheet at 20 mA. How bright 1 mA looks is a bench question.
 
 `sim/plots.py` draws the curves on the [architecture page](/docs/architecture/) from the same circuit.
 
@@ -50,9 +51,9 @@ The scripts download the TI and LM13700 models and check their hashes. `run.py -
 | --- | --- |
 | Library and schematic regeneration | Committed files match their generators exactly |
 | Electrical rules | No finding |
-| Netlist | The whole circuit is traced from the jacks and the header by data sheet pin numbers, with every value, diode direction, pot direction, supply and unused pin |
+| Netlist | The whole circuit is traced from the jacks and the header by data sheet pin numbers, with every value, diode and lamp direction, slider and pot direction, supply and unused pin |
 
-46 deliberately broken copies, such as a reversed diode, swapped transistor pins or a pot that turns the wrong way, must be rejected.
+54 deliberately broken copies, such as a reversed diode, swapped transistor pins or a slider that runs the wrong way, must be rejected.
 
 ## The board and panel pass their checks
 
@@ -62,12 +63,12 @@ The same script rebuilds the board and compares every file. The results are on t
 | --- | --- |
 | Design rules with schematic parity | 0 violations, 0 unconnected |
 | Copper | Every net is one separate piece, traced from the shapes without trusting net names |
-| Fit | 54 distances between bodies, pads, holes, knobs, plugs and the cable, after tolerances or trial allowances |
-| Phase margin with the finished tracks | 67.9 degrees at the worst amplifier, limit 45 |
+| Fit | 70 distances between bodies, pads, holes, slots, levers, knobs, plugs and the cable, after tolerances or trial allowances |
+| Phase margin with the finished tracks | 67.1 degrees at the worst amplifier, limit 45 |
 
-The last check adds a capacitor to ground at every net: 0.1 pF for each millimetre of track and 0.5 pF for each pad and via. The output of the LM13700 gets 5.4 pF this way.
+The last check adds a capacitor to ground at every net: 0.1 pF for each millimetre of track and 0.5 pF for each pad and via. The output of the LM13700 gets 4.4 pF this way.
 
-56 deliberate faults in the layout must be rejected as well.
+71 deliberate faults in the layout must be rejected as well.
 
 `bash verification/validate.sh` checks the simulation record, the fit, component evidence, generated pages, links and what the site publishes. It needs no KiCad.
 
@@ -77,4 +78,4 @@ The last check adds a capacitor to ground at every net: 0.1 pF for each millimet
 | --- | --- |
 | Folds, levels, thump, noise, supply current | No board exists |
 | Jack terminal fit in the held drills | No jack measured yet; use the [tzdm-ao fit coupon](https://github.com/Takazudo/tzdm-ao/tree/ba6106f16a77505a587bb8daa672a2745f8407d5/hardware/coupons/wqp518ma-fit) |
-| Board, panel, knob and power cable fit | No board exists |
+| Board, panel, slider, knob and power cable fit | No board exists |

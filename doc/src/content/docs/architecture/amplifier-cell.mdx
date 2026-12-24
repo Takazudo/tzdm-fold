@@ -23,12 +23,12 @@ flowchart TB
 | --- | --- |
 | Law | total bias current = sum of (V / R) − 8 µA. A negative sum gives none |
 | Inputs | Any number, each through its own resistor into `VSUM`, which stays at 0 V |
-| Dead zone | 1.5 MΩ to −12 V takes 8 µA, 2 % of the range here. A knob that does not quite reach 0 V is still silent |
+| Dead zone | 1.5 MΩ to −12 V takes 8 µA, 2 % of the range here. A slider that does not quite reach 0 V is still silent |
 | Ceiling | The transistor saturates. With 39 kΩ for each half: 0.28 mA each on a 12.6 V bus. It protects the chip, whose limit is 2 mA, but follows the supply and is not an exact stop |
 | Reverse diode | Holds `VSUM` at 0 V while the sum is negative |
 | Compensation | 100 pF from the op amp output to `VSUM`, 1 kΩ to the base. Phase margin 67 degrees from 5 µA to the ceiling |
 
-A 10 kΩ knob that feeds 12.1 kΩ directly reads about 41 % in the middle of its travel. That suits FOLD. Use a buffer or a larger resistor where a linear knob matters.
+A 10 kΩ slider or pot that feeds 12.1 kΩ directly reads about 41 % in the middle of its travel. That suits FOLD. Use a buffer or a larger resistor where a linear control matters.
 
 ## Signal half: voltage in, voltage out
 
@@ -55,7 +55,7 @@ Gain first, then offset, because the gain trimmer also moves the offset. The [ca
 | Phase margin of the control half, worst case | 67 degrees |
 | Phase margin of the signal half | 73 degrees |
 | Highest bias current for each half | 0.28 mA |
-| Signal left at zero gain, 1 % end resistance of the knob | −124 dB |
+| Signal left at zero gain, 1 % end resistance of the slider | −124 dB |
 | Travel used by the gain and offset trimmers over all spreads | 5 to 76 %, 8 to 85 % |
 
 The [verification page](/docs/verification/) has every gate with its limit.
@@ -76,7 +76,7 @@ With one half, leave out the second bias net: `signal_half()` and `control_half(
 
 - **Control feedthrough.** The input offset changes with the bias current, by 0.1 mV typically and up to 3 mV by the data sheet. One trimmer cannot follow a change. In this module a full step of FOLD CV gives about 0.3 V at OUT, and 3.2 V at the limit. In a mixer or a clean amplifier this is the first thing to check.
 - **The ceiling is not a gain limit.** If the gain must stop at exactly 1, limit the control voltage before the cell.
-- **End resistance of a knob.** The Bourns data sheet allows up to 500 Ω. The dead zone covers about 190 Ω. With 560 kΩ instead of 1.5 MΩ it covers the limit, at the price of 5 % of dead travel.
+- **End resistance of a pot.** The slider for FOLD has at most 20 Ω, and the dead zone covers about 190 Ω. The Bourns PTV09A pots may have up to 500 Ω. With 560 kΩ instead of 1.5 MΩ it covers that too, at the price of 5 % of dead travel.
 - **The maker's model is typical only.** It has no spread and no offset, and it overstates the bandwidth.
 - **The output pins are current outputs.** They may be joined, and the symbol marks them passive for that reason.
 
