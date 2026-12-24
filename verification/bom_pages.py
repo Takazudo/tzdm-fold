@@ -68,7 +68,7 @@ sidebar_position: 1
 | --- | --- | --- | --- | --- |
 {table}
 
-The rear surface-mount parts are for machine assembly, though an experienced builder can hand-solder them. The header, the pots and the jacks are soldered by hand. Two pots look the same: RV2 is the 100 k one. The jacks need their own nuts and washers, whose sizes have no source yet. The list also needs one board, one panel, four knobs for 6 mm shafts and the rack screws for your case.
+The rear surface-mount parts are for machine assembly, though an experienced builder can hand-solder them. The header, the pots and the jacks are soldered by hand. RV2 is the small pot without a knob. The jacks need their own nuts and washers, whose sizes have no source yet. The list also needs one board, one panel, three knobs for 6 mm shafts and the rack screws for your case.
 '''
 
 
