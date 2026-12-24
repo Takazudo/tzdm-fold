@@ -10,11 +10,11 @@ Eurorack 3U wavefolder with voltage control of FOLD and BIAS. **Physical hold:**
 
 | Item | Value |
 | --- | --- |
-| Panel | 30.00 × 128.50 mm (6HP), 2.0 mm black anodised aluminium, white print |
+| Panel | 30.00 × 128.50 mm (6HP), 1.5 mm black anodised aluminium, white print |
 | Board | 29.7 × 109.8 mm, 2 layers, 1.6 mm |
 | Parts | 91: four jacks, two sliders with a lamp in the lever, one knob pot and one small pot on the front, everything else on the rear |
 | Rows | Jacks and pots 16.00 mm apart, columns 16.80 mm apart |
-| Depth behind the panel | 28.7 mm to the top of the plugged cable socket, about 39 mm with a cable bend |
+| Depth behind the panel | 29.7 mm to the top of the plugged cable socket, about 40 mm with a cable bend |
 | Fixing | Two slots for M3, 10.28 × 3.2 mm: top right and bottom left |
 
 ![Front and rear views of the board with two sliders, four jacks, two potentiometers, two trimmers and the power header](/img/tzdm-fold-3u/layout.svg)
@@ -26,7 +26,7 @@ Eurorack 3U wavefolder with voltage control of FOLD and BIAS. **Physical hold:**
 | Row 2 | BIAS CV | BIAS |
 | Row 3 | IN | OUT, 3.2 mm lower |
 
-Both sliders have 30 mm of travel, and up is more. CV depth is a small pot without a knob, because it is set now and then. Its 6 mm shaft stands 14 mm out of the panel, with a white line on top. CV depth and BIAS have their zero in the middle and click there. The panel names every part. The board names every jack, slider, pot and trimmer on its rear side.
+Both sliders have 30 mm of travel, and up is more. CV depth is a small pot without a knob, because it is set now and then. Its 6 mm shaft stands 13.5 mm out of the panel, with a white line on top. CV depth and BIAS have their zero in the middle and click there. The panel names every part. The board names every jack, slider, pot and trimmer on its rear side.
 
 [Parts list](/docs/project/tzdm-fold-3u/bom/)
 
@@ -98,8 +98,8 @@ The calculation has a diode at each side of the header. Moving the diodes above 
 | 100 nF capacitors | 2.9 mm or less from the supply pins |
 | Trimmers to the plugged power cable | 12 mm |
 | Thread in front of the jack nut | 1.4 mm |
-| Shaft in front of the panel | 14.0 mm |
-| Slider lever in front of the panel | 6.0 mm nominal, 4.7 mm at the worst tolerances |
+| Shaft in front of the panel | 13.5 mm |
+| Slider lever in front of the panel | 5.5 mm nominal, 4.2 mm at the worst tolerances |
 | Slider lever in its slot | 0.475 mm on each side, 0.175 mm left after tolerances |
 | Finger room: lever to lever, lever to an 8 mm plug, lever to the knob | 14.8, 10.4 and 11.4 mm |
 | Ø12 mm knob to a Ø8 mm plug | 6.80 mm in the same row, 3.68 mm to the same module next door |
@@ -107,14 +107,14 @@ The calculation has a diode at each side of the header. Moving the diodes above 
 
 The checks also reject 71 deliberate faults, such as swapped ends of a potentiometer, a cut amplifier input or a folding diode beside the regulator.
 
-## Solder the header before the panel parts
+## JLCPCB assembles the board, the panel comes last
 
-1. Fit the rear surface-mount parts.
-2. Fit the header on the rear and solder it from the front.
-3. Put the jacks, sliders and potentiometers into the front of the board without solder. **RV2, CV depth, is the small one, 100 kΩ, with its terminals down.** RV3, BIAS, is 10 kΩ and gets a knob. A slider fits only one way round: four pins point down, two up.
-4. Fit the panel and tighten the jack nuts. The jacks set the distance between the panel and the board, 9.0 mm.
-5. Press the potentiometers flat on the board until their lugs snap in. **Turn both to their click.** Press the sliders flat and check that both levers run freely in their slots.
-6. Solder all panel parts from the rear with no-clean solder, the pots only once and for 3 seconds at 350 °C or less. The sliders must not be washed.
+Goal: [JLCPCB assembles everything](https://tzdm.zudolab.dev/docs/architecture/rules/#jlcpcb-assembles-everything). Parts that it cannot get are on the [list in tzdm-central](https://tzdm.zudolab.dev/docs/project/hand-parts/#parts-that-do-not-fit-the-rule-yet).
+1. Look along the board: every front part must lie flat on it. Correct one that does not.
+2. Compare the key slot of the header with pin 1. **RV2, CV depth, is the small pot, 100 kΩ, with its terminals down.** RV3, BIAS, is 10 kΩ and gets a knob. The four pins of a slider point down, two up.
+3. **Do not wash the board** once the sliders are on it. JLCPCB must know this before an order. For a pot that you solder yourself: once, for 3 seconds at 350 °C or less, turned to its click.
+4. Put the panel over the threads. It lies on the steps of the jacks, 10.0 mm in front of the board. Centre the jacks in their holes, put the [washers](https://tzdm.zudolab.dev/docs/architecture/panels/#jack-holes-and-washers) on, and tighten the jack nuts.
+5. Check that both levers run freely in their slots.
 
 ## Holds
 
