@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Project symbol, footprint and 3D model library.
 
-    python3 library.py --osc PATH --noise PATH           # rebuild from checkouts of the two source repositories
-    python3 library.py --check                           # offline: committed files match the receipt and the generated files
-    python3 library.py --check --osc PATH --noise PATH   # also rebuild from the checkouts and compare
+    python3 library.py --sources DIR           # rebuild from checkouts of the source repositories, DIR/tzdm-osc and so on
+    python3 library.py --check                 # offline: committed files match the receipt and the generated files
+    python3 library.py --check --sources DIR   # also rebuild from the checkouts and compare
 
-Most symbols and all footprints and package models are copies from tzdm-osc and tzdm-noise with only the library name changed:
+Most symbols and all footprints and package models are copies from other tzdm repositories with only the library name changed:
 pads and drills are untouched. The symbols of the LM13700, the BAV99 and the MMBT3906 are drawn here from their data sheets.
 """
 from __future__ import annotations
@@ -26,11 +26,14 @@ from core import block  # noqa: E402
 
 LIBDIR = HERE.parent / 'lib'
 SOURCES = {'osc': ('https://github.com/Takazudo/tzdm-osc', '87f8784da3b4b57fe1f4a2c9a7a963c74fe0aa1e'),
-           'noise': ('https://github.com/Takazudo/tzdm-noise', '5e3008f9bd9ba24a3d1baa46123d8f7daa53a4ef')}
+           'noise': ('https://github.com/Takazudo/tzdm-noise', '5e3008f9bd9ba24a3d1baa46123d8f7daa53a4ef'),
+           'central': ('https://github.com/Takazudo/tzdm-central', '889b09c55b233bce86bba1597c8affa99267cc2b'),
+           'scopes': ('https://github.com/Takazudo/tzdm-scopes', '726d8d6a9d676d1aa53a7fc83476d1d98c22b80e')}
 FOLDER = 'hardware/shared/lib'
 SYM, RECEIPT = f'{spec.LIB}.kicad_sym', 'library-receipts.json'
 COPIED = {**dict.fromkeys(('WQP518MA', 'OPA4197IPWR', 'D_Schottky', 'Conn_02x05_Odd_Even', 'Polyfuse', 'R', 'C', 'PTV09A', 'TC33X', 'PWR_FLAG'), 'osc'),
-          'UA78L05ACDR': 'noise'}
+          'UA78L05ACDR': 'noise', 'RV09AF': 'scopes'}
+POTS = {spec.POT_FP: 'central', spec.SMALL_FP: 'scopes'}        # footprints that do not come from tzdm-osc
 FOOTPRINTS = sorted({fp for _, _, fp, *_ in spec.LINES.values()})
 MESHES = [fp for fp in FOOTPRINTS if fp not in spec.THROUGH_FP and fp != spec.TRIM_FP]
 WRLS = ('IC_SOIC-16_3.9x9.9', 'IC_SOIC-8_3.9x4.9', 'IC_SOT-23', 'IC_TSSOP-14_4.4x5.0')
@@ -95,21 +98,36 @@ def shape_file(fp: str) -> str:
     return f'{spec.LIB}.3dshapes/{fp}.wrl'
 
 
+def shown(paths: dict[str, Path], repo: str, path: str) -> bytes:
+    return subprocess.run(['git', '-C', str(paths[repo]), 'show', f'{SOURCES[repo][1]}:{path}'], check=True, capture_output=True).stdout
+
+
+def footprint(paths: dict[str, Path], fp: str) -> tuple[bytes, str, bytes, str]:
+    """(footprint with the library name of this project, repository, original, its path)."""
+    repo = POTS.get(fp, 'osc')
+    path = f'catalog/footprints/{fp}.kicad_mod' if repo == 'central' else f'{FOLDER}/tzdm-{repo}.pretty/{fp}.kicad_mod'
+    raw = shown(paths, repo, path)
+    return raw.replace(f'tzdm-{repo}'.encode(), spec.LIB.encode()), repo, raw, path
+
+
 def build(paths: dict[str, Path]) -> dict[str, bytes]:
     def show(repo, name):
-        return subprocess.run(['git', '-C', str(paths[repo]), 'show', f'{SOURCES[repo][1]}:{FOLDER}/{name}'], check=True, capture_output=True).stdout
+        return shown(paths, repo, f'{FOLDER}/{name}')
     there = lambda name, repo='osc': name.replace(spec.LIB, f'tzdm-{repo}')
-    texts = {r: show(r, f'tzdm-{r}.kicad_sym').decode() for r in SOURCES}
+    texts = {r: show(r, f'tzdm-{r}.kicad_sym').decode() for r in sorted(set(COPIED.values()))}
     symbols = [block(texts[r], f'(symbol "{name}"').replace(f'tzdm-{r}', spec.LIB) for name, r in COPIED.items()] + own_symbols()
     out = {SYM: ('(kicad_symbol_lib\n  (version 20241209)\n  (generator "tzdm_fold_library")\n  (generator_version "10.0")\n  '
                  + '\n  '.join(symbols) + '\n)\n').encode()}
     origin = {SYM: {'from': 'symbols of both source repositories and symbols drawn by hardware/shared/gen/library.py',
                     'source_sha256': {f'{r}: {FOLDER}/tzdm-{r}.kicad_sym': sha(t.encode()) for r, t in texts.items()}}}
     source_receipt = json.loads(show('osc', RECEIPT))['files']
-    for name in [*(f'{spec.LIB}.pretty/{fp}.kicad_mod' for fp in FOOTPRINTS), *(shape_file(w) for w in WRLS), *(f'packages/{fp}.glb' for fp in MESHES)]:
-        raw = show('osc', there(name))
-        out[name] = raw.replace(b'tzdm-osc', spec.LIB.encode()) if name.endswith('.kicad_mod') else raw
-        origin[name] = {'repository': 'osc', 'from': f'{FOLDER}/{there(name)}', 'source_sha256': sha(raw), 'change': 'none' if raw == out[name] else 'library name only',
+    for fp in FOOTPRINTS:
+        name = f'{spec.LIB}.pretty/{fp}.kicad_mod'
+        out[name], repo, raw, path = footprint(paths, fp)
+        origin[name] = {'repository': repo, 'from': path, 'source_sha256': sha(raw), 'change': 'none' if raw == out[name] else 'library name only'}
+    for name in [*(shape_file(w) for w in WRLS), *(f'packages/{fp}.glb' for fp in MESHES)]:
+        out[name] = show('osc', there(name))
+        origin[name] = {'repository': 'osc', 'from': f'{FOLDER}/{there(name)}', 'source_sha256': sha(out[name]), 'change': 'none',
                         **{k: source_receipt[there(name)][k] for k in ('fidelity', 'licence', 'step', 'step_sha256') if k in source_receipt[there(name)]}}
     for fp in model_geometry.KIND:
         out[shape_file(fp)] = model_geometry.wrl(fp).encode()
@@ -132,26 +150,24 @@ def check() -> list[str]:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    for name in SOURCES:
-        ap.add_argument(f'--{name}', type=Path)
+    ap.add_argument('--sources', type=Path, metavar='DIR')
     ap.add_argument('--check', action='store_true')
     a = ap.parse_args()
-    paths = {name: getattr(a, name) for name in SOURCES}
-    if not a.check and not all(paths.values()):
-        ap.error('--osc PATH and --noise PATH are required to rebuild')
+    paths = {name: a.sources / f'tzdm-{name}' for name in SOURCES} if a.sources else {}
+    if not a.check and not paths:
+        ap.error('--sources DIR is required to rebuild')
     if not a.check:                 # the part shapes read their footprints
         for fp in model_geometry.KIND:
             name = f'{spec.LIB}.pretty/{fp}.kicad_mod'
             (LIBDIR / name).parent.mkdir(parents=True, exist_ok=True)
-            (LIBDIR / name).write_bytes(subprocess.run(['git', '-C', str(a.osc), 'show', f'{SOURCES["osc"][1]}:{FOLDER}/{name.replace(spec.LIB, "tzdm-osc")}'],
-                                                       check=True, capture_output=True).stdout.replace(b'tzdm-osc', spec.LIB.encode()))
-    files = build(paths) if all(paths.values()) else {}
+            (LIBDIR / name).write_bytes(footprint(paths, fp)[0])
+    files = build(paths) if paths else {}
     if a.check:
         problems = check() + [f'{k}: differs from a rebuild' for k, v in files.items() if (LIBDIR / k).read_bytes() != v]
         for p in problems:
             print('FAIL', p)
         if not problems:
-            print('PASS library matches its receipt' + (' and a rebuild from both sources' if files else ''))
+            print('PASS library matches its receipt' + (' and a rebuild from its sources' if files else ''))
         return 1 if problems else 0
     for k, v in files.items():
         (LIBDIR / k).parent.mkdir(parents=True, exist_ok=True)
