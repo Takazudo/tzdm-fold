@@ -1,5 +1,5 @@
 {
- "circuit_sha256": "9884d99f8af2fee4acde22fde033aa7d31da6f89f9876beb69349d1c693b2788",
+ "circuit_sha256": "d1ccd68ae8749d4c5667cd76eecce5b948c43c88ac30f592271e53643c90031f",
  "models": [
   {
    "part": "OPA4197IPWR (the model covers OPAx197)",
@@ -57,7 +57,7 @@
      ],
      "OFFSET": [
       0.075,
-      0.85
+      0.851
      ]
     }
    }
@@ -79,8 +79,8 @@
    "limit": "9 V peak or less with IN 5 V at every extreme; with IN 10 V it may clip but must recover",
    "status": "PASS",
    "found": {
-    "IN 5 V": 6.99,
-    "IN 10 V": 9.85,
+    "IN 5 V": 6.76,
+    "IN 10 V": 10.38,
     "left 0.1 s after the overload, V": 0.0088
    }
   },
@@ -88,15 +88,15 @@
    "limit": "signal 80 dB or more below full with FOLD at zero (1 % end resistance) or a negative CV sum",
    "status": "PASS",
    "found": {
-    "FOLD zero, dB": -124.5,
-    "CV sum -5 V, dB": -109.5
+    "FOLD zero, dB": -123.7,
+    "CV sum -5 V, dB": -109.3
    }
   },
   "sine": {
    "limit": "THD 3 % or less at FOLD 5 %, 200 Hz sine of 5 V",
    "status": "PASS",
    "found": {
-    "THD, %": 2.52,
+    "THD, %": 2.55,
     "OUT peak, V": 1.46
    }
   },
@@ -154,11 +154,35 @@
     "control half, FOLD 10.0%": 67.6,
     "control half, FOLD 50.0%": 67.5,
     "control half, FOLD 100.0%": 67.7,
+    "FOLD lamp, 60%": 70.0,
+    "FOLD lamp, zero": 80.6,
+    "FOLD lamp, dark": 69.8,
+    "LEVEL lamp": 76.8,
     "control half, ceiling": 67.6,
-    "out, 0 nF": 122.1,
-    "out, 0.1 nF": 134.4,
-    "out, 1 nF": 133.2,
-    "out, 10 nF": 132.6
+    "out, 0 nF": 123.1,
+    "out, 0.1 nF": 135.8,
+    "out, 1 nF": 134.8,
+    "out, 10 nF": 134.3
+   }
+  },
+  "lamps": {
+   "limit": "lamps: FOLD 1 to 1.5 mA at full, dark at zero and with a negative sum, LEVEL 0.4 mA or more on average at full and dark at zero; 10 mA or less at every extreme",
+   "status": "PASS",
+   "found": {
+    "FOLD full, half, mA": [
+     1.12,
+     0.47
+    ],
+    "FOLD zero, negative sum, mA": [
+     0.011,
+     -1.103
+    ],
+    "LEVEL full, mean and peak, mA": [
+     0.57,
+     1.77
+    ],
+    "LEVEL zero, mean, mA": 0.006,
+    "largest, mA": 3.91
    }
   },
   "bias_current": {

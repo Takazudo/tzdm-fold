@@ -43,6 +43,7 @@ PINS = {
     'diodes': {'1': 'a', '2': 'k', '3': 'mid'},                                                                            # BAV99: anode 1, cathode 2, 3 common
     'schottky': {'1': 'k', '2': 'a'},                                                                                      # D_SMA footprint: pad 1 is the cathode band
     **dict.fromkeys(('pot10k', 'small100k'), {'1': 'ccw', '2': 'wiper', '3': 'cw', '4': 'tab', '5': 'tab'}),                 # PTV09A and RV09AF drawings
+    'slider': {'1': 'low', '2': 'wiper', '3': 'high', 'L': 'lamp-a', 'E': 'lamp-k', 'B': 'free'},                          # PTL drawing; the polarity of L and E is a hold
     **dict.fromkeys(('trim1k', 'trim10k'), {'1': 'ccw', '2': 'wiper', '3': 'cw'}),                                         # TC33X drawing
     'jack': {'T': 'tip', 'TN': 'switch', 'S': 'sleeve'},
 }
@@ -145,14 +146,14 @@ def _power(t: Trace) -> None:
         t.need(t.across(middle, 'fuse', label) == supply, f'{label}: the fuse does not feed {supply}')
         t.between(supply, gnd, '10u', f'{label}, bulk')
         near = sum(1 for r in {r for r, _ in t.nets.get(supply, ())} if t.kinds[r] == '100n' and {t.at.get((r, p)) for p in '12'} == {supply, gnd})
-        t.need(near == 3, f'{supply} has {near} decoupling capacitors, needs 3')
-    t.holds(vcc, 'fuse 10u 3*100n 2*opamp.v+ ota.v+ 100R', 'VCC')
-    t.holds(vee, 'fuse 10u 3*100n 2*opamp.v- ota.v- 1.5M', 'VEE')
+        t.need(near == 4, f'{supply} has {near} decoupling capacitors, needs 4')
+    t.holds(vcc, 'fuse 10u 4*100n 3*opamp.v+ ota.v+ 100R', 'VCC')
+    t.holds(vee, 'fuse 10u 4*100n 3*opamp.v- ota.v- 1.5M', 'VEE')
     feed = t.across(vcc, '100R', '+5 V supply')
     t.holds(feed, '100R 1u regulator.in', '+5 V supply, regulator input')
     t.between(feed, gnd, '1u', '+5 V supply, regulator input')
     t.between(p5, gnd, '10u', '+5 V supply, output')
-    t.holds(p5, 'regulator.out 10u 2*pot10k.cw trim10k.cw 330k 130k', '+5 V loads')
+    t.holds(p5, 'regulator.out 10u pot10k.cw slider.high trim10k.cw 330k 130k', '+5 V loads')
     for ref, kind in t.kinds.items():
         if kind == 'regulator':
             t.need(all(t.at.get((ref, p)) == gnd for p in '2367') and all(t.loose((ref, p)) for p in '45'), f'{ref}: ground or unused pins are wrong')
@@ -175,8 +176,12 @@ def check_nets(board: str, nets: dict[str, set], kinds: dict[str, str] | None = 
             t.need(t.at.get((ref, 'TN')) == gnd, f'{name} jack: switch contact is on {t.at.get((ref, "TN"))}, not GND')
     pot = {}
     for ref, (name, *_) in spec.POTS.items():
-        pot[name] = {n: t.pin(ref, n) for n in ('ccw', 'wiper', 'cw')}
-        t.need(all(t.at.get((ref, p)) == gnd for p in '45'), f'{name} pot: a mounting tab is not on GND')
+        if kinds.get(ref) == 'slider':
+            pot[name] = {n: t.pin(ref, n) for n in ('low', 'wiper', 'high', 'lamp-a', 'lamp-k')}
+            t.need(t.loose((ref, 'B')), f'{name} slider: pin B is connected')
+        else:
+            pot[name] = {n: t.pin(ref, n) for n in ('ccw', 'wiper', 'cw')}
+            t.need(all(t.at.get((ref, p)) == gnd for p in '45'), f'{name} pot: a mounting tab is not on GND')
 
     # CV depth: (2 w - 1) times the CV.
     t.holds(tip['FOLD CV'], 'jack.tip 100k small100k.cw', 'FOLD CV')
@@ -189,11 +194,11 @@ def check_nets(board: str, nets: dict[str, set], kinds: dict[str, str] | None = 
     t.holds(plus, '10k opamp.in+', 'CV depth')
     t.holds(pot['CV depth']['wiper'], '10k small100k.wiper', 'CV depth')
     t.between(plus, pot['CV depth']['wiper'], '10k', 'CV depth')
-    t.holds(depth, 'opamp.out 100k 22p 12.1k', 'CV depth')
+    t.holds(depth, 'opamp.out 2*100k 22p 12.1k', 'CV depth')
 
     # Control half
-    t.need((pot['FOLD']['ccw'], pot['FOLD']['cw']) == (gnd, p5), 'FOLD pot: clockwise is not +5 V')
-    t.holds(pot['FOLD']['wiper'], 'pot10k.wiper 12.1k', 'FOLD')
+    t.need((pot['FOLD']['low'], pot['FOLD']['high']) == (gnd, p5), 'FOLD slider: up is not +5 V')
+    t.holds(pot['FOLD']['wiper'], 'slider.wiper 12.1k 100k', 'FOLD')
     vsum = t.across(pot['FOLD']['wiper'], '12.1k', 'FOLD')
     t.between(depth, vsum, '12.1k', 'CV depth to the summing node')
     t.holds(vsum, '2*12.1k 1.5M opamp.in- pnp.e 100p diodes.mid', 'summing node')
@@ -271,11 +276,11 @@ def check_nets(board: str, nets: dict[str, set], kinds: dict[str, str] | None = 
     # Clamp, LEVEL, AC coupling, output
     t.holds(last, f'{behind} 1k', 'overload clamp')
     clamp = t.across(last, '1k', 'overload clamp')
-    t.holds(clamp, '1k diodes.mid pot10k.cw', 'overload clamp')
+    t.holds(clamp, '1k diodes.mid slider.high', 'overload clamp')
     pair, _ = t.owner(clamp, 'diodes.mid', 'overload clamp')
     t.need(pair and t.at.get((pair, '1')) == t.at.get((pair, '2')) == gnd, 'overload clamp: not one diode each way to GND')
-    t.need((pot['LEVEL']['ccw'], pot['LEVEL']['cw']) == (gnd, clamp), 'LEVEL pot: clockwise is not the clamp')
-    t.holds(pot['LEVEL']['wiper'], 'pot10k.wiper 100n-c0g', 'LEVEL')
+    t.need((pot['LEVEL']['low'], pot['LEVEL']['high']) == (gnd, clamp), 'LEVEL slider: up is not the clamp')
+    t.holds(pot['LEVEL']['wiper'], 'slider.wiper 100n-c0g', 'LEVEL')
     plus = t.across(pot['LEVEL']['wiper'], '100n-c0g', 'AC coupling')
     t.holds(plus, '100n-c0g 1M opamp.in+', 'AC coupling')
     t.between(plus, gnd, '1M', 'AC coupling')
@@ -284,9 +289,26 @@ def check_nets(board: str, nets: dict[str, set], kinds: dict[str, str] | None = 
     t.between(minus, out, '13.3k', 'output amplifier')
     t.between(minus, out, '22p', 'output amplifier')
     t.between(minus, gnd, '1k', 'output amplifier')
-    t.holds(out, 'opamp.out 13.3k 22p 1k-out', 'output amplifier')
+    t.holds(out, 'opamp.out opamp.in+ 13.3k 22p 1k-out', 'output amplifier')
     t.holds(tip['OUT'], 'jack.tip 1k-out', 'OUT')
     t.between(out, tip['OUT'], '1k-out', 'OUT')
+
+    # Lamps: the slider's lamp in the feedback of an amplifier, its current set by 2.2k to GND, one diode the other way round
+    half = t.across(pot['FOLD']['wiper'], '100k', 'FOLD lamp')
+    t.holds(half, '2*100k opamp.in+', 'FOLD lamp'), t.between(half, depth, '100k', 'FOLD lamp, CV')
+    for name, source in (('FOLD', half), ('LEVEL', out)):
+        label, low, high = f'{name} lamp', pot[name]['lamp-k'], pot[name]['lamp-a']
+        t.holds(low, 'slider.lamp-k opamp.in- 2.2k diodes.a', label), t.between(low, gnd, '2.2k', label)
+        t.holds(high, 'slider.lamp-a opamp.out diodes.mid', label)
+        t.need(t.amp(low, '-', label) == (high, source), f'{label}: its amplifier does not follow the right voltage')
+        back, _ = t.owner(high, 'diodes.mid', label)
+        t.need(back and t.at.get((back, '1')) == low and t.loose((back, '2')), f'{label}: the diode does not run against the lamp')
+    lamps, _ = t.owner(half, 'opamp.in+', 'FOLD lamp')
+    for n in '1234' if lamps else ():
+        if t.pin(lamps, f'in{n}+') == gnd:
+            rest = t.pin(lamps, f'out{n}')
+            t.holds(rest, 'opamp.out opamp.in-', f'{lamps}: unused section {n}')
+            t.need(t.pin(lamps, f'in{n}-') == rest, f'{lamps}: unused section {n} has no feedback')
     return [f'{board}: {e}' for e in t.errors]
 
 
@@ -360,14 +382,14 @@ MUTATIONS = {
     'a header ground pin on a rail': (r'power header: ground pins', move(('P1.3', 'P1.1'))),
     'swapped op amp supplies': (r'VCC holds', swap('U2.4', 'U2.11')),
     'swapped LM13700 supplies': (r'VCC holds', swap('U3.11', 'U3.6')),
-    'a missing decoupling capacitor': (r'VEE has 2 decoupling', move(('C41.2', 'GND'))),
+    'a missing decoupling capacitor': (r'VEE has 3 decoupling', move(('C41.2', 'GND'))),
     'swapped regulator pins': (r'\+5 V supply', swap('U4.1', 'U4.8')),
     'a regulator ground pin off ground': (r'U4: ground', move(('U4.6', 'U4.8'))),
     'an extra load on +5 V': (r'\+5 V loads', move(('R38.1', '+5V'))),
-    'a reversed FOLD pot': (r'FOLD pot: clockwise', swap('RV1.1', 'RV1.3')),
+    'a reversed FOLD slider': (r'FOLD slider: up', swap('RV1.1', 'RV1.3')),
     'a reversed CV depth pot': (r'CV depth pot: clockwise', swap('RV2.1', 'RV2.3')),
     'a reversed BIAS pot': (r'BIAS pot: wrong ends', swap('RV3.1', 'RV3.3')),
-    'a reversed LEVEL pot': (r'LEVEL pot: clockwise', swap('RV4.1', 'RV4.3')),
+    'a reversed LEVEL slider': (r'LEVEL slider: up', swap('RV4.1', 'RV4.3')),
     'a wiper swapped with an end': (r'FOLD: ', swap('RV1.2', 'RV1.3')),
     'swapped CV depth amplifier inputs': (r'CV depth: .*opamp\.in\+', swap('U1.2', 'U1.3')),
     'swapped control amplifier inputs': (r'summing node', swap('U1.6', 'U1.5')),
@@ -397,6 +419,14 @@ MUTATIONS = {
     'an input switch contact left open': (r'IN jack: switch contact', move(('J1.TN', 'J4.TN'))),
     'a connected OUT switch contact': (r'OUT jack: switch contact', move(('J4.TN', 'GND'))),
     'a sleeve off ground': (r'BIAS CV jack: sleeve', move(('J3.S', 'J3.T'))),
+    'a lamp the wrong way round': (r'FOLD lamp', swap('RV1.L', 'RV1.E')),
+    'exchanged lamps': (r'lamp', lambda n: (swap('RV1.L', 'RV4.L')(n), swap('RV1.E', 'RV4.E')(n))),
+    'a diode in the direction of the lamp': (r'LEVEL lamp', swap('D62.1', 'D62.3')),
+    'a lamp without its current resistor': (r'LEVEL lamp', move(('R64.1', 'GND'))),
+    'swapped inputs of a lamp driver': (r'LEVEL lamp|output amplifier', swap('U5.5', 'U5.6')),
+    'a FOLD lamp that ignores the CV': (r'FOLD lamp|CV depth', move(('R62.1', 'GND'))),
+    'pin B of a slider on ground': (r'pin B', move(('RV4.B', 'GND'))),
+    'an unused section without feedback': (r'unused section', move(('U5.9', 'GND'))),
     'swapped input jacks': (r'FOLD CV: ', swap('J1.T', 'J2.T')),
 }
 

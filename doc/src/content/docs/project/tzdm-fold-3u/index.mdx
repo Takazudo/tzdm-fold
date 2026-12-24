@@ -12,14 +12,21 @@ Eurorack 3U wavefolder with voltage control of FOLD and BIAS. **Physical hold:**
 | --- | --- |
 | Panel | 30.00 × 128.50 mm (6HP), 2.0 mm black anodised aluminium, white print |
 | Board | 29.7 × 109.8 mm, 2 layers, 1.6 mm |
-| Parts | 82: four jacks, three knob pots and one small pot on the front, everything else on the rear |
-| Rows | 22.00 mm apart; jacks and knobs 16.40 mm apart |
+| Parts | 91: four jacks, two sliders with a lamp in the lever, one knob pot and one small pot on the front, everything else on the rear |
+| Rows | Jacks and pots 16.00 mm apart, columns 16.80 mm apart |
 | Depth behind the panel | 28.7 mm to the top of the plugged cable socket, about 39 mm with a cable bend |
 | Fixing | Two slots for M3, 10.28 × 3.2 mm: top right and bottom left |
 
-![Front and rear views of the board with four jacks, four potentiometers, two trimmers and the power header](/img/tzdm-fold-3u/layout.svg)
+![Front and rear views of the board with two sliders, four jacks, two potentiometers, two trimmers and the power header](/img/tzdm-fold-3u/layout.svg)
 
-From the top, the jacks are IN, FOLD CV, BIAS CV and OUT. The knobs beside them are FOLD, CV depth, BIAS and LEVEL. CV depth is a small pot without a knob, because it is set now and then. Its 6 mm shaft stands 14 mm out of the panel, with a white line on top. The panel names every part. The board names every jack, knob and trimmer on its rear side.
+| From the top | Left | Right |
+| --- | --- | --- |
+| Sliders | FOLD | LEVEL |
+| Row 1 | FOLD CV | CV depth |
+| Row 2 | BIAS CV | BIAS |
+| Row 3 | IN | OUT, 3.2 mm lower |
+
+Both sliders have 30 mm of travel, and up is more. CV depth is a small pot without a knob, because it is set now and then. Its 6 mm shaft stands 14 mm out of the panel, with a white line on top. CV depth and BIAS have their zero in the middle and click there. The panel names every part. The board names every jack, slider, pot and trimmer on its rear side.
 
 [Parts list](/docs/project/tzdm-fold-3u/bom/)
 
@@ -38,21 +45,24 @@ The panel follows the [style of all tzdm panels](https://tzdm.zudolab.dev/docs/a
 | Net | Pins | Note |
 | --- | --- | --- |
 | `/signal/IN` | J1.T, R31.1 | R31 stands at the LM13700, so the long track carries the strong signal |
-| `/signal/DRV_SIG` | U3.4, U3.13, R31.2, R32.1, R33.2 | 12 mm of track, 35 mm from the output |
-| `/signal/DRV_OFS` | U3.3, U3.14, R34.2, R35.1 | 12 mm of track |
-| `/signal/DRV_I` | U3.5, U3.12, U1.9, R36.2, R37.2, R38.2, C31.2 | 19 mm of track, 25 mm from the output |
+| `/signal/DRV_SIG` | U3.4, U3.13, R31.2, R32.1, R33.2 | 6 mm of track, 10 mm from the output |
+| `/signal/DRV_OFS` | U3.3, U3.14, R34.2, R35.1 | 5 mm of track |
+| `/signal/DRV_I` | U3.5, U3.12, U1.9, R36.2, R37.2, R38.2, C31.2 | 9 mm of track, 12 mm from the output |
 | `/signal/DRV` | U1.8, R36.1, C31.1, R41.1, R42.1 | Test point: the pad marked `DRV` |
 | `/control/VSUM` | U1.6, Q1.2, D11.3, R14.2, R15.2, R19.1, C12.2 | Test point, 0 V |
 | `/signal/CL` | R53.2, D35.3, RV4.3 | Test point |
 | `/signal/OUT` | R57.2, J4.T | Test point |
+| `/lamps/FOLD_M` | R61.2, R62.2, U5.3 | Mean of FOLD and the CV, for the lamp in FOLD |
+| `FOLD_L`, `FOLD_E` | RV1.L, RV1.E, U5, D61, R63 | Lamp in FOLD |
+| `LEVEL_L`, `LEVEL_E` | RV4.L, RV4.E, U5, D62, R64 | Lamp in LEVEL |
 | `/power/NEG_RAW` | P1.1, P1.2, D2.1 | −12 V from the cable |
 | `/power/POS_RAW` | P1.9, P1.10, D1.2 | +12 V from the cable |
 | `GND` | All sleeves, TN of J1 to J3, P1.3 to P1.8, RV1 to RV4 pin 1, potentiometer tabs | Ground copper on both sides |
-| none | TN of J4 | |
+| none | TN of J4, pin B of RV1 and RV4 | |
 
 `VCC`, `VEE`, `+5V` and `GND` have marked test points too. The [architecture](/docs/architecture/) page lists the other nets.
 
-The signal goes down the board: amplifier, drive, stages 1 to 4, clamp, output. The five diode pairs of the folder and the clamp stand within 31 mm of each other and 12 mm or more away from the regulator and the power entry.
+The signal goes up the board, from IN over the amplifier and the four stages to the clamp and LEVEL, and back down to OUT. The five diode pairs of the folder and the clamp stand within 25 mm of each other and 20 mm or more away from the regulator and the power entry.
 
 ## The red stripe goes to the left
 
@@ -62,11 +72,11 @@ The header drawing shows the key slot in the middle of one long side but does no
 
 ## 5HP is too narrow for the shrouded header
 
-| Width | Board | Left in a row of jack and knob | Left beside the header |
-| --- | --- | --- | --- |
-| 5HP | 24.7 mm | +2.00 mm | −3.50 mm |
-| **6HP, chosen** | 29.7 mm | +7.00 mm | +1.50 mm |
-| 8HP | 40.0 mm | +17.30 mm | +11.80 mm |
+| Width | Board | Left at the sliders | Left in a row of jack and pot | Left beside the header |
+| --- | --- | --- | --- | --- |
+| 5HP | 24.7 mm | +5.50 mm | +3.80 mm | −3.50 mm |
+| **6HP, chosen** | 29.7 mm | +10.50 mm | +8.80 mm | +1.50 mm |
+| 8HP | 40.0 mm | +20.80 mm | +19.10 mm | +11.80 mm |
 
 The calculation has a diode at each side of the header. Moving the diodes above it was not tried at 5HP. The panel widths come from [Doepfer's construction details](https://doepfer.de/a100_man/a100m_e.htm).
 
@@ -75,31 +85,36 @@ The calculation has a diode at each side of the header. Moving the diodes above 
 | Check | Result |
 | --- | --- |
 | Design rules with schematic parity | 0 violations, 0 unconnected |
-| Copper traced without net names | Each of the 49 nets is one separate piece, and every open pin is alone |
+| Copper traced without net names | Each of the 56 nets is one separate piece, and every open pin is alone |
 | Rebuild | Board, panel, drawings, review files, parts list, placement file and 3D model are identical |
 | Phase margin with the tracks | 67 degrees or more at every amplifier |
-| Clockwise end of every knob | At the right, seen from the front |
-| Bodies, terminals, knobs and cable | No collision, also with the same module next door |
-| Potentiometer tabs to the board edge | 0.60 mm, 0.30 mm left after the edge rule |
+| Clockwise end of both pots, high end of both sliders | At the right, and at the top |
+| Bodies, terminals, slider levers, knob and cable | No collision, also with the same module next door |
+| Pads to the board edge | 0.50 mm, 0.20 mm left after the edge rule |
 | Header to the lower board edge | 0.35 mm, 0.10 mm left after tolerances |
 | Board edge in the 30.48 mm slot | 0.39 mm, 0.09 mm left after tolerances |
 | Rear parts to pads soldered by hand | 0.37 mm or more |
-| 100 nF capacitors | 2.8 mm or less from the supply pins |
-| Trimmers to the plugged power cable | 74 mm |
+| Small parts to the pads of the sliders | 2.5 mm or more, as JLCPCB advises for wave soldering |
+| 100 nF capacitors | 2.9 mm or less from the supply pins |
+| Trimmers to the plugged power cable | 12 mm |
 | Thread in front of the jack nut | 1.4 mm |
 | Shaft in front of the panel | 14.0 mm |
-| Ø12 mm knob to a Ø8 mm plug | 6.40 mm in the same row, 4.08 mm to the same module next door |
-| Ø10 mm plugs, reported only | 5.40 mm to a knob in the same row, 3.08 mm to a knob next door |
+| Slider lever in front of the panel | 6.0 mm nominal, 4.7 mm at the worst tolerances |
+| Slider lever in its slot | 0.475 mm on each side, 0.175 mm left after tolerances |
+| Finger room: lever to lever, lever to an 8 mm plug, lever to the knob | 14.8, 10.4 and 11.4 mm |
+| Ø12 mm knob to a Ø8 mm plug | 6.80 mm in the same row, 3.68 mm to the same module next door |
+| Ø10 mm plugs, reported only | 6.0 mm between plugs, 3.7 mm to the same module next door |
 
-The checks also reject 56 deliberate faults, such as swapped ends of a potentiometer, a cut amplifier input or a folding diode beside the regulator.
+The checks also reject 71 deliberate faults, such as swapped ends of a potentiometer, a cut amplifier input or a folding diode beside the regulator.
 
 ## Solder the header before the panel parts
 
 1. Fit the rear surface-mount parts.
 2. Fit the header on the rear and solder it from the front.
-3. Put the jacks and the potentiometers into the front of the board without solder. **RV2, CV depth, is the small one, 100 kΩ, with its terminals down.** The other three are 10 kΩ and get knobs.
+3. Put the jacks, sliders and potentiometers into the front of the board without solder. **RV2, CV depth, is the small one, 100 kΩ, with its terminals down.** RV3, BIAS, is 10 kΩ and gets a knob. A slider fits only one way round: four pins point down, two up.
 4. Fit the panel and tighten the jack nuts. The jacks set the distance between the panel and the board, 9.0 mm.
-5. Press the potentiometers flat on the board until their lugs snap in. Solder all panel parts from the rear, the pots only once and for 3 seconds at 350 °C or less.
+5. Press the potentiometers flat on the board until their lugs snap in. **Turn both to their click.** Press the sliders flat and check that both levers run freely in their slots.
+6. Solder all panel parts from the rear with no-clean solder, the pots only once and for 3 seconds at 350 °C or less. The sliders must not be washed.
 
 ## Holds
 
@@ -108,6 +123,10 @@ The checks also reject 56 deliberate faults, such as swapped ends of a potentiom
 | Jack pad drills | Measure jacks on the [tzdm-ao fit coupon](https://github.com/Takazudo/tzdm-ao/tree/ba6106f16a77505a587bb8daa672a2745f8407d5/hardware/coupons/wqp518ma-fit) |
 | Stiffness: only the four jack nuts hold the board. The header is 30.8 mm below the last jack | Plug and unplug the power cable on a real board |
 | Side of the key slot against pin 1, and the height of a plugged cable | Measure a real header and cable |
+| **Which lamp pin of the slider is the anode.** The data sheet does not say. The board takes L; a wrong reading keeps both lamps dark | Measure the lamp of one slider before a board is ordered |
+| The slider has no nut. Its solder joints take the force of the hand | Move the sliders on a real board |
+| JLCPCB mounting the sliders by wave soldering | Ask JLCPCB, or solder them by hand |
+| How far the clicks of CV depth and BIAS are from the electrical zero | Measure a few loose pots |
 | Lugs of the small pot in their slots, and the direction of its white line | Try one real pot |
 | Nut, washer, knob, screw head and plug sizes | Measure the real parts |
 | Metal beside the screw slots (0.90 mm), print and tolerances of the panel | [Settle with a panel maker](https://tzdm.zudolab.dev/docs/architecture/panels/#open-before-a-panel-is-ordered) |

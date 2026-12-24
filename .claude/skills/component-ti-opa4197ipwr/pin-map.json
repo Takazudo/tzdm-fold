@@ -12,98 +12,98 @@
           "name": "OUT A",
           "footprint_pad": "1",
           "function": "OUT A (TI PW pin 1)",
-          "net": "U1: DEPTH, U2: F2"
+          "net": "U1: DEPTH, U2: F2, U5: FOLD_L"
         },
         {
           "symbol_pin": "2",
           "name": "-IN A",
           "footprint_pad": "2",
           "function": "-IN A (TI PW pin 2)",
-          "net": "U1: DEPTH_FB, U2: S2"
+          "net": "U1: DEPTH_FB, U2: S2, U5: FOLD_E"
         },
         {
           "symbol_pin": "3",
           "name": "+IN A",
           "footprint_pad": "3",
           "function": "+IN A (TI PW pin 3)",
-          "net": "U1: DEPTH_P, U2: C2"
+          "net": "U1: DEPTH_P, U2: C2, U5: FOLD_M"
         },
         {
           "symbol_pin": "4",
           "name": "V+",
           "footprint_pad": "4",
           "function": "V+ (TI PW pin 4)",
-          "net": "U1: VCC, U2: VCC"
+          "net": "U1: VCC, U2: VCC, U5: VCC"
         },
         {
           "symbol_pin": "5",
           "name": "+IN B",
           "footprint_pad": "5",
           "function": "+IN B (TI PW pin 5)",
-          "net": "U1: GND, U2: C3"
+          "net": "U1: GND, U2: C3, U5: OUT_DRV"
         },
         {
           "symbol_pin": "6",
           "name": "-IN B",
           "footprint_pad": "6",
           "function": "-IN B (TI PW pin 6)",
-          "net": "U1: VSUM, U2: S3"
+          "net": "U1: VSUM, U2: S3, U5: LEVEL_E"
         },
         {
           "symbol_pin": "7",
           "name": "OUT B",
           "footprint_pad": "7",
           "function": "OUT B (TI PW pin 7)",
-          "net": "U1: VSUM_DRV, U2: F3"
+          "net": "U1: VSUM_DRV, U2: F3, U5: LEVEL_L"
         },
         {
           "symbol_pin": "8",
           "name": "OUT C",
           "footprint_pad": "8",
           "function": "OUT C (TI PW pin 8)",
-          "net": "U1: DRV, U2: F4"
+          "net": "U1: DRV, U2: F4, U5: SPARE3"
         },
         {
           "symbol_pin": "9",
           "name": "-IN C",
           "footprint_pad": "9",
           "function": "-IN C (TI PW pin 9)",
-          "net": "U1: DRV_I, U2: S4"
+          "net": "U1: DRV_I, U2: S4, U5: SPARE3"
         },
         {
           "symbol_pin": "10",
           "name": "+IN C",
           "footprint_pad": "10",
           "function": "+IN C (TI PW pin 10)",
-          "net": "U1: DRV_MID, U2: C4"
+          "net": "U1: DRV_MID, U2: C4, U5: GND"
         },
         {
           "symbol_pin": "11",
           "name": "V-",
           "footprint_pad": "11",
           "function": "V- (TI PW pin 11)",
-          "net": "U1: VEE, U2: VEE"
+          "net": "U1: VEE, U2: VEE, U5: VEE"
         },
         {
           "symbol_pin": "12",
           "name": "+IN D",
           "footprint_pad": "12",
           "function": "+IN D (TI PW pin 12)",
-          "net": "U1: C1, U2: OUT_P"
+          "net": "U1: C1, U2: OUT_P, U5: GND"
         },
         {
           "symbol_pin": "13",
           "name": "-IN D",
           "footprint_pad": "13",
           "function": "-IN D (TI PW pin 13)",
-          "net": "U1: S1, U2: OUT_FB"
+          "net": "U1: S1, U2: OUT_FB, U5: SPARE4"
         },
         {
           "symbol_pin": "14",
           "name": "OUT D",
           "footprint_pad": "14",
           "function": "OUT D (TI PW pin 14)",
-          "net": "U1: F1, U2: OUT_DRV"
+          "net": "U1: F1, U2: OUT_DRV, U5: SPARE4"
         }
       ],
       "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with kicad-cli netlist exports"

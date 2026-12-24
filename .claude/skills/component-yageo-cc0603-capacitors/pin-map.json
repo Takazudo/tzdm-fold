@@ -12,14 +12,14 @@
           "name": "1",
           "footprint_pad": "1",
           "function": "terminal, no polarity",
-          "net": "C13: VCC, C14: GND, C32: VCC, C33: GND, C40: VCC, C41: GND"
+          "net": "C13: VCC, C14: GND, C32: VCC, C33: GND, C40: VCC, C41: GND, C61: VCC, C62: GND"
         },
         {
           "symbol_pin": "2",
           "name": "2",
           "footprint_pad": "2",
           "function": "terminal, no polarity",
-          "net": "C13: GND, C14: VEE, C32: GND, C33: VEE, C40: GND, C41: VEE"
+          "net": "C13: GND, C14: VEE, C32: GND, C33: VEE, C40: GND, C41: VEE, C61: GND, C62: VEE"
         }
       ],
       "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with kicad-cli netlist exports"

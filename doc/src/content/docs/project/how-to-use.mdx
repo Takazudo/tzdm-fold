@@ -1,16 +1,18 @@
 ---
 title: "How to use it"
-description: "Patching the wavefolder, what the knobs do, and the power cable."
+description: "Patching the wavefolder, what the controls do, and the power cable."
 sidebar_position: 2
 ---
 
 ## Start with a sine or a triangle
 
 1. Patch a sine or triangle of about ±5 V into IN, and OUT to a mixer.
-2. Turn LEVEL up. Turn BIAS to the middle.
-3. Turn FOLD up slowly. Near the bottom it acts like a volume knob. Then the peaks fold back, one fold after another, up to four on each side.
+2. Push LEVEL up. Turn BIAS to the click in the middle.
+3. Push FOLD up slowly. Near the bottom it acts like a volume control. Then the peaks fold back, one fold after another, up to four on each side.
 
 A triangle folds into evenly spaced overtones. A sine sounds a little rounder. A saw folds too, but its sharp jump stays. A square wave has only two levels, so FOLD changes its volume and hardly its sound.
+
+The lamp in FOLD shows how hard the wave is folded, CV included. The lamp in LEVEL follows the sound at OUT.
 
 The folds depend on the input level. A quiet input reaches fewer folds, and an uneven or drifting one folds unevenly.
 
@@ -18,12 +20,13 @@ The folds depend on the input level. A quiet input reaches fewer folds, and an u
 
 - Patch an envelope into FOLD CV and turn CV depth to the right. FOLD sets the starting point.
 - With FOLD at zero and CV depth to the right, the module also opens and closes the sound: a zero envelope is silence.
+- CV depth at its click switches FOLD CV off.
 - CV depth to the left inverts the CV. Set FOLD high, and the envelope makes the sound duller.
 - 5 V at full depth covers the whole range of FOLD. FOLD and the CV add up. Beyond full FOLD the gain rises by up to 40 % and then stops.
 
 ## BIAS makes the folds uneven
 
-In the middle the wave folds the same way on both sides, which gives odd overtones only. Off the middle, even overtones appear. A slow LFO into BIAS CV gives a moving, chorus-like tone.
+At the click in the middle the wave folds the same way on both sides, which gives odd overtones only. Off the middle, even overtones appear. A slow LFO into BIAS CV gives a moving, chorus-like tone.
 
 ## What it does not do
 
@@ -45,24 +48,24 @@ In the middle the wave folds the same way on both sides, which gives odd overton
 
 ## Test a new board outside the case first
 
-Use a bench supply with a current limit of 60 mA. Turn LEVEL fully left first. Stop at the first step that fails.
+Use a bench supply with a current limit of 60 mA. Move FOLD and LEVEL all the way down first. Stop at the first step that fails.
 
 | Step | Do | Expect |
 | --- | --- | --- |
 | 1. Shorts, no power | Measure header pins 1 and 9, `VCC`, `VEE` and `+5V` to ground | No short |
 | 2. Rails | Switch on ±12 V. Measure `VCC` and `VEE` | At least 11.3 V each way |
-| 3. Current | Read both rails with nothing patched | At most about 25 mA from +12 V and 17 mA from −12 V |
+| 3. Current | Read both rails with nothing patched | At most about 32 mA from +12 V and 23 mA from −12 V |
 | 4. Reference | Measure `+5V` | 4.75 to 5.25 V |
-| 5. Control | Measure `VSUM` while you turn FOLD through its range | 0 V, within 10 mV, everywhere |
+| 5. Control | Measure `VSUM` while you move FOLD through its range | 0 V, within 10 mV, everywhere. The lamp in FOLD grows brighter on the way up. If it stays dark, look at the [hold on the lamp pins](/docs/project/next-actions/) |
 | 6. Calibration | Do the next section | Both trimmers stop before their ends |
-| 7. Folds | Sine or triangle of ±5 V at IN, FOLD and LEVEL full. Look at OUT | Four folds on each side, peaks of about ±3 to ±4 V |
-| 8. Silence | FOLD fully left, same signal | No sound. If some is left, note it: the end resistance of the FOLD knob is a known question |
-| 9. Thump | IN open, FOLD left, CV depth right. Step FOLD CV from 0 to 5 V | Write down the jump at OUT. About 0.3 V is typical by calculation |
+| 7. Folds | Sine or triangle of ±5 V at IN, FOLD and LEVEL all the way up. Look at OUT | Four folds on each side, peaks of about ±3 to ±4 V. The lamp in LEVEL is on |
+| 8. Silence | FOLD all the way down, same signal | No sound, and the lamp in FOLD is dark |
+| 9. Thump | IN open, FOLD down, CV depth right. Step FOLD CV from 0 to 5 V | Write down the jump at OUT. About 0.3 V is typical by calculation |
 | 10. Short | Short OUT to ground with a full signal | It recovers at once, and the 1 kΩ resistor stays only warm |
 
 ## Calibrate DRIVE first, then OFFSET
 
-The two trimmers are on the rear and stay reachable with the power cable plugged in. Clockwise is more. Let the module warm up for ten minutes. Set **FOLD fully right, CV depth and BIAS in the middle**, and leave both CV inputs open.
+The two trimmers are on the rear and stay reachable with the power cable plugged in. Clockwise is more. Let the module warm up for ten minutes. Set **FOLD all the way up, CV depth and BIAS at their clicks**, and leave both CV inputs open.
 
 **With a multimeter** between `DRV` and `GND`:
 

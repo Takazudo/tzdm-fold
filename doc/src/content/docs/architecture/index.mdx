@@ -10,9 +10,11 @@ sidebar_position: 1
 flowchart TB
   IN((IN)) --> A["Attenuator, 5 V to 30 mV"] --> G["LM13700, both halves"] --> D["Drive amplifier"]
   F["FOLD + depth x FOLD CV"] -- "bias current" --> G
+  F --> LF["Lamp in FOLD"]
   B["BIAS + BIAS CV"] --> D
   D --> S1["Stage 1"] --> S2["Stage 2"] --> S3["Stage 3"] --> S4["Stage 4"]
   S4 --> C["Overload clamp"] --> L["LEVEL"] -- "100 nF" --> O["Output, x14.3"] --> R["1 kΩ"] --> OUT((OUT))
+  O --> LL["Lamp in LEVEL"]
 ```
 
 FOLD sets how large the wave is when it reaches the folding stages. A larger wave passes more turning points, and so gets more folds.
@@ -49,8 +51,22 @@ The diode voltage falls with temperature, and so does the gain of the LM13700. B
 | Folding stage | 10 kΩ three times, 10 pF, one BAV99 |
 | Clamp | 1 kΩ and one BAV99. It limits the output when the drive passes the last fold |
 | Output | 100 nF C0G and 1 MΩ, gain 14.3 (13.3 kΩ / 1 kΩ, 22 pF), then 1 kΩ outside the feedback loop |
+| Lamps | Each in the feedback of an op amp, 2.2 kΩ to ground, one BAV99 across it for the other direction |
 
 Both halves of the LM13700 work in parallel on the same signal. At the same gain, each runs at half the current, and together they are quieter than one.
+
+## The levers of the sliders carry a lamp each
+
+An op amp drives the lamp and holds the voltage at its 2.2 kΩ resistor equal to its input. So the current follows the control voltage exactly, and the voltage of the lamp does not matter.
+
+| Lamp | Follows | Current (simulated) |
+| --- | --- | --- |
+| FOLD | The mean of the FOLD slider and FOLD CV × depth, through 100 kΩ each | 1.1 mA at full FOLD, 0.5 mA at half, dark at zero and with a negative sum |
+| LEVEL | The output amplifier, before the 1 kΩ | 0.6 mA on average with a ±5 V sine, both at full. It lights on the positive half of the wave |
+
+The BAV99 takes the negative half, so the lamp never sees more than about 0.7 V in reverse. The data sheet of the slider does not say which pin is the anode; that is a [hold](/docs/project/next-actions/).
+
+## The amplifier is a cell of its own
 
 The LM13700 with its control amplifier and its drive amplifier is [a cell of its own](/docs/architecture/amplifier-cell/), made to be used in other modules.
 
@@ -67,8 +83,8 @@ The LM13700 with its control amplifier and its drive amplifier is [a cell of its
 | `VSUM` | U1.6, Q1 emitter, D11 | Summing node of the control path, held at 0 V |
 | `IABC1`, `IABC2` | U3.1, U3.16 | Bias currents |
 | `VCC`, `VEE` | supply pins | Rails behind the diodes and fuses |
-| `+5V` | U4.1 | For the FOLD and BIAS pots, the OFFSET trimmer and two fixed resistors |
-| none | U3.2, U3.8, U3.9, U3.15, U4.4, U4.5, switch contact of J4 | Explicit no-connects |
+| `+5V` | U4.1 | For the FOLD slider, the BIAS pot, the OFFSET trimmer and two fixed resistors |
+| none | U3.2, U3.8, U3.9, U3.15, U4.4, U4.5, pin B of both sliders, switch contact of J4 | Explicit no-connects |
 
 `hardware/shared/gen/spec.py` is the complete list.
 
@@ -83,6 +99,6 @@ flowchart TB
 
 | | +12 V | −12 V |
 | --- | --- | --- |
-| Expected current, from data sheet maxima where they exist | about 23 mA | about 15 mA |
+| Expected current, from data sheet maxima where they exist | about 30 mA | about 21 mA |
 
 The resettable fuse holds 160 mA at 20 °C and 120 mA at 50 °C. The diodes block a reversed power cable.

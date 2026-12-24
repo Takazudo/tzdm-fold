@@ -67,7 +67,7 @@ R2 y o 50
 .ends'''
 FUSE_R = 4.5                       # 1206L016 R1max, one hour after reflow or a trip
 REG_A = 6e-3 + 2.5e-3              # UA78L05 bias current maximum, and the knobs and trimmers
-END = 0.01                         # end resistance of a pot as a share of its value
+END = 0.01                         # end resistance of a pot or slider as a share of its value
 
 
 def sha(data: bytes) -> str:
@@ -131,7 +131,7 @@ KNOBS = {name: ref for ref, (name, *_) in spec.POTS.items()}
 JACK = {name: ref for ref, (name, _) in spec.JACKS.items()}
 NOMINAL = {'FOLD': 1.0, 'CV depth': 0.5, 'BIAS': 0.5, 'LEVEL': 1.0, 'DRIVE': 0.27, 'OFFSET': 0.4}
 REFS = {**KNOBS, 'DRIVE': 'RV5', 'OFFSET': 'RV6'}
-QUAD_NAMES = {(ref, unit): node(NETS[ref, spec.QUAD[unit][0]]) for ref in ('U1', 'U2') for unit in spec.QUAD}
+QUAD_NAMES = {(ref, unit): node(NETS[ref, spec.QUAD[unit][0]]) for ref in ('U1', 'U2', 'U5') for unit in spec.QUAD}
 
 
 def deck(control: str, knobs=None, sources=None, bus=12.0, celsius=25.0, gm=1.0, vos=0.0, cable=0.0, load=100e3, loop=None, tweaks=None, strays=None,
@@ -164,6 +164,8 @@ def deck(control: str, knobs=None, sources=None, bus=12.0, celsius=25.0, gm=1.0,
                 lines.append(f'R{ref}A {one} {two} {total * max(travel, END):g}')
             if two != three:
                 lines.append(f'R{ref}B {two} {three} {total * max(1 - travel, END):g}')
+            if ref in spec.LAMPS:
+                lines.append(f'D{ref} {at(ref, "L")} {at(ref, "E")} D_LAMP')
         elif ref == 'P1':
             continue
         elif ref[0] in 'RC':
@@ -273,6 +275,11 @@ def wave(knobs, level=5.0, hertz=200, cycles=3, what='v(out)', source=None, **kw
     return d[:, 0], d[:, 1::2]
 
 
+def mean(t, y) -> float:
+    """Mean over time; the time steps of ngspice are not equal."""
+    return float(np.trapezoid(y, t) / (t[-1] - t[0]))
+
+
 def harmonics(t, y, hertz) -> list[float]:
     grid = np.linspace(t[-1] - 1 / hertz, t[-1], 4097)
     last = np.interp(grid, t, y)
@@ -285,11 +292,16 @@ def margin(out: str, **kw) -> float:
     """Phase margin in degrees of the loop around one amplifier, by Middlebrook's double injection at its output."""
     control = (f'ac dec 100 1k 100meg\nlet tv=-v({out}_amp)/v({out})\nwrdata out1 tv\nalter vinj ac=0\nalter iinj ac=1\n'
                'ac dec 100 1k 100meg\nlet ti=-i(vinj)/(i(vinj)+1)\nwrdata out2 ti')
-    # The TI model misses some operating points. A few millivolts elsewhere find one and leave the loop as it is.
-    for shift in (0, 0.02, -0.02, 0.05, -0.05, 0.1):
+    knobs = kw.get('knobs', NOMINAL)
+    nets = sorted({node(n) for n in NETS.values() if n} - {'0'})
+    rest = spice(deck(f'op\nwrdata out {" ".join(f"v({n})" for n in nets)}', **{k: v for k, v in kw.items() if k != 'strays'}))[0][0, 1::2]
+    hint = '.nodeset ' + ' '.join(f'v({n})={v:.6g}' for n, v in [*zip(nets, rest), (f'{out}_amp', rest[nets.index(out)])])
+    # The TI model misses some operating points. The voltages of the simple model as a start, or a few millivolts elsewhere, find one
+    # and leave the loop as it is.
+    for shift, start in ((s, h) for s in (0, 0.02, -0.02, 0.05, -0.05, 0.1) for h in (hint, '')):
         try:
-            knobs = kw.get('knobs', NOMINAL)
-            a, b = spice(deck(control, loop=out, exact={out}, **kw | {'knobs': knobs | {'OFFSET': knobs['OFFSET'] + shift}}))
+            text = deck(control, loop=out, exact={out}, **kw | {'knobs': knobs | {'OFFSET': knobs['OFFSET'] + shift}})
+            a, b = spice(text.replace('.control', f'{start}\n.control', 1))
             break
         except RuntimeError:
             continue
@@ -357,9 +369,9 @@ def extremes(trim, run):
 
     def one(c):
         f, d, cv, b, bcv, v = c
-        y = wave(trim | {'FOLD': f, 'CV depth': d, 'BIAS': b}, v, cycles=2, what='v(cl)', others={'FOLD CV': f'DC {cv}', 'BIAS CV': f'DC {bcv}'})[1]
+        t, y = wave(trim | {'FOLD': f, 'CV depth': d, 'BIAS': b}, v, cycles=2, what='v(cl)', others={'FOLD CV': f'DC {cv}', 'BIAS CV': f'DC {bcv}'})
         # The coupling capacitor needs 0.1 s to settle on the mean, so the settled output comes from the voltage before it.
-        return float(np.abs(y - y.mean()).max()) * GAIN
+        return float(np.abs(y[:, 0] - mean(t, y[:, 0])).max()) * GAIN
     peaks = run(one, cases)
     normal = max(p for c, p in zip(cases, peaks) if c[-1] == 5)
     # 10 V sine for 10 ms, then the normal 1 V sine; the last periods must equal those of an undisturbed run.
@@ -428,6 +440,8 @@ def loop_margins(trim, run, strays=None) -> dict:
     cases = {o: (o, {}) for o in ('f2', 'f3', 'f4')} | {o: (o, {'bare': True}) for o in ('depth', 'f1')}
     cases |= {f'drv, FOLD {f:.0%}': ('drv', {'knobs': trim | {'FOLD': f}}) for f in (0.2, 1)}
     cases |= {f'control half, FOLD {f:.1%}': ('vsum_drv', {'bare': True, 'knobs': trim | {'FOLD': f}}) for f in (0.026, 0.1, 0.5, 1)}
+    # The model finds no operating point above 60 %. The loop hardly changes there: 2.2k is far above the resistance of the lit lamp.
+    cases |= {'FOLD lamp, 60%': ('fold_l', {'knobs': trim | {'FOLD': 0.6}}), 'FOLD lamp, zero': ('fold_l', {'knobs': trim | {'FOLD': 0}}), 'FOLD lamp, dark': ('fold_l', {'knobs': trim | {'FOLD': 0, 'CV depth': 1}, 'sources': {'FOLD CV': 'DC -2'}}), 'LEVEL lamp': ('level_l', {})}
     cases['control half, ceiling'] = ('vsum_drv', {'bare': True, 'knobs': trim | {'CV depth': 1}, 'sources': {'FOLD CV': 'DC 10'}})
     cases |= {f'out, {c * 1e9:g} nF': ('out_drv', {'cable': c}) for c in (0, 1e-10, 1e-9, 1e-8)}
     names = {o: node(n) for (_, _), n in NETS.items() if n for o in [node(n)]}
@@ -439,6 +453,26 @@ def loop_margins(trim, run, strays=None) -> dict:
 def phase_margin(trim, run):
     found = loop_margins(trim, run)
     return min(found.values()) >= 45, found
+
+
+@gate('lamps: FOLD 1 to 1.5 mA at full, dark at zero and with a negative sum, LEVEL 0.4 mA or more on average at full and dark at zero; 10 mA or less at every extreme')
+def lamps(trim, run):
+    def fold(c):
+        f, cv = c
+        return float(point('v(fold_e)', knobs=trim | {'FOLD': f, 'CV depth': 1}, sources={'FOLD CV': f'DC {cv}'})[0]) / value(PLACED['R63']['value'])
+    def level(c):
+        travel, volt = c
+        t, y = wave(trim | {'LEVEL': travel}, volt, what='v(level_e)')
+        i = np.maximum(y[:, 0], 0) / value(PLACED['R64']['value'])
+        return mean(t, i), float(i.max())
+    full, half, zero, negative, most = run(fold, ((1, 0), (0.5, 0), (0, 0), (0, -5), (1, 12)))
+    loud, quiet, clipped = run(level, ((1, 5), (0, 5), (1, 10)))
+    worst = max(most, clipped[1])
+    dark = max(zero, negative, quiet[0])
+    return 1e-3 <= full <= 1.5e-3 and dark <= 0.03e-3 and loud[0] >= 0.4e-3 and worst <= 10e-3, {
+        'FOLD full, half, mA': [round(1e3 * full, 2), round(1e3 * half, 2)], 'FOLD zero, negative sum, mA': [round(1e3 * zero, 3), round(1e3 * negative, 3)],
+        'LEVEL full, mean and peak, mA': [round(1e3 * loud[0], 2), round(1e3 * loud[1], 2)],
+        'LEVEL zero, mean, mA': round(1e3 * quiet[0], 3), 'largest, mA': round(1e3 * worst, 2)}
 
 
 @gate('0.7 mA or less into each LM13700 bias pin with any input on a 12.6 V bus')

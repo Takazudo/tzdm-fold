@@ -34,11 +34,15 @@ The [amplifier cell](/docs/architecture/amplifier-cell/#what-the-development-cha
 
 | Decision | Reason |
 | --- | --- |
-| 3U, 6HP, one board | Jacks and knobs stand side by side, and all parts fit behind them |
+| 3U, 6HP, one board | Two sliders stand side by side with jacks and pots below them, and all parts fit behind them |
 | Shrouded power header | The board has room, and a shroud stops a shifted cable |
-| Jacks on the left, knobs on the right | Hanging cables stay off the knobs |
+| Bourns 30 mm sliders with a lamp in the lever for FOLD and LEVEL | Owner's choice of 24 December 2026. Both controls run from nothing to full, so a slider suits them, and the lamps work as small meters |
+| BIAS and CV depth stay turning pots, with a click in the middle | Owner's rule of 24 December 2026: a control with its zero in the middle gets a centre click and never a slider |
+| Lamps driven by op amps | A lamp on a resistor alone would stay dark over the lower part of the range |
+| Inputs on the left, pots and OUT on the right | Hanging cables stay off the pots. The sliders are above all cables |
+| 2.5 mm without small parts round the pads of the sliders | JLCPCB advises it for wave soldering, so the board stays ready for it |
 | CV depth is a small pot without a knob | Owner's decision of 24 December 2026: it is set now and then |
-| Surface-mount parts on the rear | One assembly side, and the front stays free for jacks and pots |
+| Surface-mount parts on the rear | One assembly side, and the front stays free for jacks, sliders and pots |
 | Jack pad drills carried over unchanged | They wait for one jack measurement that applies to all tzdm modules |
 | Black anodised aluminium panel with white print | Owner's decision of 24 December 2026 for all modules: [panel style guide](https://tzdm.zudolab.dev/docs/architecture/panels/). It replaces the plain mechanical panel |
 | Wide screw slots, 10.28 × 3.2 mm | Owner's decision of 24 December 2026, from the zudo-blanks panels: [common rule](https://tzdm.zudolab.dev/docs/architecture/panels/) |
