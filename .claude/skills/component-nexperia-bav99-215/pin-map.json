@@ -12,21 +12,21 @@
           "name": "A1",
           "footprint_pad": "1",
           "function": "anode of diode 1",
-          "net": "D11: VSUM_DRV, D31: GND, D32: GND, D33: GND, D34: GND, D35: GND"
+          "net": "D11: VSUM_DRV, D31: GND, D32: GND, D33: GND, D34: GND, D35: GND, D61: FOLD_E, D62: LEVEL_E"
         },
         {
           "symbol_pin": "2",
           "name": "K2",
           "footprint_pad": "2",
           "function": "cathode of diode 2",
-          "net": "D11: unconnected, D31: GND, D32: GND, D33: GND, D34: GND, D35: GND"
+          "net": "D11: unconnected, D31: GND, D32: GND, D33: GND, D34: GND, D35: GND, D61: unconnected, D62: unconnected"
         },
         {
           "symbol_pin": "3",
           "name": "K1/A2",
           "footprint_pad": "3",
           "function": "common of both diodes",
-          "net": "D11: VSUM, D31: C1, D32: C2, D33: C3, D34: C4, D35: CL"
+          "net": "D11: VSUM, D31: C1, D32: C2, D33: C3, D34: C4, D35: CL, D61: FOLD_L, D62: LEVEL_L"
         }
       ],
       "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with kicad-cli netlist exports"

@@ -2,10 +2,10 @@
   "schema_version": 1,
   "generator_specs": [],
   "assertions": {
-    "orderable_lines": 37,
-    "fitted_lines": 37,
+    "orderable_lines": 39,
+    "fitted_lines": 39,
     "dnp_or_hand_fit_lines": 0,
-    "fitted_placements": 82,
+    "fitted_placements": 91,
     "dnp_placements": 0
   },
   "exclusions": [],
@@ -45,25 +45,20 @@
       ]
     },
     {
-      "line_id": "line-ptv09a-4025f-b103",
-      "mpn": "PTV09A-4025F-B103",
+      "line_id": "line-ptl30-10r0-103b2",
+      "mpn": "PTL30-10R0-103B2",
       "manufacturer": "Bourns",
-      "lcsc": "C7262626",
-      "package": "9 mm potentiometer, rear mount, 25 mm flat shaft (THT)",
+      "lcsc": "C17590043",
+      "package": "30 mm slide potentiometer, 45 x 9 mm body, 10 mm lever (THT)",
       "dnp": false,
-      "owner_skill": "component-bourns-ptv09a-pots",
+      "owner_skill": "component-bourns-ptl30-10r0-103b2",
       "identity_state": "VERIFIED",
       "source_state": "AVAILABLE",
-      "function": "10 k linear panel potentiometer",
+      "function": "10 k linear 30 mm slide potentiometer with a red lamp in the lever",
       "placements": [
         {
           "board": "tzdm-fold-3u",
           "refdes": "RV1",
-          "dnp": false
-        },
-        {
-          "board": "tzdm-fold-3u",
-          "refdes": "RV3",
           "dnp": false
         },
         {
@@ -74,16 +69,35 @@
       ]
     },
     {
-      "line_id": "line-rv09af-40-25k-b100k",
-      "mpn": "RV09AF-40-25K-B100K",
+      "line_id": "line-ptv09a-4225f-b103",
+      "mpn": "PTV09A-4225F-B103",
+      "manufacturer": "Bourns",
+      "lcsc": "C5440403",
+      "package": "9 mm potentiometer, rear mount, 25 mm flat shaft, centre click (THT)",
+      "dnp": false,
+      "owner_skill": "component-bourns-ptv09a-4225f-b103",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "10 k linear panel potentiometer with a centre click",
+      "placements": [
+        {
+          "board": "tzdm-fold-3u",
+          "refdes": "RV3",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-rv09af-40-25k-b100k-0c85",
+      "mpn": "RV09AF-40-25K-B100K-0C85",
       "manufacturer": "Alpha",
       "lcsc": "",
-      "package": "9 mm potentiometer, rear mount, 25 mm knurled shaft with a white line (THT)",
+      "package": "9 mm potentiometer, rear mount, 25 mm knurled shaft with a white line, centre click (THT)",
       "dnp": false,
-      "owner_skill": "component-alpha-rv09af-40-25k-b100k",
+      "owner_skill": "component-alpha-rv09af-40-25k-b100k-0c85",
       "identity_state": "UNRESOLVED",
       "source_state": "AVAILABLE",
-      "function": "small 100 k linear panel potentiometer without a knob",
+      "function": "small 100 k linear panel potentiometer with a centre click without a knob",
       "placements": [
         {
           "board": "tzdm-fold-3u",
@@ -256,6 +270,11 @@
           "board": "tzdm-fold-3u",
           "refdes": "U2",
           "dnp": false
+        },
+        {
+          "board": "tzdm-fold-3u",
+          "refdes": "U5",
+          "dnp": false
         }
       ]
     },
@@ -347,6 +366,16 @@
         {
           "board": "tzdm-fold-3u",
           "refdes": "C41",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-fold-3u",
+          "refdes": "C61",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-fold-3u",
+          "refdes": "C62",
           "dnp": false
         }
       ]
@@ -515,6 +544,30 @@
         {
           "board": "tzdm-fold-3u",
           "refdes": "R56",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-rc0603fr-072k2l",
+      "mpn": "RC0603FR-072K2L",
+      "manufacturer": "YAGEO",
+      "lcsc": "C114662",
+      "package": "0603",
+      "dnp": false,
+      "owner_skill": "component-yageo-rc-l-resistors",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "2.2 k 1 % resistor",
+      "placements": [
+        {
+          "board": "tzdm-fold-3u",
+          "refdes": "R63",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-fold-3u",
+          "refdes": "R64",
           "dnp": false
         }
       ]
@@ -714,6 +767,16 @@
         {
           "board": "tzdm-fold-3u",
           "refdes": "R31",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-fold-3u",
+          "refdes": "R61",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-fold-3u",
+          "refdes": "R62",
           "dnp": false
         }
       ]
@@ -915,6 +978,16 @@
         {
           "board": "tzdm-fold-3u",
           "refdes": "D35",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-fold-3u",
+          "refdes": "D61",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-fold-3u",
+          "refdes": "D62",
           "dnp": false
         }
       ]

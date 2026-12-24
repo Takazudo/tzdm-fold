@@ -171,7 +171,7 @@
       "record_id": "rec-ua78l05acdr",
       "source_id": "src-ua78l05acdr-project",
       "class": "PROJECT_STATE",
-      "value": "U4 supplies the FOLD and BIAS pots, the OFFSET trimmer and two bias resistors, behind 100 ohm and 1 uF. Placed as tzdm-fold-3u: U4.",
+      "value": "U4 supplies the FOLD slider, the BIAS pot, the OFFSET trimmer and two bias resistors, behind 100 ohm and 1 uF. Placed as tzdm-fold-3u: U4.",
       "unit": "NONE",
       "conditions": "Design choice. The simulated levels, loops and fault currents are in hardware/shared/sim/results.json. No board of this design has been built.",
       "locator": "Section BOARDS: every part of this line",

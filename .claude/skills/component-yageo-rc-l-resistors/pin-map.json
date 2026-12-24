@@ -219,14 +219,14 @@
           "name": "1",
           "footprint_pad": "1",
           "function": "terminal, no polarity",
-          "net": "R11: FOLD_CV, R12: DEPTH, R31: IN"
+          "net": "R11: FOLD_CV, R12: DEPTH, R31: IN, R61: FOLD_W, R62: DEPTH"
         },
         {
           "symbol_pin": "2",
           "name": "2",
           "footprint_pad": "2",
           "function": "terminal, no polarity",
-          "net": "R11: DEPTH_FB, R12: DEPTH_FB, R31: DRV_SIG"
+          "net": "R11: DEPTH_FB, R12: DEPTH_FB, R31: DRV_SIG, R61: FOLD_M, R62: FOLD_M"
         }
       ],
       "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with kicad-cli netlist exports"
@@ -388,6 +388,29 @@
           "footprint_pad": "2",
           "function": "terminal, no polarity",
           "net": "R57: OUT"
+        }
+      ],
+      "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with kicad-cli netlist exports"
+    },
+    {
+      "pin_map_id": "pinmap-rc0603fr-072k2l",
+      "record_id": "rec-rc0603fr-072k2l",
+      "symbol": "R",
+      "footprint": "R_0603_1608Metric",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "1",
+          "footprint_pad": "1",
+          "function": "terminal, no polarity",
+          "net": "R63: FOLD_E, R64: LEVEL_E"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "2",
+          "footprint_pad": "2",
+          "function": "terminal, no polarity",
+          "net": "R63: GND, R64: GND"
         }
       ],
       "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with kicad-cli netlist exports"

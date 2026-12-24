@@ -2,8 +2,8 @@
   "schema_version": 1,
   "pin_maps": [
     {
-      "pin_map_id": "pinmap-rv09af-40-25k-b100k",
-      "record_id": "rec-rv09af-40-25k-b100k",
+      "pin_map_id": "pinmap-rv09af-40-25k-b100k-0c85",
+      "record_id": "rec-rv09af-40-25k-b100k-0c85",
       "symbol": "RV09AF",
       "footprint": "Potentiometer_Alpha_RV09AF-40",
       "pins": [
