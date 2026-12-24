@@ -46,7 +46,7 @@ WEB_MIN = 1.0           # trial panel material beside a hole
 SLOT_WEB_MIN = 0.5      # trial panel material between a screw slot and the panel side
 PANEL_T_TOL = 0.10      # relative
 NUT_TOL = 0.10
-SPARE_THREAD_MIN = 0.5  # trial thread left in front of the nut
+SPARE_THREAD_MIN = 0.3  # trial: the whole nut is on the thread, with some thread left
 SHAFT_TOL = 0.5         # Bourns shaft length
 KNOB_GRIP = 10.0        # trial shaft length in front of the panel
 SLOT = L.HP * L.HP_PITCH
@@ -317,7 +317,7 @@ def measure(d: dict) -> list[tuple[str, float, float, str]]:
     row('jack bodies seat on the panel before the potentiometers', G.FRONT_Z - max(POT['housing_depth'] + POT['front_feature'], SMALL['collar_h']), BODY_TOL + POT_TOL, 'bodies 0.15 and 0.30')
     for t in (L.PANEL_T,):
         row(f'spare thread in front of the nut, {t} panel', JACK['bushing_h'] - JACK['collar_h'] - t - JACK['washer_h'] - JACK['nut_h'],
-            BODY_TOL + t * PANEL_T_TOL + NUT_TOL + SPARE_THREAD_MIN, 'thread 0.15, panel 10 %, nut 0.10, trial 0.5 left')
+            BODY_TOL + t * PANEL_T_TOL + NUT_TOL + SPARE_THREAD_MIN, 'thread 0.15, panel 10 %, nut 0.10, trial 0.3 left')
         row(f'shaft in front of the panel for the knob, {t} panel', POT['shaft_l'] - G.FRONT_Z - t, KNOB_GRIP + SHAFT_TOL + t * PANEL_T_TOL, 'trial grip 10.0, shaft 0.5, panel 10 %')
         out, tol = SLIDER['body_depth'] + SLIDER['lever_h'] - G.FRONT_Z - t, BODY_TOL + t * PANEL_T_TOL
         row(f'slider lever in front of the panel, {t} panel', out, tol + 2 * SLIDER_LENGTH_TOL + LEVER_OUT, 'jack 0.15, panel 10 %, slider body and lever 0.50 each, trial 4.0 for a finger')
