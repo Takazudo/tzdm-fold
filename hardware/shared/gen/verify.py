@@ -42,7 +42,7 @@ PINS = {
     'pnp': {'1': 'b', '2': 'e', '3': 'c'},                                                                                 # MMBT3906, Nexperia
     'diodes': {'1': 'a', '2': 'k', '3': 'mid'},                                                                            # BAV99: anode 1, cathode 2, 3 common
     'schottky': {'1': 'k', '2': 'a'},                                                                                      # D_SMA footprint: pad 1 is the cathode band
-    **dict.fromkeys(('pot10k', 'pot100k'), {'1': 'ccw', '2': 'wiper', '3': 'cw', '4': 'tab', '5': 'tab'}),                 # PTV09A drawing
+    **dict.fromkeys(('pot10k', 'small100k'), {'1': 'ccw', '2': 'wiper', '3': 'cw', '4': 'tab', '5': 'tab'}),                 # PTV09A and RV09AF drawings
     **dict.fromkeys(('trim1k', 'trim10k'), {'1': 'ccw', '2': 'wiper', '3': 'cw'}),                                         # TC33X drawing
     'jack': {'T': 'tip', 'TN': 'switch', 'S': 'sleeve'},
 }
@@ -179,7 +179,7 @@ def check_nets(board: str, nets: dict[str, set], kinds: dict[str, str] | None = 
         t.need(all(t.at.get((ref, p)) == gnd for p in '45'), f'{name} pot: a mounting tab is not on GND')
 
     # CV depth: (2 w - 1) times the CV.
-    t.holds(tip['FOLD CV'], 'jack.tip 100k pot100k.cw', 'FOLD CV')
+    t.holds(tip['FOLD CV'], 'jack.tip 100k small100k.cw', 'FOLD CV')
     t.need((pot['CV depth']['ccw'], pot['CV depth']['cw']) == (gnd, tip['FOLD CV']), 'CV depth pot: clockwise is not the CV')
     sense = t.across(tip['FOLD CV'], '100k', 'CV depth')
     t.holds(sense, '2*100k 22p opamp.in-', 'CV depth')
@@ -187,7 +187,7 @@ def check_nets(board: str, nets: dict[str, set], kinds: dict[str, str] | None = 
     t.between(sense, depth, '100k', 'CV depth feedback')
     t.between(sense, depth, '22p', 'CV depth feedback')
     t.holds(plus, '10k opamp.in+', 'CV depth')
-    t.holds(pot['CV depth']['wiper'], '10k pot100k.wiper', 'CV depth')
+    t.holds(pot['CV depth']['wiper'], '10k small100k.wiper', 'CV depth')
     t.between(plus, pot['CV depth']['wiper'], '10k', 'CV depth')
     t.holds(depth, 'opamp.out 100k 22p 12.1k', 'CV depth')
 

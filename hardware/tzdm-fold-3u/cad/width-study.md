@@ -6,14 +6,14 @@ The jacks and the potentiometers stand in two columns. The power header lies acr
 
 | Strip | Card width needed |
 | --- | --- |
-| Jack and potentiometer in one row | 22.70 |
+| Jack and potentiometer in one row | 20.90 |
 | Shrouded header between the two diodes | 28.20 |
 
 | Width | Panel | Card | Left in the jack row | Left beside the header | Knob to an 8 mm plug | Result |
 | --- | --- | --- | --- | --- | --- | --- |
-| 5HP | 25.00 | 24.7 | +2.00 | -3.50 | 3.25 | fail |
-| 6HP | 30.00 | 29.7 | +7.00 | +1.50 | 6.40 | chosen |
-| 8HP | 40.30 | 40.0 | +17.30 | +11.80 | 16.70 | fits, not needed |
+| 5HP | 25.00 | 24.7 | +3.80 | -3.50 | 4.15 | fail |
+| 6HP | 30.00 | 29.7 | +8.80 | +1.50 | 6.40 | chosen |
+| 8HP | 40.30 | 40.0 | +19.10 | +11.80 | 16.70 | fits, not needed |
 
 At 5HP the jacks and potentiometers alone would fit, but not the shrouded header with a diode at each side. Moving the diodes above the header was not tried.
 

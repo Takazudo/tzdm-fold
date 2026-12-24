@@ -15,10 +15,12 @@ GND, VCC, VEE, P5V = 'GND', 'VCC', 'VEE', '+5V'
 
 R0603, R1206, C0603, C1206 = 'R_0603_1608Metric', 'R_1206_3216Metric', 'C_0603_1608Metric', 'C_1206_3216Metric'
 JACK_FP, POT_FP = 'Jack_3.5mm_QingPu_WQP518MA', 'PTV09A-4020F'
+SMALL_FP = 'Potentiometer_Alpha_RV09AF-40'                  # the small potentiometer: its knurled shaft is the knob
+POT_FPS = (POT_FP, SMALL_FP)
 TRIM_FP, POWER_FP = 'Potentiometer_Bourns_TC33X_Vertical', 'IDC-Header_2x05_XUNPU_Vertical'
 
 # Parts that stand on the front of the board. Everything else stands on the rear.
-FRONT_FP = {JACK_FP, POT_FP}
+FRONT_FP = {JACK_FP, *POT_FPS}
 THROUGH_FP = FRONT_FP | {POWER_FP}
 
 
@@ -30,7 +32,7 @@ def _r(value, mpn, lcsc, fp=R0603):
 LINES = {
     'jack': ('WQP518MA', 'WQP518MA', JACK_FP, 'WQP518MA', 'Qingpu', ''),
     'pot10k': ('PTV09A', '10k linear', POT_FP, 'PTV09A-4025F-B103', 'Bourns', 'C7262626'),
-    'pot100k': ('PTV09A', '100k linear', POT_FP, 'PTV09A-4025F-B104', 'Bourns', 'C5830005'),
+    'small100k': ('RV09AF', '100k linear', SMALL_FP, 'RV09AF-40-25K-B100K', 'Alpha', ''),
     'power': ('Conn_02x05_Odd_Even', 'IDC2.54-01-05PZS', POWER_FP, 'IDC2.54-01-05PZS', 'XUNPU', 'C7501626'),
     'ota': ('LM13700', 'LM13700MX/NOPB', 'SOIC-16_3.9x9.9mm_P1.27mm', 'LM13700MX/NOPB', 'Texas Instruments', 'C174050'),
     'opamp': ('OPA4197IPWR', 'OPA4197IPWR', 'TSSOP-14_4.4x5mm_P0.65mm', 'OPA4197IPWR', 'Texas Instruments', 'C2057327'),
@@ -63,7 +65,7 @@ LINES = {
 JACKS = {'J1': ('IN', 'IN'), 'J2': ('FOLD CV', 'FOLD_CV'), 'J3': ('BIAS CV', 'BIAS_CV'), 'J4': ('OUT', 'OUT')}
 INPUTS = ('J1', 'J2', 'J3')
 # reference: (name, kind, counter-clockwise end, wiper, clockwise end)
-POTS = {'RV1': ('FOLD', 'pot10k', GND, 'FOLD_W', P5V), 'RV2': ('CV depth', 'pot100k', GND, 'DEPTH_W', 'FOLD_CV'),
+POTS = {'RV1': ('FOLD', 'pot10k', GND, 'FOLD_W', P5V), 'RV2': ('CV depth', 'small100k', GND, 'DEPTH_W', 'FOLD_CV'),
         'RV3': ('BIAS', 'pot10k', GND, 'BIAS_W', P5V), 'RV4': ('LEVEL', 'pot10k', GND, 'LEVEL_W', 'CL')}
 STAGES = 4
 

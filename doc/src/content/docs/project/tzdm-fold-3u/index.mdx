@@ -12,14 +12,14 @@ Eurorack 3U wavefolder with voltage control of FOLD and BIAS. **Physical hold:**
 | --- | --- |
 | Panel | 30.00 × 128.50 mm (6HP), 2.0 mm black anodised aluminium, white print |
 | Board | 29.7 × 109.8 mm, 2 layers, 1.6 mm |
-| Parts | 82: four jacks and four potentiometers on the front, everything else on the rear |
+| Parts | 82: four jacks, three knob pots and one small pot on the front, everything else on the rear |
 | Rows | 22.00 mm apart; jacks and knobs 16.40 mm apart |
 | Depth behind the panel | 28.7 mm to the top of the plugged cable socket, about 39 mm with a cable bend |
-| Fixing | Two slots for M3, 5.7 × 3.2 mm: top right and bottom left |
+| Fixing | Two slots for M3, 10.28 × 3.2 mm: top right and bottom left |
 
 ![Front and rear views of the board with four jacks, four potentiometers, two trimmers and the power header](/img/tzdm-fold-3u/layout.svg)
 
-From the top, the jacks are IN, FOLD CV, BIAS CV and OUT. The knobs beside them are FOLD, CV depth, BIAS and LEVEL. The panel names every jack and knob. The board names every jack, knob and trimmer on its rear side.
+From the top, the jacks are IN, FOLD CV, BIAS CV and OUT. The knobs beside them are FOLD, CV depth, BIAS and LEVEL. CV depth is a small pot without a knob, because it is set now and then. Its 6 mm shaft stands 14 mm out of the panel, with a white line on top. The panel names every part. The board names every jack, knob and trimmer on its rear side.
 
 [Parts list](/docs/project/tzdm-fold-3u/bom/)
 
@@ -83,7 +83,7 @@ The calculation has a diode at each side of the header. Moving the diodes above 
 | Potentiometer tabs to the board edge | 0.60 mm, 0.30 mm left after the edge rule |
 | Header to the lower board edge | 0.35 mm, 0.10 mm left after tolerances |
 | Board edge in the 30.48 mm slot | 0.39 mm, 0.09 mm left after tolerances |
-| Rear parts to pads soldered by hand | 0.47 mm or more |
+| Rear parts to pads soldered by hand | 0.37 mm or more |
 | 100 nF capacitors | 2.8 mm or less from the supply pins |
 | Trimmers to the plugged power cable | 74 mm |
 | Thread in front of the jack nut | 1.4 mm |
@@ -97,9 +97,9 @@ The checks also reject 56 deliberate faults, such as swapped ends of a potentiom
 
 1. Fit the rear surface-mount parts.
 2. Fit the header on the rear and solder it from the front.
-3. Put the jacks and the potentiometers into the front of the board without solder. **RV2, CV depth, is the 100 kΩ one.** The other three are 10 kΩ and look the same.
+3. Put the jacks and the potentiometers into the front of the board without solder. **RV2, CV depth, is the small one, 100 kΩ, with its terminals down.** The other three are 10 kΩ and get knobs.
 4. Fit the panel and tighten the jack nuts. The jacks set the distance between the panel and the board, 9.0 mm.
-5. Press the potentiometers flat on the board. Solder all panel parts from the rear.
+5. Press the potentiometers flat on the board until their lugs snap in. Solder all panel parts from the rear, the pots only once and for 3 seconds at 350 °C or less.
 
 ## Holds
 
@@ -108,6 +108,7 @@ The checks also reject 56 deliberate faults, such as swapped ends of a potentiom
 | Jack pad drills | Measure jacks on the [tzdm-ao fit coupon](https://github.com/Takazudo/tzdm-ao/tree/ba6106f16a77505a587bb8daa672a2745f8407d5/hardware/coupons/wqp518ma-fit) |
 | Stiffness: only the four jack nuts hold the board. The header is 30.8 mm below the last jack | Plug and unplug the power cable on a real board |
 | Side of the key slot against pin 1, and the height of a plugged cable | Measure a real header and cable |
+| Lugs of the small pot in their slots, and the direction of its white line | Try one real pot |
 | Nut, washer, knob, screw head and plug sizes | Measure the real parts |
-| Metal beside the screw slots (0.65 mm), print and tolerances of the panel | [Settle with a panel maker](https://tzdm.zudolab.dev/docs/architecture/panels/#open-before-a-panel-is-ordered) |
+| Metal beside the screw slots (0.90 mm), print and tolerances of the panel | [Settle with a panel maker](https://tzdm.zudolab.dev/docs/architecture/panels/#open-before-a-panel-is-ordered) |
 | Folds, thump, hum and noise | Bench tests, see [verification](/docs/verification/) |
