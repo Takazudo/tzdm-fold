@@ -7,3 +7,5 @@
 * MMBT3906: generic PNP, not a maker's model. BF 180 lies between the data sheet's minimum of 60 at 0.1 mA (80 at 1 mA) and the 300 of
 * its typical curve; CJE and CJC are the data sheet maxima (10 pF, 4.5 pF), TF gives its minimum fT of 250 MHz.
 .model Q_MMBT3906_GENERIC PNP (IS=1.4e-14 BF=180 VAF=20 CJE=10p CJC=4.5p TF=0.6n RB=10 KF=0)
+* Red lamp in the slider: 1.8 V at 20 mA is printed; the current is set by an amplifier, so only its headroom depends on this. Copied from Takazudo/tzdm-ar.
+.model D_LAMP D (IS=1e-17 N=2.3 RS=2 CJO=20p)

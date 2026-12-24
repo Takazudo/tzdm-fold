@@ -15,6 +15,10 @@
     "scopes": {
       "repository": "https://github.com/Takazudo/tzdm-scopes",
       "commit": "726d8d6a9d676d1aa53a7fc83476d1d98c22b80e"
+    },
+    "ar": {
+      "repository": "https://github.com/Takazudo/tzdm-ar",
+      "commit": "159e7277c2c278470143f7b6ede975831af47c1e"
     }
   },
   "files": {
@@ -161,10 +165,15 @@
       "sha256": "bcc9aeae8af44a732e0eaff7e5eaf954df1c2a91761b482334c458656d1088c5",
       "generated_by": "hardware/shared/gen/model_geometry.py"
     },
+    "tzdm-fold.3dshapes/Slider_Bourns_PTL30.wrl": {
+      "sha256": "a426c869835b90d2bc2f915229a60e28ba9e1cfe5994e9f49fa83cc1f8c33532",
+      "generated_by": "hardware/shared/gen/model_geometry.py"
+    },
     "tzdm-fold.kicad_sym": {
-      "sha256": "6312de2aff87db27791928826726da783724ada39809d6b49d838fb56d7e47c9",
+      "sha256": "09261a07296fc98de7861b73989de18a8984d270f2a59d1a0fc58382b1190246",
       "from": "symbols of both source repositories and symbols drawn by hardware/shared/gen/library.py",
       "source_sha256": {
+        "ar: hardware/shared/lib/tzdm-ar.kicad_sym": "3cc2d73f18602e0ce48a28d519a5c0a8991a3a13a4f9f9cb7c95b1e329a061f2",
         "noise: hardware/shared/lib/tzdm-noise.kicad_sym": "d94108abe1fb194e1ddb09324928a7c94419c50ed0c0883c2f67d8ff0be55d8b",
         "osc: hardware/shared/lib/tzdm-osc.kicad_sym": "54b14166dc2f4b27cac79dc7a37c57f27c691c01e1b40bde446fda3f0e7d4fb4",
         "scopes: hardware/shared/lib/tzdm-scopes.kicad_sym": "0cf9823e970cd1b08525956f82442df23aab8a7f0967d28c477d671d63d670f2"
@@ -259,6 +268,13 @@
       "repository": "osc",
       "from": "hardware/shared/lib/tzdm-osc.pretty/SOT-23.kicad_mod",
       "source_sha256": "5c50dcd28e0b0edb897c0a51c52baebad94478e8aba827bf6e32d2df11aa2148",
+      "change": "library name only"
+    },
+    "tzdm-fold.pretty/Slider_Bourns_PTL30.kicad_mod": {
+      "sha256": "3b402a8ad74fba25ea6578f35c633d7b57d782e47c2b1937c42f6aaf3d1d26ef",
+      "repository": "ar",
+      "from": "hardware/shared/lib/tzdm-ar.pretty/Slider_Bourns_PTL30.kicad_mod",
+      "source_sha256": "58e8c2a17af27ac6381054342b5e49b5f24b854655c040f3ae4a4ff57fbb428d",
       "change": "library name only"
     },
     "tzdm-fold.pretty/TSSOP-14_4.4x5mm_P0.65mm.kicad_mod": {

@@ -42,50 +42,48 @@ def draw_board():
     return board
 
 
-# (x, y, angle) of the rear marks
-REF_MARKS = {
-    'J1': (11.4, 15.7, 90),
-    'J2': (5, 29.4, 0),
-    'J3': (2.1, 60.95, 90),
-    'J4': (5.45, 84.2, 0),
-    'RV1': (20.15, 11.85, 0),
-    'RV2': (24.15, 43.85, 0),
-    'RV3': (23.65, 63.35, 90),
-    'RV4': (24.8, 82.9, 90),
-    'RV5': (28.25, 33.5, 90),
-    'RV6': (19.75, 27.55, 0),
-}
-# Test points are existing pads: the label stands beside the pad with that net.
+# Names of the panel parts and trimmers, each beside or behind its part: (text, x, y, angle)
+LABELS = [
+    ('IN', 6.78, 96.45, 0),
+    ('FOLD CV', 1.65, 62.72, 90),
+    ('BIAS CV', 5.5, 80.25, 0),
+    ('OUT', 23.32, 99.6, 0),
+    ('FOLD', 6.52, 32.25, 0),
+    ('CV depth', 25.65, 64.45, 90),
+    ('BIAS', 23.85, 80.85, 0),
+    ('LEVEL', 23, 31.65, 0),
+    ('DRIVE', 2.88, 92.7, 0),
+    ('CW +', 4.95, 96.72, 90),
+    ('OFFSET', 26.55, 90, 0),
+    ('CW +', 26.98, 96.6, 0),
+    ('tzdm-fold-3u r1', 8.1, 54.3, 0),
+]
+# Test points are existing pads. A short line leads from the name to its pad: (x, y, angle, line start, line end)
 TEST_POINTS = {
-    'VCC': (26.05, 105.5, 90),
-    'VEE': (4.5, 105.65, 90),
-    '+5V': (21.4, 99.35, 90),
-    'GND': (2.45, 101.25, 0),
-    'VSUM': (2.15, 41.25, 0),
-    'DRV': (18.3, 46.5, 90),
-    'CL': (18.4, 80.3, 90),
-    'OUT': (3.3, 82.15, 0),
+    'VCC': (13.08, 49.35, 0, (14.90, 48.79), (15.22, 48.71)),
+    'VEE': (9.35, 100.3, 0, (10.39, 99.44), (10.39, 99.13)),
+    '+5V': (23.78, 85.45, 0, (23.58, 84.59), (23.58, 84.28)),
+    'GND': (10.32, 43.15, 0, (11.93, 44.00), (11.97, 44.32)),
+    'VSUM': (26.8, 75.3, 0, (24.40, 75.32), (24.64, 75.32)),
+    'DRV': (2.28, 86.8, 0, (3.78, 85.95), (3.83, 85.63)),
+    'CL': (25.25, 56.9, 0, (23.94, 57.22), (23.59, 57.22)),
+    'OUT': (26.88, 68.8, 0, (25.04, 68.80), (24.68, 68.80)),
 }
 
 
 def silk(board):
     rear = pcbnew.B_SilkS
-    names = {r: name for r, (name, *_) in (T.spec.JACKS | T.spec.POTS).items()} | {'RV5': 'DRIVE', 'RV6': 'OFFSET'}
-    for ref, (x, y, angle) in REF_MARKS.items():
-        T.text(board, f'{ref} {names[ref]}', x, y, angle=angle)
-    for name, (x, y, angle) in TEST_POINTS.items():
+    for text, x, y, angle in LABELS:
+        T.text(board, text, x, y, angle=angle)
+    for name, (x, y, angle, start, end) in TEST_POINTS.items():
         T.text(board, name, x, y, angle=angle)
-    T.text(board, '100k', 22.85, 40.95)                 # the other three potentiometers are 10k
-    T.text(board, 'CW +', 25.4, 32.1)               # clockwise: more DRIVE, OFFSET towards +5 V
-    T.text(board, 'CW +', 20, 32.8)
-    T.text(board, f'{L.VARIANT} {L.REVISION}', 9.4, 21.5, angle=90)
-    T.text(board, 'UP', 14.0, 12.8, size=1.2, thickness=0.18)
+        T.line(board, rear, start, end)
+    T.text(board, '-12 V RED', 14.9, 109.035)
+    T.text(board, 'STRIPE', 4.75, 106.85, angle=90)
+    T.text(board, '+12 V', 25.6, 107.0, angle=90)
+    T.text(board, 'PANEL TOP', 14.9, 10.65)
     for wing in (-0.7, 0.7):
-        T.line(board, rear, (14.0, 10.4), (14.0 + wing, 11.4))
-    # The pin 1 ring of the header stands between RED and STRIPE.
-    T.text(board, '-12 V RED', 14.9, 109.01)
-    T.text(board, 'STRIPE', 6.9, 109.01)
-    T.text(board, '+12 V', 22.7, 109.01)
+        T.line(board, rear, (9.5, 10.2), (9.5 + wing, 11.1))
 
 
 def draw_panel():
@@ -93,10 +91,11 @@ def draw_panel():
         raise SystemExit('FAIL panel print: ' + '; '.join(faults))
     panel = T.new_board(L.PANEL_T, f'{L.VARIANT} panel', L.REVISION)
     T.outline(panel, 0, 0, L.PANEL_W, L.PANEL_H)
-    for ref, (x, y, _) in L.JACKS.items():
-        T.npth(panel, f'B{ref}', x, y, L.JACK_BORE_D, ref)
-    for ref, (x, y, _) in L.POTS.items():
-        T.npth(panel, f'B{ref}', x, y, L.POT_BORE_D, ref)
+    for part in FACE.parts:
+        if part.window:
+            A.window_on(panel, part)
+        else:
+            T.npth(panel, f'B{part.ref}', part.x, part.y, L.JACK_BORE_D if part.ref in L.JACKS else L.POT_BORE_D, part.ref)
     A.screws_on(panel, FACE)
     A.print_on(panel, FACE)
     return panel
@@ -121,7 +120,7 @@ def export() -> None:
     X.bom(PCB, fab / f'{L.VARIANT}-bom.csv')
     X.placement(PCB, fab / f'{L.VARIANT}-placement.csv')
     X.assembly_drawing(PCB, drawings / f'{L.VARIANT}-assembly.svg', L.VARIANT,
-                       ['Rear parts are seen from the back. RV2 is 100k; RV1, RV3 and RV4 are 10k.'])
+                       ['Rear parts are seen from the back. RV2 (100k) and RV3 (10k) click in the middle.'])
     X.layer_svg(PCB, drawings / 'board-front-copper.svg', 'F.Cu,Edge.Cuts')
     X.layer_svg(PCB, drawings / 'board-rear-copper.svg', 'B.Cu,Edge.Cuts', mirror=True)
     (drawings / 'panel-front.svg').write_text(A.svg(FACE))

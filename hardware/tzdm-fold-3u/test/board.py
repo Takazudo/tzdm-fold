@@ -75,11 +75,11 @@ def main() -> int:
             for z in list(pcb.Zones()):
                 pcb.Delete(z)
 
-        faults = {'a bridge from IN to FOLD CV': (bridge('/signal/IN', (L.JACK_X, tip(1)), (3.0, tip(1) + 2), (3.0, tip(2) - 2), (L.JACK_X, tip(2))), '/signal/IN'),
+        faults = {'a bridge from IN to FOLD CV': (bridge('/signal/IN', (L.LEFT, tip(1)), (3.0, tip(1) - 2), (3.0, tip(2) + 2), (L.LEFT, tip(2))), '/signal/IN'),
                   'a cut amplifier input': (cut('/signal/DRV_SIG', rear), '/signal/DRV_SIG'), 'a cut input track': (cut('/signal/IN', front), '/signal/IN'),
                   'chips without their negative supply': (cut('VEE', front), 'VEE'), 'a cut feedback net': (cut('/signal/S3', rear), '/signal/S3'),
                   'missing ground copper': (no_ground, 'ground pour on F.Cu'),
-                  'a connected switch pad at OUT': (bridge('/signal/OUT', (L.JACK_X, switch), (8.5, switch + 2), (8.5, tip(4) - 2), (L.JACK_X, tip(4))), 'J4.TN')}
+                  'a connected switch pad at OUT': (bridge('/signal/OUT', (L.RIGHT, switch), (26.5, switch + 2), (26.5, tip(4) - 2), (L.RIGHT, tip(4))), 'J4.TN')}
         for label, (change, want) in faults.items():
             pcb = B.draw_board()
             change(pcb)

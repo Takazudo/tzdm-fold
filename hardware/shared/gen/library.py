@@ -28,12 +28,13 @@ LIBDIR = HERE.parent / 'lib'
 SOURCES = {'osc': ('https://github.com/Takazudo/tzdm-osc', '87f8784da3b4b57fe1f4a2c9a7a963c74fe0aa1e'),
            'noise': ('https://github.com/Takazudo/tzdm-noise', '5e3008f9bd9ba24a3d1baa46123d8f7daa53a4ef'),
            'central': ('https://github.com/Takazudo/tzdm-central', '889b09c55b233bce86bba1597c8affa99267cc2b'),
-           'scopes': ('https://github.com/Takazudo/tzdm-scopes', '726d8d6a9d676d1aa53a7fc83476d1d98c22b80e')}
+           'scopes': ('https://github.com/Takazudo/tzdm-scopes', '726d8d6a9d676d1aa53a7fc83476d1d98c22b80e'),
+           'ar': ('https://github.com/Takazudo/tzdm-ar', '159e7277c2c278470143f7b6ede975831af47c1e')}
 FOLDER = 'hardware/shared/lib'
 SYM, RECEIPT = f'{spec.LIB}.kicad_sym', 'library-receipts.json'
 COPIED = {**dict.fromkeys(('WQP518MA', 'OPA4197IPWR', 'D_Schottky', 'Conn_02x05_Odd_Even', 'Polyfuse', 'R', 'C', 'PTV09A', 'TC33X', 'PWR_FLAG'), 'osc'),
-          'UA78L05ACDR': 'noise', 'RV09AF': 'scopes'}
-POTS = {spec.POT_FP: 'central', spec.SMALL_FP: 'scopes'}        # footprints that do not come from tzdm-osc
+          'UA78L05ACDR': 'noise', 'RV09AF': 'scopes', 'PTL30': 'ar'}
+POTS = {spec.POT_FP: 'central', spec.SMALL_FP: 'scopes', spec.SLIDER_FP: 'ar'}        # footprints that do not come from tzdm-osc
 FOOTPRINTS = sorted({fp for _, _, fp, *_ in spec.LINES.values()})
 MESHES = [fp for fp in FOOTPRINTS if fp not in spec.THROUGH_FP and fp != spec.TRIM_FP]
 WRLS = ('IC_SOIC-16_3.9x9.9', 'IC_SOIC-8_3.9x4.9', 'IC_SOT-23', 'IC_TSSOP-14_4.4x5.0')

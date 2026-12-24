@@ -58,7 +58,7 @@ def main() -> int:
     for i, (title, knobs) in enumerate(WAVES):
         # The output is AC-coupled: without its mean, the wave before the capacitor is the settled wave after it.
         t, y = S.wave(trim | knobs, what='v(cl)')
-        t, y = (t - t[0]) * 1e3, (y[:, 0] - y[:, 0].mean()) * S.GAIN
+        t, y = (t - t[0]) * 1e3, (y[:, 0] - S.mean(t, y[:, 0])) * S.GAIN
         body.append(panel(t[::3], y[::3], 60 + 320 * (i % 2), 46 + 210 * (i // 2), 240, 140, title, {0: '0', 2.5: '2.5', 5: '5 ms'}, 5, '', 'V'))
     svg('waves.svg', 640, 430, 'Waves at OUT for a sine of 200 Hz and 5 V peak, simulated', body)
     return 0

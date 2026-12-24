@@ -1190,7 +1190,7 @@
     (property "MPN" "UA78L05ACDR" (at 541.02 43.18 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
     (property "Manufacturer" "Texas Instruments" (at 541.02 43.18 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
     (property "LCSC" "C87360" (at 541.02 43.18 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
-    (property "Role" "+5 V for the knobs and trimmers" (at 541.02 43.18 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "Role" "+5 V for the controls and trimmers" (at 541.02 43.18 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
     (pin "8" (uuid "b4c6acbf-dd54-576c-b726-70819f5b1913"))
     (pin "1" (uuid "fcbd9f4b-4854-53d8-b799-e7f6e9580f91"))
     (pin "2" (uuid "ca86fba6-78ab-52f3-8942-d4ebbf9e03f4"))

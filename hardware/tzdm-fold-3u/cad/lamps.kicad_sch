@@ -1,0 +1,967 @@
+(kicad_sch
+  (version 20260306)
+  (generator "tzdm_schgen")
+  (generator_version "10.0")
+  (uuid "5a0f337f-8626-5b2a-9a19-58d96cec9988")
+  (paper "A2")
+  (title_block (title "Lamps in the sliders: folding amount and output level") (comment 1 "Draft for review. Physical hold, see the verification page."))
+  (lib_symbols
+    (symbol "tzdm-fold:BAV99"
+        (pin_names (offset 1.016) (hide yes))
+        (exclude_from_sim no) (in_bom yes) (on_board yes)
+        (property "Reference" "D" (at 0 2.54 0) (effects (font (size 1.27 1.27))))
+        (property "Value" "BAV99" (at 0 -2.54 0) (effects (font (size 1.27 1.27))))
+        (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+        (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+        (property "Description" "High-speed switching diode pair in series, SOT-23" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+        (symbol "BAV99_1_1"
+          (polyline (pts (xy -5.08 0) (xy 5.08 0)) (stroke (width 0.254) (type default)) (fill (type none)))
+          (polyline (pts (xy 0 0) (xy 0 -2.54)) (stroke (width 0.254) (type default)) (fill (type none)))
+          (polyline (pts (xy -3.81 1.27) (xy -1.27 0) (xy -3.81 -1.27) (xy -3.81 1.27)) (stroke (width 0.254) (type default)) (fill (type none)))
+          (polyline (pts (xy -1.27 1.27) (xy -1.27 -1.27)) (stroke (width 0.254) (type default)) (fill (type none)))
+          (polyline (pts (xy 1.27 1.27) (xy 3.81 0) (xy 1.27 -1.27) (xy 1.27 1.27)) (stroke (width 0.254) (type default)) (fill (type none)))
+          (polyline (pts (xy 3.81 1.27) (xy 3.81 -1.27)) (stroke (width 0.254) (type default)) (fill (type none)))
+          (pin passive line (at -7.62 0 0) (length 2.54) (name "A1" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+          (pin passive line (at 7.62 0 180) (length 2.54) (name "K2" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
+          (pin passive line (at 0 -5.08 90) (length 2.54) (name "K1A2" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27)))))
+        )
+      )
+    (symbol "tzdm-fold:C"
+          (pin_numbers
+            (hide yes)
+          )
+          (pin_names
+            (offset 0.254)
+          )
+          (exclude_from_sim no)
+          (in_bom yes)
+          (on_board yes)
+          (in_pos_files yes)
+          (duplicate_pin_numbers_are_jumpers no)
+          (property "Reference" "C"
+            (at 0.635 2.54 0)
+            (show_name no)
+            (do_not_autoplace no)
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+              (justify left)
+            )
+          )
+          (property "Value" "C"
+            (at 0.635 -2.54 0)
+            (show_name no)
+            (do_not_autoplace no)
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+              (justify left)
+            )
+          )
+          (property "Footprint" ""
+            (at 0.9652 -3.81 0)
+            (show_name no)
+            (do_not_autoplace no)
+            (hide yes)
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+          (property "Datasheet" ""
+            (at 0 0 0)
+            (show_name no)
+            (do_not_autoplace no)
+            (hide yes)
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+          (property "Description" "Unpolarized capacitor"
+            (at 0 0 0)
+            (show_name no)
+            (do_not_autoplace no)
+            (hide yes)
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+          (property "ki_keywords" "cap capacitor"
+            (at 0 0 0)
+            (show_name no)
+            (do_not_autoplace no)
+            (hide yes)
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+          (property "ki_fp_filters" "C_*"
+            (at 0 0 0)
+            (show_name no)
+            (do_not_autoplace no)
+            (hide yes)
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+          (symbol "C_0_1"
+            (polyline
+              (pts
+                (xy -2.032 0.762) (xy 2.032 0.762)
+              )
+              (stroke
+                (width 0.508)
+                (type default)
+              )
+              (fill
+                (type none)
+              )
+            )
+            (polyline
+              (pts
+                (xy -2.032 -0.762) (xy 2.032 -0.762)
+              )
+              (stroke
+                (width 0.508)
+                (type default)
+              )
+              (fill
+                (type none)
+              )
+            )
+          )
+          (symbol "C_1_1"
+            (pin passive line
+              (at 0 3.81 270)
+              (length 2.794)
+              (name ""
+                (effects
+                  (font
+                    (size 1.27 1.27)
+                  )
+                )
+              )
+              (number "1"
+                (effects
+                  (font
+                    (size 1.27 1.27)
+                  )
+                )
+              )
+            )
+            (pin passive line
+              (at 0 -3.81 90)
+              (length 2.794)
+              (name ""
+                (effects
+                  (font
+                    (size 1.27 1.27)
+                  )
+                )
+              )
+              (number "2"
+                (effects
+                  (font
+                    (size 1.27 1.27)
+                  )
+                )
+              )
+            )
+          )
+          (embedded_fonts no)
+        )
+    (symbol "tzdm-fold:OPA4197IPWR"
+          (property "LCSC" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+          (property "Manufacturer" "Texas Instruments" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+          (property "MPN" "OPA4197IPWR" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+            (exclude_from_sim no)
+            (in_bom yes)
+            (on_board yes)
+            (in_pos_files yes)
+            (duplicate_pin_numbers_are_jumpers no)
+            (property "Reference" "U"
+              (at 0 3.81 0)
+              (show_name no)
+              (do_not_autoplace no)
+              (effects
+                (font
+                  (size 1.27 1.27)
+                )
+                (justify left)
+              )
+            )
+            (property "Value" "OPA4197IPWR"
+              (at 0 -3.81 0)
+              (show_name no)
+              (do_not_autoplace no)
+              (effects
+                (font
+                  (size 1.27 1.27)
+                )
+                (justify left)
+              )
+            )
+            (property "Footprint" "tzdm-fold:TSSOP-14_4.4x5mm_P0.65mm"
+              (at 0 0 0)
+              (show_name no)
+              (do_not_autoplace no)
+              (hide yes)
+              (effects
+                (font
+                  (size 1.27 1.27)
+                )
+              )
+            )
+            (property "Datasheet" "https://www.ti.com/lit/ds/symlink/opa4197.pdf"
+              (at 0 0 0)
+              (show_name no)
+              (do_not_autoplace no)
+              (hide yes)
+              (effects
+                (font
+                  (size 1.27 1.27)
+                )
+              )
+            )
+            (property "Description" "Quad 36V, Precision, Rail-to-Rail Input/Output, Low Offset Voltage, Operational Amplifier, TSSOP-14"
+              (at 0 0 0)
+              (show_name no)
+              (do_not_autoplace no)
+              (hide yes)
+              (effects
+                (font
+                  (size 1.27 1.27)
+                )
+              )
+            )
+            (property "ki_locked" ""
+              (at 0 0 0)
+              (show_name no)
+              (do_not_autoplace no)
+              (effects
+                (font
+                  (size 1.27 1.27)
+                )
+              )
+            )
+            (property "ki_keywords" "quad opamp rtor"
+              (at 0 0 0)
+              (show_name no)
+              (do_not_autoplace no)
+              (hide yes)
+              (effects
+                (font
+                  (size 1.27 1.27)
+                )
+              )
+            )
+            (property "ki_fp_filters" "TSSOP*4.4x5mm*P0.65mm*"
+              (at 0 0 0)
+              (show_name no)
+              (do_not_autoplace no)
+              (hide yes)
+              (effects
+                (font
+                  (size 1.27 1.27)
+                )
+              )
+            )
+            (symbol "OPA4197IPWR_1_1"
+              (polyline
+                (pts
+                  (xy -5.08 5.08) (xy 5.08 0) (xy -5.08 -5.08) (xy -5.08 5.08)
+                )
+                (stroke
+                  (width 0.254)
+                  (type default)
+                )
+                (fill
+                  (type background)
+                )
+              )
+              (pin output line
+                (at 7.62 0 180)
+                (length 2.54)
+                (name ""
+                  (effects
+                    (font
+                      (size 1.27 1.27)
+                    )
+                  )
+                )
+                (number "1"
+                  (effects
+                    (font
+                      (size 1.27 1.27)
+                    )
+                  )
+                )
+              )
+              (pin input line
+                (at -7.62 -2.54 0)
+                (length 2.54)
+                (name "-"
+                  (effects
+                    (font
+                      (size 1.27 1.27)
+                    )
+                  )
+                )
+                (number "2"
+                  (effects
+                    (font
+                      (size 1.27 1.27)
+                    )
+                  )
+                )
+              )
+              (pin input line
+                (at -7.62 2.54 0)
+                (length 2.54)
+                (name "+"
+                  (effects
+                    (font
+                      (size 1.27 1.27)
+                    )
+                  )
+                )
+                (number "3"
+                  (effects
+                    (font
+                      (size 1.27 1.27)
+                    )
+                  )
+                )
+              )
+            )
+            (symbol "OPA4197IPWR_2_1"
+              (polyline
+                (pts
+                  (xy -5.08 5.08) (xy 5.08 0) (xy -5.08 -5.08) (xy -5.08 5.08)
+                )
+                (stroke
+                  (width 0.254)
+                  (type default)
+                )
+                (fill
+                  (type background)
+                )
+              )
+              (pin input line
+                (at -7.62 2.54 0)
+                (length 2.54)
+                (name "+"
+                  (effects
+                    (font
+                      (size 1.27 1.27)
+                    )
+                  )
+                )
+                (number "5"
+                  (effects
+                    (font
+                      (size 1.27 1.27)
+                    )
+                  )
+                )
+              )
+              (pin input line
+                (at -7.62 -2.54 0)
+                (length 2.54)
+                (name "-"
+                  (effects
+                    (font
+                      (size 1.27 1.27)
+                    )
+                  )
+                )
+                (number "6"
+                  (effects
+                    (font
+                      (size 1.27 1.27)
+                    )
+                  )
+                )
+              )
+              (pin output line
+                (at 7.62 0 180)
+                (length 2.54)
+                (name ""
+                  (effects
+                    (font
+                      (size 1.27 1.27)
+                    )
+                  )
+                )
+                (number "7"
+                  (effects
+                    (font
+                      (size 1.27 1.27)
+                    )
+                  )
+                )
+              )
+            )
+            (symbol "OPA4197IPWR_3_1"
+              (polyline
+                (pts
+                  (xy -5.08 5.08) (xy 5.08 0) (xy -5.08 -5.08) (xy -5.08 5.08)
+                )
+                (stroke
+                  (width 0.254)
+                  (type default)
+                )
+                (fill
+                  (type background)
+                )
+              )
+              (pin output line
+                (at 7.62 0 180)
+                (length 2.54)
+                (name ""
+                  (effects
+                    (font
+                      (size 1.27 1.27)
+                    )
+                  )
+                )
+                (number "8"
+                  (effects
+                    (font
+                      (size 1.27 1.27)
+                    )
+                  )
+                )
+              )
+              (pin input line
+                (at -7.62 -2.54 0)
+                (length 2.54)
+                (name "-"
+                  (effects
+                    (font
+                      (size 1.27 1.27)
+                    )
+                  )
+                )
+                (number "9"
+                  (effects
+                    (font
+                      (size 1.27 1.27)
+                    )
+                  )
+                )
+              )
+              (pin input line
+                (at -7.62 2.54 0)
+                (length 2.54)
+                (name "+"
+                  (effects
+                    (font
+                      (size 1.27 1.27)
+                    )
+                  )
+                )
+                (number "10"
+                  (effects
+                    (font
+                      (size 1.27 1.27)
+                    )
+                  )
+                )
+              )
+            )
+            (symbol "OPA4197IPWR_4_1"
+              (polyline
+                (pts
+                  (xy -5.08 5.08) (xy 5.08 0) (xy -5.08 -5.08) (xy -5.08 5.08)
+                )
+                (stroke
+                  (width 0.254)
+                  (type default)
+                )
+                (fill
+                  (type background)
+                )
+              )
+              (pin input line
+                (at -7.62 2.54 0)
+                (length 2.54)
+                (name "+"
+                  (effects
+                    (font
+                      (size 1.27 1.27)
+                    )
+                  )
+                )
+                (number "12"
+                  (effects
+                    (font
+                      (size 1.27 1.27)
+                    )
+                  )
+                )
+              )
+              (pin input line
+                (at -7.62 -2.54 0)
+                (length 2.54)
+                (name "-"
+                  (effects
+                    (font
+                      (size 1.27 1.27)
+                    )
+                  )
+                )
+                (number "13"
+                  (effects
+                    (font
+                      (size 1.27 1.27)
+                    )
+                  )
+                )
+              )
+              (pin output line
+                (at 7.62 0 180)
+                (length 2.54)
+                (name ""
+                  (effects
+                    (font
+                      (size 1.27 1.27)
+                    )
+                  )
+                )
+                (number "14"
+                  (effects
+                    (font
+                      (size 1.27 1.27)
+                    )
+                  )
+                )
+              )
+            )
+            (symbol "OPA4197IPWR_5_1"
+              (pin power_in line
+                (at -2.54 7.62 270)
+                (length 3.81)
+                (name "V+"
+                  (effects
+                    (font
+                      (size 1.27 1.27)
+                    )
+                  )
+                )
+                (number "4"
+                  (effects
+                    (font
+                      (size 1.27 1.27)
+                    )
+                  )
+                )
+              )
+              (pin power_in line
+                (at -2.54 -7.62 90)
+                (length 3.81)
+                (name "V-"
+                  (effects
+                    (font
+                      (size 1.27 1.27)
+                    )
+                  )
+                )
+                (number "11"
+                  (effects
+                    (font
+                      (size 1.27 1.27)
+                    )
+                  )
+                )
+              )
+            )
+            (embedded_fonts no)
+          )
+    (symbol "tzdm-fold:R"
+          (pin_numbers
+            (hide yes)
+          )
+          (pin_names
+            (offset 0)
+          )
+          (exclude_from_sim no)
+          (in_bom yes)
+          (on_board yes)
+          (in_pos_files yes)
+          (duplicate_pin_numbers_are_jumpers no)
+          (property "Reference" "R"
+            (at 2.032 0 90)
+            (show_name no)
+            (do_not_autoplace no)
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+          (property "Value" "R"
+            (at 0 0 90)
+            (show_name no)
+            (do_not_autoplace no)
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+          (property "Footprint" ""
+            (at -1.778 0 90)
+            (show_name no)
+            (do_not_autoplace no)
+            (hide yes)
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+          (property "Datasheet" ""
+            (at 0 0 0)
+            (show_name no)
+            (do_not_autoplace no)
+            (hide yes)
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+          (property "Description" "Resistor"
+            (at 0 0 0)
+            (show_name no)
+            (do_not_autoplace no)
+            (hide yes)
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+          (property "ki_keywords" "R res resistor"
+            (at 0 0 0)
+            (show_name no)
+            (do_not_autoplace no)
+            (hide yes)
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+          (property "ki_fp_filters" "R_*"
+            (at 0 0 0)
+            (show_name no)
+            (do_not_autoplace no)
+            (hide yes)
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+          (symbol "R_0_1"
+            (rectangle
+              (start -1.016 -2.54)
+              (end 1.016 2.54)
+              (stroke
+                (width 0.254)
+                (type default)
+              )
+              (fill
+                (type none)
+              )
+            )
+          )
+          (symbol "R_1_1"
+            (pin passive line
+              (at 0 3.81 270)
+              (length 1.27)
+              (name ""
+                (effects
+                  (font
+                    (size 1.27 1.27)
+                  )
+                )
+              )
+              (number "1"
+                (effects
+                  (font
+                    (size 1.27 1.27)
+                  )
+                )
+              )
+            )
+            (pin passive line
+              (at 0 -3.81 90)
+              (length 1.27)
+              (name ""
+                (effects
+                  (font
+                    (size 1.27 1.27)
+                  )
+                )
+              )
+              (number "2"
+                (effects
+                  (font
+                    (size 1.27 1.27)
+                  )
+                )
+              )
+            )
+          )
+          (embedded_fonts no)
+        )
+  )
+  (symbol (lib_id "tzdm-fold:R") (at 38.1 43.18 0) (unit 1)
+    (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+    (uuid "e28328fb-b48a-5202-864b-29f2f14a2088")
+    (property "Reference" "R61" (at 40.64 34.29 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Value" "100k 1%" (at 40.64 52.07 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "tzdm-fold:R_0603_1608Metric" (at 38.1 43.18 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "Datasheet" "" (at 38.1 43.18 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "MPN" "RC0603FR-07100KL" (at 38.1 43.18 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "Manufacturer" "YAGEO" (at 38.1 43.18 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "LCSC" "C14675" (at 38.1 43.18 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "Role" "FOLD lamp: slider" (at 38.1 43.18 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (pin "1" (uuid "9fdda39b-ab87-5994-b1e1-59698246ef67"))
+    (pin "2" (uuid "a4ef9439-af9f-5c5f-9e6c-cac123e608f5"))
+    (instances (project "tzdm-fold-3u" (path "/5622ce1a-fd26-5f78-af20-f235239aa019/d78f5a53-a4e4-577a-bc06-5afec775f2c4" (reference "R61") (unit 1))))
+  )
+  (global_label "FOLD_W" (shape passive) (at 38.1 39.37 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid "2fa1085b-f8d7-5ad2-862e-2ee6155d2118"))
+  (label "FOLD_M" (at 38.1 46.99 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid "ff38754d-78a4-5ab1-be7f-928275ac759b"))
+  (symbol (lib_id "tzdm-fold:R") (at 93.98 43.18 0) (unit 1)
+    (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+    (uuid "a1e72f79-6271-595e-b8ba-27e9ab41cd21")
+    (property "Reference" "R62" (at 96.52 34.29 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Value" "100k 1%" (at 96.52 52.07 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "tzdm-fold:R_0603_1608Metric" (at 93.98 43.18 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "Datasheet" "" (at 93.98 43.18 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "MPN" "RC0603FR-07100KL" (at 93.98 43.18 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "Manufacturer" "YAGEO" (at 93.98 43.18 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "LCSC" "C14675" (at 93.98 43.18 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "Role" "FOLD lamp: CV" (at 93.98 43.18 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (pin "1" (uuid "43877bf7-b7bd-5ffd-92fc-dc013083ccc8"))
+    (pin "2" (uuid "ea9563c8-5c9f-56b9-95c9-fad7dfd1af6d"))
+    (instances (project "tzdm-fold-3u" (path "/5622ce1a-fd26-5f78-af20-f235239aa019/d78f5a53-a4e4-577a-bc06-5afec775f2c4" (reference "R62") (unit 1))))
+  )
+  (global_label "DEPTH" (shape passive) (at 93.98 39.37 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid "5664a222-0337-528c-9e73-a07b4ecc3575"))
+  (label "FOLD_M" (at 93.98 46.99 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid "5b453d91-bf74-554e-a455-4bb1ceeb01d3"))
+  (symbol (lib_id "tzdm-fold:OPA4197IPWR") (at 149.86 43.18 0) (unit 1)
+    (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+    (uuid "a0a2fd2d-02e1-51f3-83c2-9308dd6cf813")
+    (property "Reference" "U5" (at 152.4 35.56 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Value" "OPA4197IPWR" (at 152.4 50.8 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "tzdm-fold:TSSOP-14_4.4x5mm_P0.65mm" (at 149.86 43.18 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "Datasheet" "" (at 149.86 43.18 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "MPN" "OPA4197IPWR" (at 149.86 43.18 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "Manufacturer" "Texas Instruments" (at 149.86 43.18 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "LCSC" "C2057327" (at 149.86 43.18 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "Role" "FOLD lamp driver" (at 149.86 43.18 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (pin "1" (uuid "ae77a6a2-998d-5720-bd25-03022c7190d1"))
+    (pin "2" (uuid "94e2be34-9481-518b-bfa5-63f9c65c7859"))
+    (pin "3" (uuid "59bd4aab-925a-5f52-9e34-c35ddc048d35"))
+    (instances (project "tzdm-fold-3u" (path "/5622ce1a-fd26-5f78-af20-f235239aa019/d78f5a53-a4e4-577a-bc06-5afec775f2c4" (reference "U5") (unit 1))))
+  )
+  (global_label "FOLD_L" (shape passive) (at 157.48 43.18 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "b7c360ed-5ebb-5040-b3db-58bca67405f3"))
+  (global_label "FOLD_E" (shape passive) (at 142.24 45.72 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "bd47d95a-a1fe-5bea-8714-9eeacfa1fa11"))
+  (label "FOLD_M" (at 142.24 40.64 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "b92a519b-413b-53fc-9901-6ce89ba4f41c"))
+  (symbol (lib_id "tzdm-fold:R") (at 205.74 43.18 0) (unit 1)
+    (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+    (uuid "4a7fbe09-f2ca-5ce9-a6bb-bf15fa82d760")
+    (property "Reference" "R63" (at 208.28 34.29 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Value" "2.2k 1%" (at 208.28 52.07 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "tzdm-fold:R_0603_1608Metric" (at 205.74 43.18 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "Datasheet" "" (at 205.74 43.18 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "MPN" "RC0603FR-072K2L" (at 205.74 43.18 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "Manufacturer" "YAGEO" (at 205.74 43.18 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "LCSC" "C114662" (at 205.74 43.18 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "Role" "FOLD lamp current" (at 205.74 43.18 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (pin "1" (uuid "520171af-4274-501f-a13a-df4655b24dc3"))
+    (pin "2" (uuid "c3e80769-2b60-504b-a8a9-8de0d4322657"))
+    (instances (project "tzdm-fold-3u" (path "/5622ce1a-fd26-5f78-af20-f235239aa019/d78f5a53-a4e4-577a-bc06-5afec775f2c4" (reference "R63") (unit 1))))
+  )
+  (global_label "FOLD_E" (shape passive) (at 205.74 39.37 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8df13ba2-a239-5abc-9294-229287a8e5ef"))
+  (global_label "GND" (shape passive) (at 205.74 46.99 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid "cd46d67a-360a-5925-bc6b-4193745013dd"))
+  (symbol (lib_id "tzdm-fold:BAV99") (at 261.62 43.18 0) (unit 1)
+    (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+    (uuid "322a58ab-479b-59cc-bca4-32aecc2c7fe4")
+    (property "Reference" "D61" (at 264.16 38.1 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Value" "BAV99,215" (at 264.16 53.34 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "tzdm-fold:SOT-23" (at 261.62 43.18 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "Datasheet" "" (at 261.62 43.18 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "MPN" "BAV99,215" (at 261.62 43.18 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "Manufacturer" "Nexperia" (at 261.62 43.18 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "LCSC" "C2500" (at 261.62 43.18 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "Role" "FOLD lamp: carries the current of negative voltages; second diode unused" (at 261.62 43.18 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (pin "1" (uuid "f8776370-dea1-5ff7-8a3a-a9cb927b5301"))
+    (pin "2" (uuid "97a07290-09ce-5e17-8f3e-c556c1ec08b0"))
+    (pin "3" (uuid "072f4005-5466-59f7-8393-d53afbfd8330"))
+    (instances (project "tzdm-fold-3u" (path "/5622ce1a-fd26-5f78-af20-f235239aa019/d78f5a53-a4e4-577a-bc06-5afec775f2c4" (reference "D61") (unit 1))))
+  )
+  (global_label "FOLD_E" (shape passive) (at 254 43.18 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "d524255e-b3cc-5464-b7c8-b5ba08e4fa42"))
+  (no_connect (at 269.24 43.18) (uuid "b1b5dda7-f790-5722-9172-006e4d04f455"))
+  (global_label "FOLD_L" (shape passive) (at 261.62 48.26 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid "beffa906-69e2-5152-84bb-0da0f3609503"))
+  (symbol (lib_id "tzdm-fold:OPA4197IPWR") (at 317.5 43.18 0) (unit 2)
+    (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+    (uuid "0fae4b91-9de2-5362-a21b-40024e3f9337")
+    (property "Reference" "U5" (at 320.04 35.56 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Value" "OPA4197IPWR" (at 320.04 50.8 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "tzdm-fold:TSSOP-14_4.4x5mm_P0.65mm" (at 317.5 43.18 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "Datasheet" "" (at 317.5 43.18 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "MPN" "OPA4197IPWR" (at 317.5 43.18 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "Manufacturer" "Texas Instruments" (at 317.5 43.18 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "LCSC" "C2057327" (at 317.5 43.18 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "Role" "LEVEL lamp driver" (at 317.5 43.18 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (pin "5" (uuid "14f29443-bbb5-570b-8c5c-f27f200216fe"))
+    (pin "6" (uuid "18a72776-da9e-51ea-b5d0-b538b086d3c7"))
+    (pin "7" (uuid "dd7b4691-8308-575f-a0a5-e46081515255"))
+    (instances (project "tzdm-fold-3u" (path "/5622ce1a-fd26-5f78-af20-f235239aa019/d78f5a53-a4e4-577a-bc06-5afec775f2c4" (reference "U5") (unit 2))))
+  )
+  (global_label "OUT_DRV" (shape passive) (at 309.88 40.64 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "90108a47-4f9b-5419-898e-eada2b8bea9f"))
+  (global_label "LEVEL_E" (shape passive) (at 309.88 45.72 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "8f306acf-6540-516b-8ba5-2eb9f9b7220f"))
+  (global_label "LEVEL_L" (shape passive) (at 325.12 43.18 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "91010abf-4b6b-55d3-8f1d-e2e74d1d205f"))
+  (symbol (lib_id "tzdm-fold:R") (at 373.38 43.18 0) (unit 1)
+    (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+    (uuid "61da25ad-a3da-53c7-a8c8-77533484e501")
+    (property "Reference" "R64" (at 375.92 34.29 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Value" "2.2k 1%" (at 375.92 52.07 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "tzdm-fold:R_0603_1608Metric" (at 373.38 43.18 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "Datasheet" "" (at 373.38 43.18 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "MPN" "RC0603FR-072K2L" (at 373.38 43.18 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "Manufacturer" "YAGEO" (at 373.38 43.18 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "LCSC" "C114662" (at 373.38 43.18 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "Role" "LEVEL lamp current" (at 373.38 43.18 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (pin "1" (uuid "db3e87bd-9105-58b6-b699-dbeedec6b5ca"))
+    (pin "2" (uuid "17afe0fa-ecf7-5cdc-ada5-749be81ffaa8"))
+    (instances (project "tzdm-fold-3u" (path "/5622ce1a-fd26-5f78-af20-f235239aa019/d78f5a53-a4e4-577a-bc06-5afec775f2c4" (reference "R64") (unit 1))))
+  )
+  (global_label "LEVEL_E" (shape passive) (at 373.38 39.37 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid "2dca63e5-7ffe-5be1-8775-16cb9bb6b75e"))
+  (global_label "GND" (shape passive) (at 373.38 46.99 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid "8fd61dee-9544-500b-a58f-aea1abedd4db"))
+  (symbol (lib_id "tzdm-fold:BAV99") (at 429.26 43.18 0) (unit 1)
+    (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+    (uuid "69ec0054-1e04-5c00-9d85-60c8de648759")
+    (property "Reference" "D62" (at 431.8 38.1 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Value" "BAV99,215" (at 431.8 53.34 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "tzdm-fold:SOT-23" (at 429.26 43.18 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "Datasheet" "" (at 429.26 43.18 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "MPN" "BAV99,215" (at 429.26 43.18 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "Manufacturer" "Nexperia" (at 429.26 43.18 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "LCSC" "C2500" (at 429.26 43.18 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "Role" "LEVEL lamp: carries the current of negative voltages; second diode unused" (at 429.26 43.18 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (pin "1" (uuid "2e4ab80e-5b08-584c-8d25-338f1c5dc72c"))
+    (pin "2" (uuid "9e90b848-dcb2-5586-845a-ac76cdfa7a53"))
+    (pin "3" (uuid "69305abf-6d77-5e9d-a017-aeb72fa5e315"))
+    (instances (project "tzdm-fold-3u" (path "/5622ce1a-fd26-5f78-af20-f235239aa019/d78f5a53-a4e4-577a-bc06-5afec775f2c4" (reference "D62") (unit 1))))
+  )
+  (global_label "LEVEL_E" (shape passive) (at 421.64 43.18 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "a0554e12-9ff6-5985-a111-3b71c88a286d"))
+  (no_connect (at 436.88 43.18) (uuid "1b182566-4f29-5183-bcf0-d0f5d82e114b"))
+  (global_label "LEVEL_L" (shape passive) (at 429.26 48.26 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid "4c077abf-7448-5bba-8cdd-1a32e8869349"))
+  (symbol (lib_id "tzdm-fold:OPA4197IPWR") (at 485.14 43.18 0) (unit 3)
+    (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+    (uuid "14fda8d4-96c1-520a-bb0b-fd726a8ee786")
+    (property "Reference" "U5" (at 487.68 35.56 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Value" "OPA4197IPWR" (at 487.68 50.8 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "tzdm-fold:TSSOP-14_4.4x5mm_P0.65mm" (at 485.14 43.18 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "Datasheet" "" (at 485.14 43.18 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "MPN" "OPA4197IPWR" (at 485.14 43.18 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "Manufacturer" "Texas Instruments" (at 485.14 43.18 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "LCSC" "C2057327" (at 485.14 43.18 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "Role" "unused section" (at 485.14 43.18 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (pin "8" (uuid "bfa4581c-4067-58b2-b7db-c9fc775ea750"))
+    (pin "9" (uuid "512ad924-d647-5a3d-ac83-a32df03c70ee"))
+    (pin "10" (uuid "29718da2-378a-52a4-965b-1b394bdad3d6"))
+    (instances (project "tzdm-fold-3u" (path "/5622ce1a-fd26-5f78-af20-f235239aa019/d78f5a53-a4e4-577a-bc06-5afec775f2c4" (reference "U5") (unit 3))))
+  )
+  (label "SPARE3" (at 492.76 43.18 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8e71d407-bb48-54be-b0a5-174d37e5aa40"))
+  (label "SPARE3" (at 477.52 45.72 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "c96c50e2-862a-5369-a56d-592dd760a1c8"))
+  (global_label "GND" (shape passive) (at 477.52 40.64 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "e5158fb4-cd49-55ef-afaa-1d8494e15a74"))
+  (symbol (lib_id "tzdm-fold:OPA4197IPWR") (at 541.02 43.18 0) (unit 4)
+    (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+    (uuid "4562b2cd-7fef-5bf2-8417-27187395f43c")
+    (property "Reference" "U5" (at 543.56 35.56 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Value" "OPA4197IPWR" (at 543.56 50.8 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "tzdm-fold:TSSOP-14_4.4x5mm_P0.65mm" (at 541.02 43.18 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "Datasheet" "" (at 541.02 43.18 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "MPN" "OPA4197IPWR" (at 541.02 43.18 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "Manufacturer" "Texas Instruments" (at 541.02 43.18 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "LCSC" "C2057327" (at 541.02 43.18 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "Role" "unused section" (at 541.02 43.18 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (pin "12" (uuid "c1df541d-fece-5480-a0fe-23bec41d6950"))
+    (pin "13" (uuid "f766b7c0-722c-53f6-af44-1c1500eda2ba"))
+    (pin "14" (uuid "2a978672-9d28-5c12-8054-5c78d759e414"))
+    (instances (project "tzdm-fold-3u" (path "/5622ce1a-fd26-5f78-af20-f235239aa019/d78f5a53-a4e4-577a-bc06-5afec775f2c4" (reference "U5") (unit 4))))
+  )
+  (global_label "GND" (shape passive) (at 533.4 40.64 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "469be3bf-819f-526f-ad93-bb6abe7ffa14"))
+  (label "SPARE4" (at 533.4 45.72 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "a3e1028e-84e4-516e-bb96-1e82f5b49319"))
+  (label "SPARE4" (at 548.64 43.18 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "b0457254-0895-5328-bd81-b3cfcdca2ad4"))
+  (symbol (lib_id "tzdm-fold:OPA4197IPWR") (at 38.1 93.98 0) (unit 5)
+    (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+    (uuid "ec72b6ba-bdf3-5a2c-9e0b-1d625000ad4f")
+    (property "Reference" "U5" (at 40.64 81.28 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Value" "OPA4197IPWR" (at 40.64 106.68 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "tzdm-fold:TSSOP-14_4.4x5mm_P0.65mm" (at 38.1 93.98 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "Datasheet" "" (at 38.1 93.98 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "MPN" "OPA4197IPWR" (at 38.1 93.98 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "Manufacturer" "Texas Instruments" (at 38.1 93.98 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "LCSC" "C2057327" (at 38.1 93.98 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "Role" "supply pins" (at 38.1 93.98 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (pin "4" (uuid "7a20c829-146f-51fb-a736-ae4549f8e057"))
+    (pin "11" (uuid "6105819a-533e-507a-bea2-23baca1d613a"))
+    (instances (project "tzdm-fold-3u" (path "/5622ce1a-fd26-5f78-af20-f235239aa019/d78f5a53-a4e4-577a-bc06-5afec775f2c4" (reference "U5") (unit 5))))
+  )
+  (global_label "VCC" (shape passive) (at 35.56 86.36 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid "f18a724f-6d4d-5167-a3fd-43dabf5c5665"))
+  (global_label "VEE" (shape passive) (at 35.56 101.6 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid "b15d726f-38c3-5cf6-a04e-a726c0d57ca9"))
+  (symbol (lib_id "tzdm-fold:C") (at 93.98 93.98 0) (unit 1)
+    (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+    (uuid "6a0197ef-2987-5395-ac0c-77f595acdbd0")
+    (property "Reference" "C61" (at 96.52 85.09 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Value" "100n 50V X7R" (at 96.52 102.87 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "tzdm-fold:C_0603_1608Metric" (at 93.98 93.98 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "Datasheet" "" (at 93.98 93.98 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "MPN" "CC0603KRX7R9BB104" (at 93.98 93.98 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "Manufacturer" "YAGEO" (at 93.98 93.98 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "LCSC" "C14663" (at 93.98 93.98 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "Role" "U5 VCC decoupling" (at 93.98 93.98 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (pin "1" (uuid "d205db0e-bc55-53f6-b87b-b70aa612dced"))
+    (pin "2" (uuid "55785c30-1f58-5052-ab90-f064f93ee26f"))
+    (instances (project "tzdm-fold-3u" (path "/5622ce1a-fd26-5f78-af20-f235239aa019/d78f5a53-a4e4-577a-bc06-5afec775f2c4" (reference "C61") (unit 1))))
+  )
+  (global_label "VCC" (shape passive) (at 93.98 90.17 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid "ef7352e6-b762-5308-8f98-5e3acd99e2d3"))
+  (global_label "GND" (shape passive) (at 93.98 97.79 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid "1ae94843-e9a3-5de6-beb2-18abeb077b7d"))
+  (symbol (lib_id "tzdm-fold:C") (at 149.86 93.98 0) (unit 1)
+    (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+    (uuid "9aee5123-c68b-5c88-84d8-a2922425e3db")
+    (property "Reference" "C62" (at 152.4 85.09 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Value" "100n 50V X7R" (at 152.4 102.87 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "tzdm-fold:C_0603_1608Metric" (at 149.86 93.98 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "Datasheet" "" (at 149.86 93.98 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "MPN" "CC0603KRX7R9BB104" (at 149.86 93.98 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "Manufacturer" "YAGEO" (at 149.86 93.98 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "LCSC" "C14663" (at 149.86 93.98 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "Role" "U5 VEE decoupling" (at 149.86 93.98 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (pin "1" (uuid "5c4ebd4a-0e42-59d8-87a7-2bb6119c7332"))
+    (pin "2" (uuid "198fee51-44d8-51b5-9ce8-864dad9aa398"))
+    (instances (project "tzdm-fold-3u" (path "/5622ce1a-fd26-5f78-af20-f235239aa019/d78f5a53-a4e4-577a-bc06-5afec775f2c4" (reference "C62") (unit 1))))
+  )
+  (global_label "GND" (shape passive) (at 149.86 90.17 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid "b97d2ef7-30aa-56b7-9128-89b20af8fdcc"))
+  (global_label "VEE" (shape passive) (at 149.86 97.79 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid "90a47e03-5386-5f8f-a1cb-0a0d52036cf7"))
+  (embedded_fonts no)
+)
