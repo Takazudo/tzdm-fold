@@ -1,5 +1,5 @@
 {
- "circuit_sha256": "8d1087eafa36e1c0b9ba41d7c5e7c116b092e9c82df8396903f7e75f221bd891",
+ "circuit_sha256": "b47914f3dc54c1c827791d324f0661adbc6c23b7fe730bc438c5d63900db9ab4",
  "stray_pF": {
   "/control/DEPTH_FB": 2.74,
   "/control/DEPTH_P": 1.35,
@@ -32,7 +32,7 @@
   "/signal/DRV_SIG": 3.13,
   "/signal/DRV_TRIM": 1.99,
   "/signal/F1": 4.16,
-  "/signal/F2": 4.77,
+  "/signal/F2": 4.79,
   "/signal/F3": 4.61,
   "/signal/F4": 2.75,
   "/signal/IN": 1.52,
@@ -40,8 +40,8 @@
   "/signal/OUT": 4.89,
   "/signal/OUT_FB": 2.58,
   "/signal/OUT_P": 3.56,
-  "/signal/S1": 2.53,
-  "/signal/S2": 2.74,
+  "/signal/S1": 2.57,
+  "/signal/S2": 2.76,
   "/signal/S3": 2.85,
   "/signal/S4": 2.64,
   "DEPTH": 8.01,
@@ -55,11 +55,11 @@
   "OUT_DRV": 7.17
  },
  "phase_margin": {
-  "f2": 77.9,
+  "f2": 77.8,
   "f3": 77.7,
   "f4": 78.2,
   "depth": 74.6,
-  "f1": 78.2,
+  "f1": 78.1,
   "drv, FOLD 20%": 75.3,
   "drv, FOLD 100%": 75.3,
   "control half, FOLD 2.6%": 68.2,

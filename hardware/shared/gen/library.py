@@ -27,14 +27,15 @@ from core import block  # noqa: E402
 LIBDIR = HERE.parent / 'lib'
 SOURCES = {'osc': ('https://github.com/Takazudo/tzdm-osc', '87f8784da3b4b57fe1f4a2c9a7a963c74fe0aa1e'),
            'noise': ('https://github.com/Takazudo/tzdm-noise', '5e3008f9bd9ba24a3d1baa46123d8f7daa53a4ef'),
-           'central': ('https://github.com/Takazudo/tzdm-central', '889b09c55b233bce86bba1597c8affa99267cc2b'),
+           'central': ('https://github.com/Takazudo/tzdm-central', '70f7b1be24107650977f50a60f91b6d41b603843'),
            'scopes': ('https://github.com/Takazudo/tzdm-scopes', '726d8d6a9d676d1aa53a7fc83476d1d98c22b80e'),
            'ar': ('https://github.com/Takazudo/tzdm-ar', '4aa363bd57974b4f38a6c7af1dca574870dfb565')}
 FOLDER = 'hardware/shared/lib'
 SYM, RECEIPT = f'{spec.LIB}.kicad_sym', 'library-receipts.json'
-COPIED = {**dict.fromkeys(('WQP518MA', 'OPA4197IPWR', 'D_Schottky', 'Conn_02x05_Odd_Even', 'Polyfuse', 'R', 'C', 'PTV09A', 'TC33X', 'PWR_FLAG'), 'osc'),
+COPIED = {'PJ301CM': 'central',
+          **dict.fromkeys(('OPA4197IPWR', 'D_Schottky', 'Conn_02x05_Odd_Even', 'Polyfuse', 'R', 'C', 'PTV09A', 'TC33X', 'PWR_FLAG'), 'osc'),
           'UA78L05ACDR': 'noise', 'RV09AF': 'scopes', 'PTL30': 'ar'}
-POTS = {spec.POT_FP: 'central', spec.SMALL_FP: 'scopes', spec.SLIDER_FP: 'ar'}        # footprints that do not come from tzdm-osc
+POTS = {spec.JACK_FP: 'central', spec.POT_FP: 'central', spec.SMALL_FP: 'scopes', spec.SLIDER_FP: 'ar'}        # footprints that do not come from tzdm-osc
 FOOTPRINTS = sorted({fp for _, _, fp, *_ in spec.LINES.values()})
 MESHES = [fp for fp in FOOTPRINTS if fp not in spec.THROUGH_FP and fp != spec.TRIM_FP]
 WRLS = ('IC_SOIC-16_3.9x9.9', 'IC_SOIC-8_3.9x4.9', 'IC_SOT-23', 'IC_TSSOP-14_4.4x5.0')
@@ -115,12 +116,13 @@ def build(paths: dict[str, Path]) -> dict[str, bytes]:
     def show(repo, name):
         return shown(paths, repo, f'{FOLDER}/{name}')
     there = lambda name, repo='osc': name.replace(spec.LIB, f'tzdm-{repo}')
-    texts = {r: show(r, f'tzdm-{r}.kicad_sym').decode() for r in sorted(set(COPIED.values()))}
+    library = lambda r: 'catalog/symbols/PJ301CM.kicad_sym' if r == 'central' else f'{FOLDER}/tzdm-{r}.kicad_sym'
+    texts = {r: shown(paths, r, library(r)).decode() for r in sorted(set(COPIED.values()))}
     symbols = [block(texts[r], f'(symbol "{name}"').replace(f'tzdm-{r}', spec.LIB) for name, r in COPIED.items()] + own_symbols()
     out = {SYM: ('(kicad_symbol_lib\n  (version 20241209)\n  (generator "tzdm_fold_library")\n  (generator_version "10.0")\n  '
                  + '\n  '.join(symbols) + '\n)\n').encode()}
-    origin = {SYM: {'from': 'symbols of both source repositories and symbols drawn by hardware/shared/gen/library.py',
-                    'source_sha256': {f'{r}: {FOLDER}/tzdm-{r}.kicad_sym': sha(t.encode()) for r, t in texts.items()}}}
+    origin = {SYM: {'from': 'symbols of the source repositories and symbols drawn by hardware/shared/gen/library.py',
+                    'source_sha256': {f'{r}: {library(r)}': sha(t.encode()) for r, t in texts.items()}}}
     source_receipt = json.loads(show('osc', RECEIPT))['files']
     for fp in FOOTPRINTS:
         name = f'{spec.LIB}.pretty/{fp}.kicad_mod'
