@@ -165,7 +165,7 @@ def deck(control: str, knobs=None, sources=None, bus=12.0, celsius=25.0, gm=1.0,
             if two != three:
                 lines.append(f'R{ref}B {two} {three} {total * max(1 - travel, END):g}')
             if ref in spec.LAMPS:
-                lines.append(f'D{ref} {at(ref, "L")} {at(ref, "E")} D_LAMP')
+                lines.append(f'D{ref} {at(ref, "B")} {at(ref, "E")} D_LAMP')
         elif ref == 'P1':
             continue
         elif ref[0] in 'RC':
@@ -441,7 +441,7 @@ def loop_margins(trim, run, strays=None) -> dict:
     cases |= {f'drv, FOLD {f:.0%}': ('drv', {'knobs': trim | {'FOLD': f}}) for f in (0.2, 1)}
     cases |= {f'control half, FOLD {f:.1%}': ('vsum_drv', {'bare': True, 'knobs': trim | {'FOLD': f}}) for f in (0.026, 0.1, 0.5, 1)}
     # The model finds no operating point above 60 %. The loop hardly changes there: 2.2k is far above the resistance of the lit lamp.
-    cases |= {'FOLD lamp, 60%': ('fold_l', {'knobs': trim | {'FOLD': 0.6}}), 'FOLD lamp, zero': ('fold_l', {'knobs': trim | {'FOLD': 0}}), 'FOLD lamp, dark': ('fold_l', {'knobs': trim | {'FOLD': 0, 'CV depth': 1}, 'sources': {'FOLD CV': 'DC -2'}}), 'LEVEL lamp': ('level_l', {})}
+    cases |= {'FOLD lamp, 60%': ('fold_b', {'knobs': trim | {'FOLD': 0.6}}), 'FOLD lamp, zero': ('fold_b', {'knobs': trim | {'FOLD': 0}}), 'FOLD lamp, dark': ('fold_b', {'knobs': trim | {'FOLD': 0, 'CV depth': 1}, 'sources': {'FOLD CV': 'DC -2'}}), 'LEVEL lamp': ('level_b', {})}
     cases['control half, ceiling'] = ('vsum_drv', {'bare': True, 'knobs': trim | {'CV depth': 1}, 'sources': {'FOLD CV': 'DC 10'}})
     cases |= {f'out, {c * 1e9:g} nF': ('out_drv', {'cable': c}) for c in (0, 1e-10, 1e-9, 1e-8)}
     names = {o: node(n) for (_, _), n in NETS.items() if n for o in [node(n)]}

@@ -29,7 +29,7 @@ SOURCES = {'osc': ('https://github.com/Takazudo/tzdm-osc', '87f8784da3b4b57fe1f4
            'noise': ('https://github.com/Takazudo/tzdm-noise', '5e3008f9bd9ba24a3d1baa46123d8f7daa53a4ef'),
            'central': ('https://github.com/Takazudo/tzdm-central', '889b09c55b233bce86bba1597c8affa99267cc2b'),
            'scopes': ('https://github.com/Takazudo/tzdm-scopes', '726d8d6a9d676d1aa53a7fc83476d1d98c22b80e'),
-           'ar': ('https://github.com/Takazudo/tzdm-ar', '159e7277c2c278470143f7b6ede975831af47c1e')}
+           'ar': ('https://github.com/Takazudo/tzdm-ar', '4aa363bd57974b4f38a6c7af1dca574870dfb565')}
 FOLDER = 'hardware/shared/lib'
 SYM, RECEIPT = f'{spec.LIB}.kicad_sym', 'library-receipts.json'
 COPIED = {**dict.fromkeys(('WQP518MA', 'OPA4197IPWR', 'D_Schottky', 'Conn_02x05_Odd_Even', 'Polyfuse', 'R', 'C', 'PTV09A', 'TC33X', 'PWR_FLAG'), 'osc'),

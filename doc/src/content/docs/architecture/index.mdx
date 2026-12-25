@@ -64,7 +64,7 @@ An op amp drives the lamp and holds the voltage at its 2.2 kΩ resistor equal to
 | FOLD | The mean of the FOLD slider and FOLD CV × depth, through 100 kΩ each | 1.1 mA at full FOLD, 0.5 mA at half, dark at zero and with a negative sum |
 | LEVEL | The output amplifier, before the 1 kΩ | 0.6 mA on average with a ±5 V sine, both at full. It lights on the positive half of the wave |
 
-The BAV99 takes the negative half, so the lamp never sees more than about 0.7 V in reverse. The data sheet of the slider does not say which pin is the anode; that is a [hold](/docs/project/next-actions/).
+The BAV99 takes the negative half, so the lamp never sees more than about 0.7 V in reverse. Plus of the lamp is pin B and minus is pin E; pin L is a dummy terminal (Bourns PTL data sheet, page 4, figure Circuit). No real slider was lit yet; that is a [hold](/docs/project/next-actions/).
 
 ## The amplifier is a cell of its own
 
@@ -84,7 +84,7 @@ The LM13700 with its control amplifier and its drive amplifier is [a cell of its
 | `IABC1`, `IABC2` | U3.1, U3.16 | Bias currents |
 | `VCC`, `VEE` | supply pins | Rails behind the diodes and fuses |
 | `+5V` | U4.1 | For the FOLD slider, the BIAS pot, the OFFSET trimmer and two fixed resistors |
-| none | U3.2, U3.8, U3.9, U3.15, U4.4, U4.5, pin B of both sliders, switch contact of J4 | Explicit no-connects |
+| none | U3.2, U3.8, U3.9, U3.15, U4.4, U4.5, pin L of both sliders, switch contact of J4 | Explicit no-connects |
 
 `hardware/shared/gen/spec.py` is the complete list.
 

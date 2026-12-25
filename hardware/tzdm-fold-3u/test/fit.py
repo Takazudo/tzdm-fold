@@ -300,9 +300,9 @@ def measure(d: dict) -> list[tuple[str, float, float, str]]:
     row('clockwise end of every potentiometer at the right, terminals down',
         min(middle(pad(p, '3'))[0] - middle(pad(p, '1'))[0] if middle(pad(p, '2'))[1] > p['y'] and p['nets']['3'].split('/')[-1] == clockwise[r] and p['nets']['1'] == spec.GND
             else -1.0 for r, p in pots.items()), 0.0, 'seen from the front, clockwise moves the wiper to terminal 3; terminal 1 is on GND')
-    row('sliders with their high end at the top and the lamp anode at pin L',
-        min(middle(pad(p, '1'))[1] - middle(pad(p, '3'))[1] if last(p, '3') == clockwise[r] and p['nets']['1'] == spec.GND and last(p, 'L').endswith('_L') and last(p, 'E').endswith('_E') and 'unconnected' in p['nets']['B']
-            else -1.0 for r, p in sliders.items()), 0.0, 'terminal 1 is on GND, so up is more; B stays free')
+    row('sliders with their high end at the top and the lamp anode at pin B',
+        min(middle(pad(p, '1'))[1] - middle(pad(p, '3'))[1] if last(p, '3') == clockwise[r] and p['nets']['1'] == spec.GND and last(p, 'B').endswith('_B') and last(p, 'E').endswith('_E') and 'unconnected' in p['nets']['L']
+            else -1.0 for r, p in sliders.items()), 0.0, 'terminal 1 is on GND, so up is more; the dummy pin L stays free')
     row('LM13700 signal nets shorter than 30 mm each', AMP_TRACK_MAX - max(length(d, n) for n in AMP_NETS), 0.0, 'all tracks of a net')
     row('LM13700 signal nets away from the output', min(apart(d, a, b) for a in AMP_NETS for b in OUT_NETS), QUIET_APART, 'trial 5.0, any side of the board')
     row('trimmers away from the plugged power cable', gap([(r, s) for r, s in package if parts[r]['footprint'] == spec.TRIM_FP], [('P1', cable)]), TRIM_FREE, 'trial 10')
