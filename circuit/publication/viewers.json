@@ -5,12 +5,12 @@
   "variants": [
     {
       "id": "tzdm-fold-3u",
-      "sha256": "22d319a1d8d3988933a76a45abcbdbe0944d3d8a759a455d2f7ba871793d3480",
-      "bytes": 2753716,
+      "sha256": "7da31dd93d6a56000246a165fc1cb1299802de67a1054e9e7c0b4df0ff804167",
+      "bytes": 2754244,
       "sources": {
-        "hardware/tzdm-fold-3u/cad/tzdm-fold-3u.kicad_pcb": "1ff550db6e553c70c3a038979ba2a2109f5cc2a6cdc78e5017ac3af956954293",
+        "hardware/tzdm-fold-3u/cad/tzdm-fold-3u.kicad_pcb": "af9abcd8a58e846a7b056b4dbeed2b3a525d5760f873eb591c5567e0a2678121",
         "hardware/tzdm-fold-3u/cad/tzdm-fold-3u-panel.kicad_pcb": "5439e029fe87ea3f2c3655ba1ecae801db9fa115802ba078ab08bb30669cb72e",
-        "hardware/shared/gen/model_geometry.py": "e1c806e6ac76a10fa07f7cfc3a550815c7a5a69895230d27ef6e03a5099753ca"
+        "hardware/shared/gen/model_geometry.py": "c7f566eb2b3033a0a1ba569bff7512deb35786088af3872f3b74083b8a160d2d"
       }
     }
   ]
