@@ -70,8 +70,8 @@ INPUTS = ('J1', 'J2', 'J3')
 # reference: (name, kind, counter-clockwise or lower end, wiper, clockwise or upper end)
 POTS = {'RV1': ('FOLD', 'slider', GND, 'FOLD_W', P5V), 'RV2': ('CV depth', 'small100k', GND, 'DEPTH_W', 'FOLD_CV'),
         'RV3': ('BIAS', 'pot10k', GND, 'BIAS_W', P5V), 'RV4': ('LEVEL', 'slider', GND, 'LEVEL_W', 'CL')}
-# Lamp in the lever of a slider: (anode, cathode). The data sheet names the pins L and E but not their polarity: L as anode is an open check.
-LAMPS = {'RV1': ('FOLD_L', 'FOLD_E'), 'RV4': ('LEVEL_L', 'LEVEL_E')}
+# Lamp in the lever of a slider: (anode, cathode). Bourns PTL data sheet, page 4, Circuit: B is plus, E is minus, L is a dummy terminal.
+LAMPS = {'RV1': ('FOLD_B', 'FOLD_E'), 'RV4': ('LEVEL_B', 'LEVEL_E')}
 STAGES = 4
 
 # OPA4197 TSSOP-14 sections: (output, inverting, non-inverting); section 5 is the supply pair 4 and 11.
@@ -119,7 +119,7 @@ class _Builder:
                 self.add('jack', {'T': net, 'S': GND, 'TN': GND if ref in INPUTS else None}, name, ref)
             else:
                 name, kind, low, wiper, high = POTS[ref]
-                rest = {'L': LAMPS[ref][0], 'E': LAMPS[ref][1], 'B': None} if ref in LAMPS else {'4': GND, '5': GND}
+                rest = {'B': LAMPS[ref][0], 'E': LAMPS[ref][1], 'L': None} if ref in LAMPS else {'4': GND, '5': GND}
                 self.add(kind, {'1': low, '2': wiper, '3': high, **rest}, name, ref)
 
     def lamp(self, section, slider, source):

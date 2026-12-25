@@ -1,5 +1,5 @@
 {
- "circuit_sha256": "d1ccd68ae8749d4c5667cd76eecce5b948c43c88ac30f592271e53643c90031f",
+ "circuit_sha256": "8d1087eafa36e1c0b9ba41d7c5e7c116b092e9c82df8396903f7e75f221bd891",
  "stray_pF": {
   "/control/DEPTH_FB": 2.74,
   "/control/DEPTH_P": 1.35,
@@ -45,13 +45,13 @@
   "/signal/S3": 2.85,
   "/signal/S4": 2.64,
   "DEPTH": 8.01,
+  "FOLD_B": 6.32,
   "FOLD_E": 3.22,
-  "FOLD_L": 3.26,
   "FOLD_W": 6.08,
   "IABC1": 1.19,
   "IABC2": 1.18,
+  "LEVEL_B": 7.08,
   "LEVEL_E": 4.65,
-  "LEVEL_L": 4.79,
   "OUT_DRV": 7.17
  },
  "phase_margin": {
@@ -66,10 +66,10 @@
   "control half, FOLD 10.0%": 68.5,
   "control half, FOLD 50.0%": 67.3,
   "control half, FOLD 100.0%": 67.1,
-  "FOLD lamp, 60%": 68.3,
-  "FOLD lamp, zero": 79.4,
-  "FOLD lamp, dark": 67.9,
-  "LEVEL lamp": 79.1,
+  "FOLD lamp, 60%": 68.7,
+  "FOLD lamp, zero": 79.9,
+  "FOLD lamp, dark": 68.3,
+  "LEVEL lamp": 79.0,
   "control half, ceiling": 69.1,
   "out, 0 nF": 125.9,
   "out, 0.1 nF": 137.0,

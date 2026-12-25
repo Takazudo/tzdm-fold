@@ -12,7 +12,7 @@
           "name": "OUT A",
           "footprint_pad": "1",
           "function": "OUT A (TI PW pin 1)",
-          "net": "U1: DEPTH, U2: F2, U5: FOLD_L"
+          "net": "U1: DEPTH, U2: F2, U5: FOLD_B"
         },
         {
           "symbol_pin": "2",
@@ -54,7 +54,7 @@
           "name": "OUT B",
           "footprint_pad": "7",
           "function": "OUT B (TI PW pin 7)",
-          "net": "U1: VSUM_DRV, U2: F3, U5: LEVEL_L"
+          "net": "U1: VSUM_DRV, U2: F3, U5: LEVEL_B"
         },
         {
           "symbol_pin": "8",

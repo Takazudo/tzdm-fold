@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" font-family="system-ui, sans-serif" font-size="13">
 <title>Output against input at full FOLD, simulated</title>
-<desc>Simulated, not measured. Circuit d1ccd68ae8749d4c5667cd76eecce5b948c43c88ac30f592271e53643c90031f</desc>
+<desc>Simulated, not measured. Circuit 8d1087eafa36e1c0b9ba41d7c5e7c116b092e9c82df8396903f7e75f221bd891</desc>
 <rect width="640" height="360" rx="6" fill="#ffffff"/>
 <text x="60.0" y="38.0" fill="#1f2328" font-weight="600">FOLD 100 %, BIAS in the middle, LEVEL full</text>
 <line x1="60" x2="610" y1="300.0" y2="300.0" stroke="#d8dee4"/>
